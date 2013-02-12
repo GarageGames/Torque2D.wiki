@@ -17,7 +17,11 @@ In addition to GitHub we also have our own ZIP package that combines the Torque 
 * [Professional Forum](http://www.garagegames.com/community/forums/85)
 
 ### Getting Started
-*Coming Soon*
+* [What is Torque 2D?](wiki/Introduction)
+* Directory outline *(coming soon)*
+* Engine tour *(coming soon)*
+* TorqueScript Overview *(coming soon)*
+* TorqueScript Syntax *(coming soon)*
 
 ### Guides
 *Coming Soon*
