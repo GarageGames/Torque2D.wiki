@@ -2,11 +2,14 @@ Please separate video tutorials using the following format:
 
 # Title
 *Author Name*
+
 Description of video(s)
+
 Link to video
 
 # Getting Started Series
 *Michael Perry*
+
 A very basic introduction to acquiring, compiling, using, and modifying Torque 2D. Specifically, this focuses on creating a new toy for the sandbox project.
 
 [Part 1: Intro and Cloning](http://www.youtube.com/watch?v=JCHQ1LCn4dk)
