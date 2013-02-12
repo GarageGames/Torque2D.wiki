@@ -12,15 +12,15 @@ Link to video
 
 A very basic introduction to acquiring, compiling, using, and modifying Torque 2D. Specifically, this focuses on creating a new toy for the sandbox project.
 
-[Part 1: Intro and Cloning](http://www.youtube.com/watch?v=JCHQ1LCn4dk)
+[Part 1: Intro, Cloning, Compiling](http://www.youtube.com/watch?v=JCHQ1LCn4dk)
 
-[Part 2: Compiling](http://www.youtube.com/watch?v=mmbD39q2iMU)
+[Part 2: Sandbox Tour](http://www.youtube.com/watch?v=mmbD39q2iMU)
 
-[Part 3: Sandbox Tour](http://www.youtube.com/watch?v=aqi--YNR4v8)
+[Part 3: Creating a Module](http://www.youtube.com/watch?v=aqi--YNR4v8)
 
-[Part 4: Creating a Module](http://www.youtube.com/watch?v=Dr7K2Ah2WLM)
+[Part 4: Module Scripting](http://www.youtube.com/watch?v=Dr7K2Ah2WLM)
 
-[Part 5: Necessary Scripting](http://www.youtube.com/watch?v=IPzprf6DG0c)
+[Part 5: Toy Scripting](http://www.youtube.com/watch?v=IPzprf6DG0c)
 
 [Part 6: Creating a Sprite](http://www.youtube.com/watch?v=nSa10rJZYis)
 
