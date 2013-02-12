@@ -23,7 +23,8 @@ In addition to GitHub we also have our own ZIP package that combines the Torque 
 *Coming Soon*
 
 ### Tutorials
-*Coming Soon*
+* [Video Tutorials](Video-tutorials)
+* *Written tutorials coming soon*
 
 ### Reference
 *Coming Soon*
