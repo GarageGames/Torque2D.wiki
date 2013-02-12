@@ -18,9 +18,9 @@ A very basic introduction to acquiring, compiling, using, and modifying Torque 2
 
 [Part 3: Creating a Module](http://www.youtube.com/watch?v=aqi--YNR4v8)
 
-[Part 4: Module Scripting](http://www.youtube.com/watch?v=Dr7K2Ah2WLM)
+[Part 4: Module Script](http://www.youtube.com/watch?v=Dr7K2Ah2WLM)
 
-[Part 5: Toy Scripting](http://www.youtube.com/watch?v=IPzprf6DG0c)
+[Part 5: Basic Functions](http://www.youtube.com/watch?v=IPzprf6DG0c)
 
 [Part 6: Creating a Sprite](http://www.youtube.com/watch?v=nSa10rJZYis)
 
