@@ -3,11 +3,14 @@
 # Welcome to the Torque 2D wiki!
 
 ### General Information
-*Coming soon*
+* [Torque 2D Overview](wiki/Introduction)
+* [Contributing](wiki/Contributing)
+* [Steering Committee Charter](wiki/Steering-Committee-Charter)
 
 ### Getting Around
 * Torque 2D [main repository](https://github.com/GarageGames/Torque2D)
-* GarageGames [Professional Services](http://services.garagegames.com/)
+* [GarageGames main site](http://www.garagegames.com/)
+* [GarageGames Professional Services](http://services.garagegames.com/)
 
 ### Pre-compiled Version
 In addition to GitHub we also have our own ZIP package that combines the Torque 2D repository with compiled versions for Windows and OS X. This package is ideal for those that do not wish to compile Torque 2D on their own, and is available here: [Complete Torque 2D 2.0 zip package](http://mit.garagegames.com/Torque2D.zip)
@@ -18,10 +21,10 @@ In addition to GitHub we also have our own ZIP package that combines the Torque 
 
 ### Getting Started
 * [What is Torque 2D?](wiki/Introduction)
-* Directory outline *(coming soon)*
-* Engine tour *(coming soon)*
-* TorqueScript Overview *(coming soon)*
-* TorqueScript Syntax *(coming soon)*
+* [Directory structure](wiki/Directory-Structure)
+* [TorqueScript Overview](wiki/TorqueScript-Overview)
+* [TorqueScript Syntax](wiki/TorqueScript-Syntax)
+* Engine tour(*wiki/Engine-Tour*)
 
 ### Guides
 *Coming Soon*
