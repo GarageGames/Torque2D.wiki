@@ -11,6 +11,7 @@
 * Torque 2D [main repository](https://github.com/GarageGames/Torque2D)
 * [GarageGames main site](http://www.garagegames.com/)
 * [GarageGames Professional Services](http://services.garagegames.com/)
+* [Feature Requests](https://garagegames.uservoice.com/forums/194449-torque-2d-mit) at UserVoice
 
 ### Pre-compiled Version
 In addition to GitHub we also have our own ZIP package that combines the Torque 2D repository with compiled versions for Windows and OS X. This package is ideal for those that do not wish to compile Torque 2D on their own, and is available here: [Complete Torque 2D 2.0 zip package](http://mit.garagegames.com/Torque2D.zip)
