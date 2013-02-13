@@ -25,3 +25,10 @@ A very basic introduction to acquiring, compiling, using, and modifying Torque 2
 [Part 6: Creating a Sprite](http://www.youtube.com/watch?v=nSa10rJZYis)
 
 [Part 7: Conclusion](http://www.youtube.com/watch?v=-FCYlTSGGWo)
+
+## Deathball Scene Loading
+*by Michael Perry*
+
+This video shows how to modify the DeathBallToy to load a saved scene, rather than creating one dynamically through TorqueScript.
+
+[DeathBallToy Level Loading](http://www.youtube.com/watch?v=PLne_9HgGSc)
