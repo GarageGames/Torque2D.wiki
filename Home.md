@@ -25,14 +25,6 @@ In addition to GitHub we also have our own ZIP package that combines the Torque 
 * [Directory structure](wiki/Directory-Structure)
 * [TorqueScript Overview](wiki/TorqueScript-Overview)
 * [TorqueScript Syntax](wiki/TorqueScript-Syntax)
-* Engine tour(*wiki/Engine-Tour*)
-
-### Guides
-*Coming Soon*
 
 ### Tutorials
 * [Video Tutorials](wiki/Video-tutorials)
-* *Written tutorials coming soon*
-
-### Reference
-*Coming Soon*
