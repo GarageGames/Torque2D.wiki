@@ -26,5 +26,9 @@ In addition to GitHub we also have our own ZIP package that combines the Torque 
 * [TorqueScript Overview](wiki/TorqueScript-Overview)
 * [TorqueScript Syntax](wiki/TorqueScript-Syntax)
 
+### Guides
+* [Physics](wiki/Physics-Guide)
+* [Asset Manager](wiki/Asset-Manager-Guide)
+
 ### Tutorials
 * [Video Tutorials](wiki/Video-tutorials)
