@@ -8,8 +8,8 @@
 * [Steering Committee Charter](wiki/Steering-Committee-Charter)
 
 ### Getting Around
-* Torque 2D [main repository](https://github.com/GarageGames/Torque2D)
-* [GarageGames main site](http://www.garagegames.com/)
+* [Torque 2D](https://github.com/GarageGames/Torque2D)
+* [GarageGames Homepage](http://www.garagegames.com/)
 * [GarageGames Professional Services](http://services.garagegames.com/)
 * [Feature Requests](https://garagegames.uservoice.com/forums/194449-torque-2d-mit) at UserVoice
 
