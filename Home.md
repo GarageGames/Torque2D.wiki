@@ -29,6 +29,16 @@ In addition to GitHub we also have our own ZIP package that combines the Torque 
 ### Guides
 * [Physics](wiki/Physics-Guide)
 * [Asset Manager](wiki/Asset-Manager-Guide)
+* [TAML](wiki/Taml-Guide)
+* [Scene](wiki/Scene-Guide)
+* [Scene Objects](wiki/Scene-Objects-Guide)
+* [Module Manager](wiki/Module-Manager-Guide)
+* [Input](wiki/Input-Guide)
+* [GUI](wiki/GUI-Guide)
+* [Audio](wiki/Audio-Guide)
+* [Math](wiki/Math-Guide)
+* [Console](wiki/Console-Guide)
+
 
 ### Tutorials
 * [Video Tutorials](wiki/Video-tutorials)
