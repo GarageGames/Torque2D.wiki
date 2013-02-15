@@ -31,7 +31,7 @@ In addition to GitHub we also have our own ZIP package that combines the Torque 
 * [Asset Manager](wiki/Asset-Manager-Guide)
 * [TAML](wiki/Taml-Guide)
 * [Scene](wiki/Scene-Guide)
-* [Scene Objects](wiki/Scene-Objects-Guide)
+* [Scene Objects](wiki/Scene-Object-Guide)
 * [Module Manager](wiki/Module-Manager-Guide)
 * [Input](wiki/Input-Guide)
 * [GUI](wiki/GUI-Guide)
