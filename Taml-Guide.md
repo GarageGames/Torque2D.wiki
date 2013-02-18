@@ -329,13 +329,73 @@ _WIP_
 
 # XML Format
 
+Whilst the Binary format is difficult to describe and is not intended for editing anyway, the XML format is easy to describe and is intended for editing.
+
+As an example, here's a basic structure set up in the scripts:
+
+```cpp
+%bookList = new SimSet();
+
+%book1 = new ScriptObject()
+{
+    Title="Torque 3D Game Development Cookbook";
+	Author="Dave Wyand";
+};
+
+%book2 = new ScriptObject()
+{
+    Title="Graphics Programming Black Book (Special Edition)";
+	Author="Michael Abrash";
+};
+
+%book3 = new ScriptObject()
+{
+    Title="Programming with Graphics";
+	Author="Garry Marshall";
+};
+
+%bookList.add( %book1 );
+%bookList.add( %book2 );
+%bookList.add( %book3 );
+
+TamlWrite( %bookList, "booklist.taml" );
+```
+
+This produces the following in XML format:
+
+```xml
+<SimSet
+	Title="My Book List">
+	<ScriptObject
+		Title="Torque 3D Game Development Cookbook"
+		Author="Dave Wyand"/>
+	<ScriptObject
+		Title="Graphics Programming Black Book (Special Edition)"
+		Author="Michael Abrash"/>				
+	<ScriptObject
+		Title="Programming with Graphics"
+		Author="Garry Marshall"/>				
+</SimSet>
+```
+
 _WIP_
+
 
 # TAML Callbacks
 
 TAML provides a [TamlCallbacks](https://github.com/GarageGames/Torque2D/blob/master/engine/source/persistence/taml/tamlCallbacks.h) type which defines all the callbacks that TAML will perform on any object being written or read.  This type is implemented by [SimObject](https://github.com/GarageGames/Torque2D/blob/master/engine/source/sim/simObject.h) so is available to every object that TAML can process.
 
+Each callback is virtual therefore allowing any derived type to hook into the callback but you must always ensure that you additionally call the parent type.
 
+The callbacks and their meaning as as follows:
+
+* onTamlPreWrite() - Called prior to TAML writing the object.
+* onTamlPostWrite() - Called after TAML has finished writing the object.
+* onTamlPreRead() - Called prior to TAML reading the objects state.
+* onTamlPostRead() - Called after TAML has read the objects state.
+* onTamlAddParent() - Called after 'onTamlPostRead()' and has added the object to a parent object i.e. it is a child.
+* onTamlCustomWrite() - Called during the writing of the object to allow custom properties to be written.
+* onTamlCustomRead() - Called during the reading of the object to allow custom properties to be read.
 
 _WIP_
 
