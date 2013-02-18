@@ -336,23 +336,23 @@ As an example, here's a basic structure set up in the scripts:
 ```cpp
 %bookList = new SimSet();
 
-// Blatantly obvious advert:  http://www.packtpub.com/torque-3d-game-development-cookbook/book
+// Blatantly obvious advert: http://www.packtpub.com/torque-3d-game-development-cookbook/book
 %book1 = new ScriptObject()
 {
     Title="Torque 3D Game Development Cookbook";
-	Author="Dave Wyand";
+    Author="Dave Wyand";
 };
 
 %book2 = new ScriptObject()
 {
     Title="Graphics Programming Black Book (Special Edition)";
-	Author="Michael Abrash";
+    Author="Michael Abrash";
 };
 
 %book3 = new ScriptObject()
 {
     Title="Programming with Graphics";
-	Author="Garry Marshall";
+    Author="Garry Marshall";
 };
 
 %bookList.add( %book1 );
