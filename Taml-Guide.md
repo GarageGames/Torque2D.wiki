@@ -336,6 +336,7 @@ As an example, here's a basic structure set up in the scripts:
 ```cpp
 %bookList = new SimSet();
 
+// Blatantly obvious advert:  http://www.packtpub.com/torque-3d-game-development-cookbook/book
 %book1 = new ScriptObject()
 {
     Title="Torque 3D Game Development Cookbook";
