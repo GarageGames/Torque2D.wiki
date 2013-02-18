@@ -197,7 +197,7 @@ It is controlled with the following:
 * getBinaryCompression()
 * "BinaryCompression" field.
 
-# TamlRead and TamlWrite
+### TamlRead and TamlWrite
 
 Given the various methods for explicit and implicit format control, it's worth knowing that the simplified "TamlWrite()" and "TamlRead()" expose the ability to specify an explicit format like so:
 
@@ -215,7 +215,6 @@ TamlWrite( %obj, "stuff.dat1", binary );
 // Write it out in Binary (with compression off).
 TamlWrite( %obj, "stuff.dat2", binary, false );
 ```
-
 
 ### Writing Defaults
 
