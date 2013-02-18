@@ -379,13 +379,62 @@ This produces the following in XML format:
 </SimSet>
 ```
 
-The XML schema used here is pretty simple.  Each [XML element](http://www.w3schools.com/xml/xml_elements.asp) represents an engine type to be created.  Each [XML attribute](http://www.w3schools.com/xml/xml_attributes.asp) represents a field to be set.
+The XML schema used here is pretty simple.  Each [XML element](http://www.w3schools.com/xml/xml_elements.asp) represents an engine type to be created.  Each [XML attribute](http://www.w3schools.com/xml/xml_attributes.asp) represents a field to be set.  The field might be a static or dynamic Torque field, both are represented by the fields' name only.
 
 The relative position of each XML element is also important as the XML file represents an [XML Tree](http://www.w3schools.com/xml/xml_tree.asp).  The root element is the object which was originally written and is the object that will be returned when the file is subsequently read again.
 
 XML Elements that appear as children of other XML elements are indeed children objects and are added to the parent object.  As seen in previous examples, the parent object might be a [Scene](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/scene/Scene.h) or in this example a [SimSet](https://github.com/GarageGames/Torque2D/blob/master/engine/source/sim/simSet.h).
 
+TAML also supports object referencing allow the same object to be referenced more than once inside a TAML file.
 
+For instance, let's say we did this:
+
+```cpp
+%list = new SimSet();
+
+%obj = new ScriptObject();
+%list.add( %obj );
+%list.add( %obj );
+%list.add( %obj );
+
+TamlWrite( %list, "list.taml" );
+```
+
+In this example, we add the same object several times to the parent object.  This produces the following XML format:
+
+```xml
+<SimSet>
+	<ScriptObject TamlId="1"/>
+	<ScriptObject TamlRefId="1"/>
+	<ScriptObject TamlRefId="1"/>
+</SimSet>
+```
+
+What this example shows are two new fields of "TamlId" and "TamlRefId".  These fields represent an automatically assigned object Id and a reference to an automatically assigned object Id respectively.
+
+The output format associates the first occurance of the object with its automatically assigned Id using TamlId="1".  This establishes the identity of this object.  If any subsequent XML elements refer to this object then they use TamlRefId="1".  This informs TAML to NOT create a new instance of the type but to simply use the reference to the previously created one.
+
+In the above example, this causes the first "ScriptObject" type to be created and added to the "SimSet" then the following two occurences of "ScriptObject" are treated as simply references to the first "ScriptObject" created and these are added to the "SimSet" resulting in a "SimSet" listing three of the same object.
+
+The actual Id used here is not available on the "ScriptObject" (or any other object involved) as it is completely dealt with by TAML itself.  The actual values used for Ids are not important (apart from being >0), simply that any Ids and references to Ids match up appropriately.
+
+### Named Objects
+
+TAML will quite happily persist named Torque objects however you must take extreme care when doing so because it is very easy to read such TAML files more than once causing previously named objects to be left orphaned.
+
+Writing a named object simply causes the "Name" field to be written like so:
+
+```cpp
+TamlWrite( new ScriptObject(Fred), "test.taml" );
+```
+
+```xml
+<ScriptObject Name="Fred"/>
+```
+
+When this is first read it produces a "ScriptObject" with the name "Fred" however, if it was read again then the original object known solely by the name "Fred" would be lost, replaced by the newly named object.
+
+Whilst this global namespace for Torque objects is very useful, especially for GUI files, careful consideration to persisting such objects should be taken.
 
 
 # TAML Callbacks
