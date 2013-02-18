@@ -197,6 +197,26 @@ It is controlled with the following:
 * getBinaryCompression()
 * "BinaryCompression" field.
 
+# TamlRead and TamlWrite
+
+Given the various methods for explicit and implicit format control, it's worth knowing that the simplified "TamlWrite()" and "TamlRead()" expose the ability to specify an explicit format like so:
+
+
+```cpp
+// Create a sprite.
+%obj = new Sprite();
+
+// Write it out in XML.
+TamlWrite( %obj, "stuff.txt", xml );
+
+// Write it out in Binary.
+TamlWrite( %obj, "stuff.dat1", binary );
+
+// Write it out in Binary (with compression off).
+TamlWrite( %obj, "stuff.dat2", binary, false );
+```
+
+
 ### Writing Defaults
 
 When TAML determines that it needs to write out an object it checks each field to see if it should be written or not.  It does this internally using a mechanism that allows a type to say whether it currently wants to write the field or not.  In nearly all cases this decision is simply based upon whether the field is at its default or not.
