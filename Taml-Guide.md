@@ -379,7 +379,13 @@ This produces the following in XML format:
 </SimSet>
 ```
 
-_WIP_
+The XML schema used here is pretty simple.  Each [XML element](http://www.w3schools.com/xml/xml_elements.asp) represents an engine type to be created.  Each [XML attribute](http://www.w3schools.com/xml/xml_attributes.asp) represents a field to be set.
+
+The relative position of each XML element is also important as the XML file represents an [XML Tree](http://www.w3schools.com/xml/xml_tree.asp).  The root element is the object which was originally written and is the object that will be returned when the file is subsequently read again.
+
+XML Elements that appear as children of other XML elements are indeed children objects and are added to the parent object.  As seen in previous examples, the parent object might be a [Scene](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/scene/Scene.h) or in this example a [SimSet](https://github.com/GarageGames/Torque2D/blob/master/engine/source/sim/simSet.h).
+
+
 
 
 # TAML Callbacks
@@ -398,9 +404,8 @@ The callbacks and their meaning as as follows:
 * onTamlCustomWrite() - Called during the writing of the object to allow custom properties to be written.
 * onTamlCustomRead() - Called during the reading of the object to allow custom properties to be read.
 
-_WIP_
+Whilst these callbacks can be used for almost any purpose, they do have some typical uses.
 
-# Summary
+The "onTamlPreWrite()" and "onTamlPostWrite()" can be used for preparation of an object prior to writing and post-write clean-up.  This kind of work should be avoided so as to not cause side-effects during writing but it can be useful in certain circumstances.
 
-_WIP_
-
+The "onTamlPostRead()" and "onTamlAddParent()" can useful when some specific initialization is required after reading or adding to a parent.  Again, this should be avoided as the need for some specific initialization actions after the state has been set isn't a good design configuration but can be useful in certain circumstances.
