@@ -29,7 +29,7 @@ In addition to GitHub we also have our own ZIP package that combines the Torque 
 ### Guides
 * [Physics](wiki/Physics-Guide)
 * [Asset Manager](wiki/Asset-Manager-Guide)
-* [TAML _(Coming Soon)_](wiki/Taml-Guide)
+* [TAML](wiki/Taml-Guide)
 * [Scene _(Coming Soon)_](wiki/Scene-Guide)
 * [Scene Objects _(Coming Soon)_](wiki/Scene-Object-Guide)
 * [Module Manager _(Coming Soon)_](wiki/Module-Manager-Guide)
