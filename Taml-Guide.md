@@ -67,7 +67,7 @@ The "TamlWrite()" and "TamlRead()" essentially remove the need to generate a TAM
 
 There is an exception to this, both the "TamlWrite()" and "TamlRead()" support additional arguments to specify the formats to use however that will be covered below.
 
-### Multiple formats
+# Multiple formats
 
 TAML currently supports two named formats of:
 
@@ -81,8 +81,6 @@ The Binary format is not easily edited but produces smaller file sizes, especial
 TAML can easily be extended to support more format types as long as the the format can encapsulate the state that TAML compiles when it analyses an object.  Also, all formats must obviously be lossless and produce identical results in that if you were to read from one format and save to another then read that back and save back to the original format, the output should be identical.  Currently both the XML and Binary formats strictly adhere to this principle.
 
 There are two ways to select which format to use for writing and reading, one explicit and the other implicit.
-
-
 
 Here's a couple of explicit method examples:
 
@@ -197,10 +195,9 @@ It is controlled with the following:
 * getBinaryCompression()
 * "BinaryCompression" field.
 
-### TamlRead and TamlWrite
+# TamlRead and TamlWrite
 
 Given the various methods for explicit and implicit format control, it's worth knowing that the simplified "TamlWrite()" and "TamlRead()" expose the ability to specify an explicit format like so:
-
 
 ```cpp
 // Create a sprite.
@@ -216,7 +213,7 @@ TamlWrite( %obj, "stuff.dat1", binary );
 TamlWrite( %obj, "stuff.dat2", binary, false );
 ```
 
-### Writing Defaults
+# Writing Defaults
 
 When TAML determines that it needs to write out an object it checks each field to see if it should be written or not.  It does this internally using a mechanism that allows a type to say whether it currently wants to write the field or not.  In nearly all cases this decision is simply based upon whether the field is at its default or not.
 
@@ -232,7 +229,7 @@ If you do wish to write all fields that are at defaults, you can control it usin
 
 By default, writing defaults is off.
 
-### Progenitor Update
+# Progenitor Update
 
 When you generate an instance of any type in TorqueScript, the instance is flagged with the filename of the script that created it.  
 
@@ -260,4 +257,45 @@ By default TAML will do this however you can control whether it does so or not u
 * "ProgenitorUpdate" field.
 
 If you turn-off progenitor updates then the progenitor file will be the last executing script that caused the TAML file to be read.
+
+# Advanced TAML
+
+The remainder of the document is more advanced and covers how TAML writes and reads state for objects.  This is useful when designing types as you must always take persistence into account as part of the design.  It's no good designing a type or a full system only to have to then figure out how to write and read its states afterwards.
+
+# TAML compilation
+
+When you specify an object to write, this doesn't necessarily mean that it's the only object that will get written.  This is due to the fact that various objects "own" or "contain" other objects, otherwise known as "children" objects.
+
+When TAML writes an object it performs several stages of compilation:
+
+1. Find all static and dynamic fields to write
+2. Find any child objects to write
+3. Find any custom state to write
+
+### Static and Dynamic Field Compilation
+
+This stage is actually in two parts.  The first part is iterating all the static fields and querying whether the field should be written or not.  Note that this query is only done if the TAML option of "WriteDefaults" is not active as described previously.
+
+This is done by simply using the Torque field system which allows a developer to specify for each field a setter, getter and write-field functions like so:
+
+```cpp
+addProtectedField("Angle", TypeF32, NULL, &setAngle, &getAngle, &writeAngle, "");
+```
+
+In this example, the protected field is specifying a setter, getter and write functions although combinations of these are allowed.
+
+The "writeAngle" method is called by anything that needs to know if the field should be written or not.  In this case it's TAML calling it.  The "writeAngle" method in this example is defined as a method that determines if the angle is at its default or not.
+
+TAML quickly iterates all the static fields querying this and produces a list of static fields that need writing.
+
+Following this, TAML quickly iterates any dynamic fields that exist and adds them all because dynamic fields are just that, dynamic, and do not have any code related to them that can determine their meaning or if they should be written or not.
+
+### Children Object Compilation
+
+TAML will query the type to see if it implements the type [TamlChildren](https://github.com/GarageGames/Torque2D/blob/master/engine/source/persistence/taml/tamlChildren.h).  If it does then it queries how many children the object contains.  It then iterates each of those children perform a full compilation on each i.e. it will check for fields, for child objects and custom state as is being described here.
+
+This is the key to how writing a single object produces multiple objects being written.  This only occurs for types that have been specifically written to do this by implementing the "TamlChildren" type.  Notable types that do this are [SimSet](https://github.com/GarageGames/Torque2D/blob/master/engine/source/sim/simSet.h) which can contain as many other [SimObject](https://github.com/GarageGames/Torque2D/blob/master/engine/source/sim/simObject.h) as required and [Scene](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/scene/Scene.h) which contains [SceneObject](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject.h).
+
+
+
 
