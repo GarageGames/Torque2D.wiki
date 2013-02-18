@@ -67,17 +67,6 @@ The "TamlWrite()" and "TamlRead()" essentially remove the need to generate a TAM
 
 There is an exception to this, both the "TamlWrite()" and "TamlRead()" support additional arguments to specify the formats to use however that will be covered below.
 
-# TAML instance features
-
-TAML provides several features as listed here:
-
-* Multiple input/ouput formats, per-format options and auto-format detection
-* Write defaults on/off
-* Progenitor updating
-* Direct write and read
-
-The following goes into more detail on each of these features.
-
 ### Multiple formats
 
 TAML currently supports two named formats of:
@@ -200,11 +189,56 @@ You can change these meanings and reuse a TAML instance if you so desire like so
 
 Currently, TAML only supports a single file extension specification but it's a trivial matter to change this to support multiple extensions should it be required.
 
+When using the Binary format you can also specify whether binary compression is used or not.  This is used by default and you should not turn it off unless you have a good reason to do so.
 
+It is controlled with the following:
 
+* setBinaryCompression(true/false)
+* getBinaryCompression()
+* "BinaryCompression" field.
 
+### Writing Defaults
 
+When TAML determines that it needs to write out an object it checks each field to see if it should be written or not.  It does this internally using a mechanism that allows a type to say whether it currently wants to write the field or not.  In nearly all cases this decision is simply based upon whether the field is at its default or not.
 
+You can control whether TAML asks this question or not or put another way, whether it simply writes out all fields or only the ones that are not at their defaults.
 
+Writing out fields that are at their defaults results in larger files which are slower to read.  Also, setting fields that are already at their default when reading is a waste of time.  Some may prefer to have all the available fields for an object written out, sometimes used as a crude way of knowing what is available but this is not only an expensive way of doing things, it's also confusing to interpret because it's not easy to see how one object is configured differently than another as all fields are written.
 
+If you do wish to write all fields that are at defaults, you can control it using the following:
+
+* setWriteDefaults(true/false)
+* getWriteDefaults()
+* "WriteDefaults" field.
+
+By default, writing defaults is off.
+
+### Progenitor Update
+
+When you generate an instance of any type in TorqueScript, the instance is flagged with the filename of the script that created it.  
+
+For instance, let's say the following method is called and is compiled in the file "\T2D\foo.cs":
+
+```cpp
+function bar()
+{
+	// Create a sprite (this could be any SimObject).
+	%sprite = new Sprite();
+	
+	// Echo the progenitor file.
+	echo( %sprite.getProgenitorFile() );
+}
+```
+
+The above example would output "\T2D\foo.cs" as that is the script it was created in.
+
+This is extremely useful for debugging however, what does this have to do with TAML?  Because TAML can generate object instances as well and those instances are not defined inside a script but inside a TAML formatted file it makes sense for TAML to update the progenitor file to refer to the TAML formatted file itself.
+
+By default TAML will do this however you can control whether it does so or not using the following:
+
+* setProgenitorUpdate(true/false)
+* getProgenitorUpdate()
+* "ProgenitorUpdate" field.
+
+If you turn-off progenitor updates then the progenitor file will be the last executing script that caused the TAML file to be read.
 
