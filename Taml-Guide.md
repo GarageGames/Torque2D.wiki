@@ -296,6 +296,50 @@ TAML will query the type to see if it implements the type [TamlChildren](https:/
 
 This is the key to how writing a single object produces multiple objects being written.  This only occurs for types that have been specifically written to do this by implementing the "TamlChildren" type.  Notable types that do this are [SimSet](https://github.com/GarageGames/Torque2D/blob/master/engine/source/sim/simSet.h) which can contain as many other [SimObject](https://github.com/GarageGames/Torque2D/blob/master/engine/source/sim/simObject.h) as required and [Scene](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/scene/Scene.h) which contains [SceneObject](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/sceneobject/SceneObject.h).
 
+The [SimSet](https://github.com/GarageGames/Torque2D/blob/master/engine/source/sim/simSet.h) type is particularly useful as it allows you to persist a generic list of objects like so:
+
+```cpp
+%list = new SimSet();
+
+// Add some objects.
+%list.add( new ScriptObject() );
+%list.add( new ScriptObject() );
+%list.add( new ScriptObject() );
+
+// Write out the list.
+TamlWrite( %list, "list.taml" );
+
+```
+
+... which produces the following XML output:
+
+```xml
+<SimSet>
+   <ScriptObject/>
+   <ScriptObject/>
+   <ScriptObject/>
+</SimSet>
+```
+
+### Custom State
+
+When designing types you can simply expose state using Torques field system as long as the order at which fields are set is not critical.  If that serves your purposes then you do not need to perform any special work.
+
+_WIP_
+
+# XML Format
+
+_WIP_
+
+# TAML Callbacks
+
+TAML provides a [TamlCallbacks](https://github.com/GarageGames/Torque2D/blob/master/engine/source/persistence/taml/tamlCallbacks.h) type which defines all the callbacks that TAML will perform on any object being written or read.  This type is implemented by [SimObject](https://github.com/GarageGames/Torque2D/blob/master/engine/source/sim/simObject.h) so is available to every object that TAML can process.
 
 
+
+_WIP_
+
+# Summary
+
+_WIP_
 
