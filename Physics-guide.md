@@ -554,19 +554,31 @@ As you can see, you simply get the two scene objects involved in the contact.  T
 
 The format is as a space separated list containing the following items in the specified order:
 
-0. ShapeIndexA
-1. ShapeIndexB
-2. Collision Normal
-3. Contact World Point #1
-4. Collision Normal Impulse #1
-5. Collision Tangent Impulse #1
-6. Contact World Point #2 (Only if two contacts)
-7. Collision Normal Impulse #2 (Only if two contacts)
-8. Collision Tangent Impulse #2 (Only if two contacts)
+1. Collision Shape Index A
+2. Collision Shape Index B
+3. Collision Normal
+4. Contact World Point #1
+5. Collision Normal Impulse #1
+6. Collision Tangent Impulse #1
+7. Contact World Point #2 (Only if two contacts)
+8. Collision Normal Impulse #2 (Only if two contacts)
+9. Collision Tangent Impulse #2 (Only if two contacts)
 
-As you see, the first two items are the collision shape indexes that collided within each SceneObject.  When these collision shapes collided, Box2D supported detecting either one or two contact points (one or two touching points).  The following items list details of each contact point and list either one or two contact points.  If only a single contact point occurs then the second contact point details won't exist.
+As you see, the first two items are the collision shape indexes that collided within each SceneObject.  **These two items are the only two that are guaranteed to be returned.**  If this happens then it signifies that there are no contact points.  Whilst this may sound strange, Box2D doesn't produce contact points for collisions involving sensors.  In this instance you'll only know the two SceneObject and their collision shapes indexes.
+
+If you have at least a single contact point then you'll always get Collision Normal (item#3).
+
+For each contact point you'll get a Contact World Point, Normal Impulse and Tangent Impulse.  In the case of a single contact point this means you'll get items 4-6.  For two contact points you'll not only get items 4-6 but an additional contact of items 7-9.
 
 An example might be:
+
+```cpp
+function Scene::onCollision( %sceneObjectA, %sceneObjectB, %collisionDetails )
+{
+   echo( %collisionDetails );
+}
+```
+... where, assuming this has a single contact point, might echo ...
 
 ```cpp
 // Collision Shape A Index = 0
@@ -578,16 +590,15 @@ An example might be:
 "0 2 0.0 1.0 100.0 50.0 30.0 0.0"
 ```
 
-These are the details are:
+These are the details of each item are:
 
-* ShapeIndexA/B - Refer to the collision shapes involved in the collision.  You can use this to retrieve specific details about those collision shapes such as whether they are sensors, their friction, restitution etc.
+* Collision Shape Index A & B - Refers to the collision shapes involved in the collision.  You can use this to retrieve specific details about those collision shapes such as whether they are sensors, their friction, restitution etc.
 * Normal - This normal relates to the direction that an impulse will be applied to separate the two collision shapes.  In the case where either collision shape is a sensor, no impulse is applied however the collision normal is still calculated.  You could conceivably use this to apply your own impulse along the collision normal.
 * Contact World Point - These are known as support points and relate to the calculation of the collision normal and therefore the separating impulse.  Further information can be found in the Box2D manual.
 * Normal Impulse -  Is the impulse force used to separate the objects during the collision.   It is indicative of the forces involved in the collision.
 * Tangent Impulse - Is the impulse force used when calculating contact friction.
 
-
-It should be noted that both the contact normals and contact points come directly from Box2D itself.  You should be aware that if CCD (bullet) is not active then the contact points may not be on the perimeter of the collision shapes but in-fact are at the points where an impulse is applied to separate the objects.  With CCD active, these are always on the perimeter of the collision shape.  More information can be found in the Box2D documentation.
+Both the contact normals and contact points come directly from Box2D itself and Torque 2D does not manipulate them in any way.  If CCD (bullet) is not active then the contact points may not be on the perimeter of the collision shapes but in-fact are at the points where an impulse is applied to separate the objects.  With CCD active, these are always on the perimeter of the collision shape.  More information can be found in the Box2D documentation.
 
 As with all TorqueScript callbacks, extreme care should be taken on what actions occur during the callback.  If you wish to destroy an object involved in the collision you must always use the "safe delete" option and never immediately destroy an object as this can cause an exception.  Performing a safe delete operation will ensure no further collision callbacks occur should the object be involved in multiple contacts during that game loop however.
 
