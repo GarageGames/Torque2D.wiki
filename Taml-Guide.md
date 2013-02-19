@@ -334,7 +334,10 @@ Whilst the Binary format is difficult to describe and is not intended for editin
 As an example, here's a basic structure set up in the scripts:
 
 ```cpp
-%bookList = new SimSet();
+%bookList = new SimSet()
+{
+    Title="My Book List";
+};
 
 // Blatantly obvious advert: http://www.packtpub.com/torque-3d-game-development-cookbook/book
 %book1 = new ScriptObject()
