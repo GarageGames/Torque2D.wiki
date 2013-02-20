@@ -12,7 +12,9 @@ The physics size on the screen is dependent upon the view size of the camera.  I
 
 # Mounting
 
-In your come from the legacy Torque 2D product then you might be wondering where the "mounting" feature for scene objects has gone.  Mounting has been completely replaced by the use of physics joints.
+In your come from the legacy Torque 2D product then you might be wondering where the "mounting" feature for scene objects has gone.  Mounting has been replaced by the use of physics joints however it should be clear that while a fully rigid mount does exist in the form of a weld-joint, this may still provide less than satisfactory results in all cases.
+
+For absolutely rigid mounting you should consider using the [CompositeSprite](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/sceneobject/CompositeSprite_ScriptBinding.h) as it is essentially a single object that is composed of multiple sprites.
 
 # Ticking and Interpolation
 
@@ -612,6 +614,38 @@ function Scene::onEndCollision( %sceneObjectA, %sceneObjectB, %collisionDetails 
 In this case, the "%collisionDetails" always contains only the collision shape indexes i.e. items #1 and #2 in the "onCollision()" callback collision details.
 
 This therefore informs you when two scene objects stop contacting each other as well as the specific collision shape indexes.
+
+# Contact Gathering
+
+There are times when you want, for a specific object, to know all the contacts that the object has at any point in time without having to accumulate them yourself using the "onCollision()" and "onEndCollisionCallbacks()".
+
+You can turn this on for any SceneObject using:
+
+* setGatherContacts(true/false)
+* getGatherContacts()
+* "GatherContacts" field
+
+Contact gathering is off by default as it requires extra memory and processing to store all the contact information.  Contact gathering is still pretty efficient however having this feature on all the time for all objects would be extremely wasteful.
+
+When contact gathering is enabled, you can retrieve contacts using two SceneObject methods:
+
+* getContactCount()
+* getContact(contactIndex)
+
+If contact gathering is disabled, the contact count will always be zero.
+
+Here's an example of retrieving all contacts on an object:
+
+```cpp
+%count = %obj.getContactCount();
+
+for( %i = 0; %i < %count; %i++ )
+{
+   %contact = %obj.getContact( %i );
+   echo( %contact );
+}
+```
+The contact string returned is almost identical to the "onCollision()" collision details string (items #1 to #9 with all the contact point rules described there) however this string is **prefixed** with the SceneObject that this object is colliding with.
 
 # Joints
 
