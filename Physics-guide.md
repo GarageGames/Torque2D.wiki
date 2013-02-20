@@ -1,6 +1,6 @@
 # Introduction
 
-Box2D is a software-only physics engine that provides specialized 2D rigid-body physics.  More information on this library can be found [here](http://box2d.org/).  Most of the physics features exposed by Torque 2D have an analogy in Box2D therefore its [manaual](http://box2d.org/manual.pdf) is a good source of information.  Finally, this document won't described what concepts like "density", "restitution" or "collision shapes" mean as you can find those described in the Box2D manual.
+Box2D is a software-only physics engine that provides specialized 2D rigid-body physics.  More information on this library can be found [here](http://box2d.org/).  Most of the physics features exposed by Torque 2D have an analogy in Box2D therefore its [manual](http://box2d.org/manual.pdf) is a good source of information.  Finally, this document won't described what concepts like "density", "restitution" or "collision shapes" mean as you can find those described in the Box2D manual.
 
 # World Units
 
@@ -601,6 +601,17 @@ These are the details of each item are:
 Both the contact normals and contact points come directly from Box2D itself and Torque 2D does not manipulate them in any way.  If CCD (bullet) is not active then the contact points may not be on the perimeter of the collision shapes but in-fact are at the points where an impulse is applied to separate the objects.  With CCD active, these are always on the perimeter of the collision shape.  More information can be found in the Box2D documentation.
 
 As with all TorqueScript callbacks, extreme care should be taken on what actions occur during the callback.  If you wish to destroy an object involved in the collision you must always use the "safe delete" option and never immediately destroy an object as this can cause an exception.  Performing a safe delete operation will ensure no further collision callbacks occur should the object be involved in multiple contacts during that game loop however.
+
+With the collision callback on, you'll not only get a callback when a contact is made between two objects but you'll also get a callback for when the contact is lost between two objects like so:
+
+```cpp
+function Scene::onEndCollision( %sceneObjectA, %sceneObjectB, %collisionDetails )
+{
+}
+```
+In this case, the "%collisionDetails" always contains only the collision shape indexes i.e. items #1 and #2 in the "onCollision()" callback collision details.
+
+This therefore informs you when two scene objects stop contacting each other as well as the specific collision shape indexes.
 
 # Joints
 
