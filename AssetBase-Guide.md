@@ -67,9 +67,9 @@ The default is false.
 
 ### AssetAutoUnload (bool)
 
-This flag controls
+This flag controls whether the asset should automatically unload or not when the asset has no references actively being used.  As described in the [Asset Manager Guide](Asset-Manager-Guide) this can be overriden globally.
 
-The default is 
+The default is true.
 
 
 ### AssetPrivate (bool)
