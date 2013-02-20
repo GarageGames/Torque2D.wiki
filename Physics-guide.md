@@ -739,7 +739,7 @@ The basic example above shows adding a "distance" joint being created between tw
 
 Unlike collision shapes, joints are able to change some of their parameters after they have been created.  We have exposed all of these parameters for all joints.  This produced a lot of additional methods however they are named consistently (against the joint type) and so it should become easy to memorize the joint API after several uses.
 
-To suppliement the joint creation methods above, here's the list of methods that allowyou to modify each joint type after it has been created:
+To supplement the joint creation methods above, here's the list of methods that allowyou to modify each joint type after it has been created:
 
 * createDistanceJoint()
     * setDistanceJointLength()
@@ -795,6 +795,8 @@ To suppliement the joint creation methods above, here's the list of methods that
 	* getMotorJointMaxForce()
     * setMotorJointMaxTorque()
 	* getMotorJointMaxTorque()
+
+These Scene methods are defined [here](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/scene/Scene_ScriptBinding.h).
 
 ### Implicit Joint Destruction
 
