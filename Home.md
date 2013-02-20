@@ -44,6 +44,12 @@ In addition to GitHub we also have our own ZIP package that combines the Torque 
 * [Math _(Coming Soon)_](wiki/Math-Guide)
 * [Console _(Coming Soon)_](wiki/Console-Guide)
 
+### Reference Documentation
+
+* [Main Page](http://garagegames.github.com/Torque2D/)
+* [Types A-Z](http://garagegames.github.com/Torque2D/classes.html)
+* [Types Hierarchy](http://garagegames.github.com/Torque2D/hierarchy.html)
+* [Global Functions](http://garagegames.github.com/Torque2D/namespaceGlobal.html)
 
 ### Tutorials
 * [Video Tutorials](wiki/Video-tutorials)
