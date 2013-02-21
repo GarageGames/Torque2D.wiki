@@ -13,21 +13,47 @@ For an ImageAsset to be valid, it must contain at least a single frame i.e. fram
 
 # Exposed Fields
 
-The ImageAsset type exposes the following fields in addition to those it inherits:
+The ImageAsset type exposes the following fields in addition to those it inherits.  Shown are the equivalent methods available that perform the same action in setting and getting the respective field:
 
 * ImageFile
+    * setImageFile(fileName)
+    * getImageFile()
 * CellCountX
+    * setCellCountX(integer)
+    * getCellCountX():
 * CellCountY
+    * setCellCountY(integer)
+    * getCellCountY():
 * CellWidth
+    * setCellWidth(integer)
+    * getCellWidth():
 * CellHeight
+    * setCellHeight(integer)
+    * getCellHeight():
 * CellStrideX
+    * setCellStrideX(integer)
+    * getCellStrideX():
 * CellStrideY
+    * setCellStrideY(integer)
+    * getCellStrideY():
 * CellOffsetX
+    * setCellOffsetX(integer)
+    * getCellOffsetX():
 * CellOffsetY
+    * setCellOffsetY(integer)
+    * getCellOffsetY():
 * CellRowOrder
+    * setCellRowOrder(true/false)
+    * getCellRowOrder():
 * FilterMode
+    * setFilterMode(filterMode)
+    * getFilterMode():
 * Force16bit
+    * setForce16Bit(true/false)
+    * getForce16Bit():
 * ExplicitMode
+    * setExplicitMode(true/false)
+    * getExplicitMode():
 
 In the list above, only "ImageFile" is mandatory, all others are completely optional.
 
@@ -193,3 +219,20 @@ Torque 2D needs to improve in this area and support more modern texture compress
 
 ### ExplicitMode (bool)
 
+As you have seen, there are two ways to generate frames from an ImageAsset.  The first is to not specify any frame dimensions, in which case the whole image is assumed to be a single frame.  The second is to specify the layout and dimensions of "Cells" spanning the image.
+
+There is however a third way known as "explicit" mode.  It is explicit because it involves explicitly defining the positions of each and every cell within the image.
+
+This is by far the most powerful and flexible method as it lends itself well to using images where frames have been packed tightly together into a complex arrangement.  In this case, each frame needs to be specified.
+
+By default, explicit mode is "false".  Setting it to "true" however is only an indication of explicit mode, you still need to specify the frames themselves.
+
+There are two ways to discuss how this is one and both are covered now.
+
+### ImageAsset API
+
+
+
+### TAML format.
+
+When you save
