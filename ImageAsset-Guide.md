@@ -309,3 +309,45 @@ As you can see, the ImageAsset uses a custom property of "Cells" (this is TAML c
 The order that the "Cell" XML elements appear here are the order which the frames will be allocated i.e. the first one will be frame#0, the second frame#1 etc.
 
 If these were generated via writing out an ImageAsset then the order here is the order of cells in the ImageAsset as discussed previously.
+
+# Additional API
+
+The ImageAsset exposes a few additional methods that can be useful under certain circumstances.
+
+### getFrameCount()
+
+This method gets the count of frames that the ImageAsset defines.  If the frame count is zero then the asset is invalid and something has gone wrong.  There is no upper-limit to the number of frames allowed.
+
+### getFrameSize(frameIndex)
+
+This method returns the dimensions of each frame specified by the frame number (index).  Frame numbers are zero-based therefore they range from 0 to "getFrameCount()-1".  You can use this range to iterate all the frames in an ImageAsset.
+
+The frame size is in pixels and is returns as the frame width and height separated with a space like so:
+
+```cpp
+for( %i = 0; %i < %asset.getFrameCount(); %i++ )
+{
+   echo( %asset.getFrameSize( %i ) );
+}
+```
+
+Assuming the asset has only one frame with a width of 34 pixels and height of 78 pixels then it should output:
+```cpp
+"34 78"
+```
+
+### getImageWidth()
+
+This method returns the width (in pixels) of the source bitmap.  Note that this is the width of the image on disk and has nothing to do with any requirements for it to be a power-of-two in size.
+
+### getImageHeight()
+
+This method returns the height (in pixels) of the source bitmap.  Again, note that this is the height of the image on disk and has nothing to do with any requirements for it to be a power-of-two in size.
+
+### getImageSize()
+
+This method returns both the width and height (in pixels) of the source bitmap.  In other words, it's the source bitmap dimensions as returned individually by "getImageWidth()" & "getImageHeight()".
+
+### getIsImagePOT()
+
+This method returns whether the original source bitmap was a valid power-of-two in size or not.  You can calculate this yourself but this method performs it for you.  Whilst this method has limited value, it would allow an editor to highlight to an end-user that the image being used in the ImageAsset is not optimal in size in relation to not being a power-of-two in dimension.
