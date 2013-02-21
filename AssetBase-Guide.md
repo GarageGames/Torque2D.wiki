@@ -76,3 +76,27 @@ The default is true.
 ### AssetPrivate (bool)
 
 This is a read-only field and indicates whether the asset is currently marked as private.  Private assets are discussed in the [Asset Manager Guide](Asset-Manager-Guide) and exist dynamically in memory only i.e. they have no asset definition file on disk or elsewhere.  They are also not associated with any module.
+
+# Additional API
+
+The AssetBase exposes a few additional methods that can be useful under certain circumstances.
+
+### getAssetId()
+
+This method allows you to retrieve the asset-Id of an asset object instance.  Most of the time you won't actually be handling an actual asset object instance but rather its asset-Id.  You assign or retrieve these asset-Ids to other objects but these are just strings and not the actual assets.
+
+There are circumstances however when you do have an asset object instance and this method allows you to retrieve its asset-Id.
+
+### refreshAsset()
+
+This is a method that should be used with care.  It is an advanced asset method used to tell the asset to take its current state in memory and update its asset definition on disk.  This call is just a convenience and actually gets process by the asset system itself.
+
+In most cases, assets automatically update their asset definition on disk whenever any of their properties change.  This means that if you were to modify something such as an "[ImageAsset](https://github.com/GarageGames/Torque 2D/wiki/ImageAsset-Guide)" so that you changes the "ImageFile" it used then the asset would automatically refresh.
+
+The refresh would also notify all assets that refer to this asset such as would be the case if this asset was referenced by an [AnimationAsset](https://github.com/GarageGames/Torque2D/wiki/AnimationAsset-Guide).
+
+Also, anything currently using the asset would immediately be notified that the asset has changed which would cause objects in a Scene to render the new asset etc.
+
+Asset refreshing is a very powerful mechanism but during actual game-play, it is assumed that assets will generally be left unmodified and treated as immutable (although as this indicates, that isn't technically the case).
+
+More details on asset refreshing and how it can be controlled can be found in the [Asset Manager Guide](https://github.com/GarageGames/Torque2D/wiki/Asset-Manager-Guide).
