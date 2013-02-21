@@ -115,3 +115,18 @@ The example animation could start at any of the frames specified i.e. 0, 1, 2, 3
 
 When starting lots of animations at the same time, having them all synchronized can look very odd, especially if the animation represents something typically random in nature such as fire, a flicker light, a swarm of insects etc.  By using random start, you ensure that all these animations appear more random.
 
+# Additional API
+
+The AnimationAsset exposes a few additional methods that can be useful under certain circumstances.
+
+### getAnimationFrameCount([bool validatedFrames])
+
+This method gets the frames that compose the animation i.e. the frames originally specified in the TAML file.  They are returned as a space-separated list identical to how they were originally specified.
+
+More useful is that the animation frames specified are validated when the AnimationAsset is loaded.  During this validation, any frames that don't exist in the specified ImageAsset are discounted.
+
+Invalid frames don't invalidate the animation, they are simply dropped.  This often occurs when an ImageAsset is changed after an AnimationAsset has established a set of frames.  Reducing the number of frames in an ImageAsset might result in selected animation frames being invalid.
+
+This method allows you to optionally retrieve these "validated" frames by simply passing in "true" as the optional argument.  Again, this will return a space-separated list of frames.
+
+In a fully valid animation, both the specified animations frames and the validated animation frames will result in an identical string with identical animation frames.  This method at least allows you to determine something has gone wrong beyond seeing a warning in the console.
