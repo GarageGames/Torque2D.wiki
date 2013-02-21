@@ -31,7 +31,7 @@ In addition to GitHub we also have our own ZIP package that combines the Torque 
 * [Asset Manager](wiki/Asset-Manager-Guide)
     * [All Assets](wiki/AssetBase-Guide)
     * [Image Asset](wiki/ImageAsset-Guide)
-    * [Animation Asset _(Coming Soon)_](wiki/AnimationAsset-Guide)
+    * [Animation Asset](wiki/AnimationAsset-Guide)
     * [Audio Asset _(Coming Soon)_](wiki/AudioAsset-Guide)
     * [Particle Asset _(Coming Soon)_](wiki/ParticleAsset-Guide)
 * [TAML](wiki/Taml-Guide)
