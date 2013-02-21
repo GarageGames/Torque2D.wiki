@@ -136,6 +136,14 @@ If the cells start offset from the left of the image, you can specify this offse
 
 ### CellRowOrder (bool)
 
+This field controls how frame numbers are allocated to cells.
+
+When using cells, the ImageAsset will generate frames from frame #0 onwards.  The default for this generation is to look for cells horizontally i.e. cells order into rows.  This means that the first frame will be at the top-left cell, the next frame will be the next cell horizontally (assuming there is a next cell horizontally) and will continue to find cells as specified using "CellCountX".  When all the cells in that "row" have produced frames then the next row of cells will be processed according to "CellCountY".
+
+In other words, frame numbers are allocated moving horizontally from left to right in "rows" moving down to the next "row" and continuing until all the cells have been processed.
+
+This may not be how you wish to order your frames however.  An alternate strategy is to not allocate frames in a "row" order but do so in a "column" order.  By default "row order" is true but if you change this to "false" then "column order" is used where frame numbers are allocated vertically from top to bottom moving to the next "column" and continuing until all cells have been processed.
+
 ### FilterMode (enum)
 
 ### Force16bit (bool)
