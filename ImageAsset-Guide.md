@@ -146,6 +146,50 @@ This may not be how you wish to order your frames however.  An alternate strateg
 
 ### FilterMode (enum)
 
+When the texture is generated on the graphics card, the texture is associated with a texture filtering mode.  The two modes available are:
+
+* [Nearest Neighbor](http://en.wikipedia.org/wiki/Texture_filtering#Nearest-neighbor_interpolation)
+* [Bilinear](http://en.wikipedia.org/wiki/Texture_filtering#Bilinear_filtering)
+
+These are specified like this:
+
+```xml
+<ImageAsset
+    AssetName="Logo"
+    ImageFile="NiceLogo.png"
+    FilterMode="Nearest"/>
+```
+
+... or like this ...
+
+```xml
+<ImageAsset
+    AssetName="Logo"
+    ImageFile="NiceLogo.png"
+    FilterMode="Bilinear"/>
+```
+
+This allows you to control how the graphics card uses the texture on a per-ImageAsset basis.  This is known as the "local filter" for that asset and you are free to configure each asset however you like.
+
+You can however configure this using an engine-wide setting so you don't need to modify your assets.  This may be useful if you are reusing assets and don't wish the "style" of filtering to be specified in the assets themselves.
+
+You can specify the engine-wide filtering like this.
+
+```cpp
+$pref::T2D::imageAssetGlobalFilterMode = "Nearest";
+...
+$pref::T2D::imageAssetGlobalFilterMode = "Bilinear";
+```
+
+To stop using an engine-wide filtering then set the above variable to be an empty string.
+
 ### Force16bit (bool)
 
+When the bitmap is uploaded to the graphics card, it is typically uploaded as a 24 or 32-bit image where each color channel (RGB) and an optional alpha channel is 8-bits wide however you can save graphics card memory by getting Torque 2D to upload the image as a 16-bit image.  Depending on whether the bitmap contains an alpha channel or not, this typically means a red and blue with 5-bits and green with 6-bits or with an alpha channel, 4-bits for all color and alpha channels.
+
+The obvious downside is greatly reduced texture quality.
+
+Torque 2D needs to improve in this area and support more modern texture compression formats!
+
 ### ExplicitMode (bool)
+
