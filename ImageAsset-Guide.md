@@ -295,7 +295,7 @@ Here's an example of the ImageAsset TAML XML format using the same example above
 ```xml
 <ImageAsset
     AssetName="Stuff"
-    ImageFile="things.png"
+    ImageFile="things.png">
     <ImageAsset.Cells>
         <Cell Offset="0 0" Width="10" Height="20"/>
         <Cell Offset="10 0" Width="30" Height="15"/>
