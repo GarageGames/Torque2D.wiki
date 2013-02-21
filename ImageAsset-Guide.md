@@ -252,6 +252,7 @@ The ImageAsset has an internal list of frames.  It's this internal list that you
 
 // Configure the basic asset details.
 %asset.AssetName = "Stuff";
+%asset.ImageFile = "things.png"
 asset.ExplicitMode = true;
 
 // Configure the explicit cells i.e. frames.
@@ -288,3 +289,23 @@ Obviously you are free to either programmatically or manually produce the approp
 This can be seen in practice using TexturePacker in the following video [here](https://www.youtube.com/watch?v=B_RbjABrvlA).
 
 You can also find the TexturePacker exported in the tool folder of the repository [here](https://github.com/GarageGames/Torque2D/tree/master/tools/TexturePacker).
+
+Here's an example of the ImageAsset TAML XML format using the same example above generated using the ImageAsset API:
+
+```xml
+<ImageAsset
+    AssetName="Stuff"
+    ImageFile="things.png"
+    <ImageAsset.Cells>
+        <Cell Offset="0 0" Width="10" Height="20"/>
+        <Cell Offset="10 0" Width="30" Height="15"/>
+        <Cell Offset="40 60" Width="23" Height="10"/>
+    </ImageAsset.Cells>
+/>
+```
+
+As you can see, the ImageAsset uses a custom property of "Cells" (this is TAML custom formatting) which contains an unlimited number of "Cell" XML elements where each relates to an individual cell (frame).
+
+The order that the "Cell" XML elements appear here are the order which the frames will be allocated i.e. the first one will be frame#0, the second frame#1 etc.
+
+If these were generated via writing out an ImageAsset then the order here is the order of cells in the ImageAsset as discussed previously.
