@@ -27,7 +27,8 @@ Here's an example of all these being used by an [ImageAsset](ImageAsset-Guide) t
     AssetDescription="Really cool Ninja enemy images."
     AssetCategory="Enemy"
     AssetInternal="true"
-    AssetAutoUnload="true"	
+    AssetAutoUnload="true"
+...	
 />
 ```
 
