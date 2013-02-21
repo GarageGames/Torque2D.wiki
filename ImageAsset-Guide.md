@@ -41,6 +41,18 @@ The following is a complete description of each of these fields.
 
 ### ImageFile (string)
 
+This is the only mandatory field for the type.  It should refer to an image file that the engine can load.  It is not essential to add the file extension here as the engine will attempt different extensions for you that it knows it can load (it'll try what you originally specified, then add a ".png" then a ".jpg").
+
+If the image file could not be found or loaded then the asset is still generated however internally is is flagged as invalid.
+
+When a valid image file is found, this is used when the asset is eventually required.  The image file is loaded and uploaded as a single texture.   To do this, the image size must be supported by your graphics card as each graphics cards has a size limit for textures.
+
+For the image to be uploaded as a texture however it must be a power-of-two in size but Torque 2D will internally resize it if this is not the case so that it can be uploaded.  Torque 2D will not modified the image on the disk, it does this in-memory prior to uploading as a texture so the change is completely volatile.  It also has to do this whenever the asset is loaded from disk and so whilst the process is very fast, it does waste a little time but more importantly is wasted memory on the graphics card.
+
+If you turn-on the "metrics" on your SceneWindow i.e. something like 'SandboxScene.setDebugOn("metrics")' and look at the category "Textures", you'll see several entries that show you metrics like how many textures are resident on the graphics card, their total estimated size in bytes, how much main memory is used with images loaded into (ImageAsset releases its bitmaps so no need to worry about that) and finally how much waste their is on textures resident on the graphics card.  Texture waste is the "space" that was created to resize the original image into a texture that was is a power-of-two in size.  If your image was already a power-of-two in size then it will produce no waste so that's the optimal case.
+
+Torque 2D does not perform any packing of textures like legacy Torque 2D.  This was a major cause of performance and memory issues in that produce, especially on lower-end devices.  All those problems have been removed.  Texture packing and ensuring that the images loaded are now in the hands of artists and other content pipeline products.
+
 ### CellOffsetX (integer)
 
 ### CellOffsetY (integer)
