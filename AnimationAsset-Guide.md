@@ -119,7 +119,7 @@ When starting lots of animations at the same time, having them all synchronized 
 
 The AnimationAsset exposes a few additional methods that can be useful under certain circumstances.
 
-### getAnimationFrameCount([bool validatedFrames])
+### getAnimationFrameCount( [bool validatedFrames] )
 
 This method gets the frames that compose the animation i.e. the frames originally specified in the TAML file.  They are returned as a space-separated list identical to how they were originally specified.
 
