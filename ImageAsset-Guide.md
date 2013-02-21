@@ -231,8 +231,60 @@ There are two ways to discuss how this is one and both are covered now.
 
 ### ImageAsset API
 
+The following methods are available to configure the explicit cells:
 
+* clearExplicitCells()
+* addExplicitCell()
+* insertExplicitCell()
+* removeExplicitCell()
+* setExplicitCell()
+* getExplicitCellCount()
+
+Without going into detail on each of these calls as the relevant information can be found in the script-binding referenced at the top of this document (also in the automatically produced reference documentation), an overview of this process can be shown.
+
+Essentially, setting explicit mode on is the first thing to be done.  When this is done, all the other "Cell" fields are ignored.
+
+The ImageAsset has an internal list of frames.  It's this internal list that you can modify.  You can do this by simply adding, inserting, removing or clearing cell explicit cells like so:
+
+```cpp
+// Create a bare asset.
+%asset = new ImageAsset();
+
+// Configure the basic asset details.
+%asset.AssetName = "Stuff";
+asset.ExplicitMode = true;
+
+// Configure the explicit cells i.e. frames.
+%asset.addExplicitCell( 0, 0, 10, 20 );
+%asset.addExplicitCell( 10, 0, 30, 15 );
+%asset.addExplicitCell( 40, 60, 23, 10 );
+
+// Save it as an asset definition to be used by the asset system. 
+TamlWrite( %asset, "stuff.asset.taml" );
+```
+The "addExplicitCell" call (as can be seen in the documentation) takes the following arguments:
+
+* cellOffsetX
+* cellOffsetY
+* cellWidth
+* cellHeight
+
+These are the vital parameters of any cell.  The "cellOffsetX" and "cellOffsetY" specify the position of the cell top-left relative to the image top-left i.e. the X/Y offset from the top-left of the image.  The "cellWidth" and "cellHeight" obviously specify the width and height of that cell.
+
+The order of these cells in the list is the order in which frame numbers will be allocated i.e the first cell will be frame#0, the second frame#1 etc.
+
+You can have as many cells as you wish, they can overlap, the same cell regions can be specified more than once without issue if it helps.  In other words, you are free to do what you like.
+
+You can use the "insertExplicitCell()" to insert a cell into an existing list and "removeExplicitCell()" to remove a cell from the list.
+
+You **must** remember to set explicit mode to "true" prior to saving the asset otherwise the explicit cell details won't be saved.
 
 ### TAML format.
 
-When you save
+As you saw in the previous section, you can set explicit cells using the API provided by the ImageAsset type itself.  When you save the ImageAsset, it will save those explicit cells in its own custom format and that format is what is detailed here.
+
+Obviously you are free to either programmatically or manually produce the appropriate TAML file to generate these explicit cells.  Indeed, doing so programmatically would be a common way to produce an "export" of packed frames from other products.
+
+This can be seen in practice using TexturePacker in the following video [here](https://www.youtube.com/watch?v=B_RbjABrvlA).
+
+You can also find the TexturePacker exported in the tool folder of the repository [here](https://github.com/GarageGames/Torque2D/tree/master/tools/TexturePacker).
