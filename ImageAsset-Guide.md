@@ -35,11 +35,11 @@ Here's an example of the most basic form of an ImageAsset where only the mandato
 
 ```xml
 <ImageAsset
-    AssetName="NinjaImages"
-    ImageFile="Ninjas.png"	
+    AssetName="Gems"
+    ImageFile="Gems.png"	
 />
 ```
-This would produce an asset known as "NinjaImages" and produce a single texture from the image "Ninjas.png" which it expects to be located alongside where the XML ImageAsset file is.
+This would produce an asset known as "Gems" and produce a single texture from the image "Gems.png" which it expects to be located alongside where the XML ImageAsset file is.  There is no need to make the asset name match the image name but it can make keeping the relevant files together on disk easier with an alphabetic file sort.
 
 The following is a complete description of each of these fields.
 
@@ -52,8 +52,8 @@ If the image file could not be found or loaded then the asset is still generated
 You can refer to sub-folders here but using a format like:
 ```xml
 <ImageAsset
-    AssetName="NinjaImages"
-    ImageFile="artwork/Ninjas.png"	
+    AssetName="Gems"
+    ImageFile="artwork/Gems.png"	
 />
 ```
 Do not use the "." to indicate the current folder as this is already implicitly assumed.  You can however use ".." to indicate a parent folder but it is highly discouraged to store artwork in parent folders.
@@ -72,9 +72,23 @@ If you don't specify any "Cell" fields or don't use the "Explicit" mode describe
 
 However, it's a very common practice to divide the image into a regular grid of "cells".  All the "Cell" fields allow you to configure this grid of cells.
 
-The "CellCountX" and "CellCountY" control how many of these cells there are in the horizontal and vertical axis respectively.  These two fields multiplied together state how many frames are expected e.g. 
+The "CellCountX" and "CellCountY" control how many of these cells there are in the horizontal and vertical axis respectively.  These two fields multiplied together state how many frames are expected e.g a "CellCountX" of "5" and "CellCountY" of "10" would together produce fifty frames.
 
 ### CellWidth & CellHeight (integer)
+
+Controlling how many frames in the horizontal and vertical directions is the start however it's also vital that you configure the width and height of each cell.  This is what "CellWidth" and "CellHeight" do.
+
+So for example, if you have the following:
+
+```xml
+<ImageAsset
+    AssetName="Gems"
+    ImageFile="Gems.png"	
+    CellCountX="5"
+    CellCountY
+/>
+```
+
 
 ### CellStrideX & CellStrideY (integer)
 
