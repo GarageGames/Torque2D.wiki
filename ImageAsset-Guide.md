@@ -12,10 +12,6 @@ All assets are known engine types that allow instances to be created at runtime.
 The ImageAsset type exposes the following fields in addition to those it inherits:
 
 * ImageFile
-* Force16bit
-* FilterMode
-* ExplicitMode
-* CellRowOrder
 * CellOffsetX
 * CellOffsetY
 * CellStrideX
@@ -24,6 +20,10 @@ The ImageAsset type exposes the following fields in addition to those it inherit
 * CellCountY
 * CellWidth
 * CellHeight
+* CellRowOrder
+* FilterMode
+* ExplicitMode
+* Force16bit
 
 In the list above, only "ImageFile" is mandatory, all others are completely optional.
 
@@ -39,4 +39,28 @@ This would produce an asset known as "NinjaImages" and produce a single texture 
 
 The following is a complete description of each of these fields.
 
-### ImageFile (string - File-path)
+### ImageFile (string)
+
+### CellOffsetX (integer)
+
+### CellOffsetY (integer)
+
+### CellStrideX (integer)
+
+### CellStrideY (integer)
+
+### CellCountX (integer)
+
+### CellCountY (integer)
+
+### CellWidth (integer)
+
+### CellHeight (integer)
+
+### CellRowOrder (bool)
+
+### FilterMode (enum)
+
+### ExplicitMode (bool)
+
+### Force16bit (bool)
