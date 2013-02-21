@@ -60,7 +60,7 @@ Do not use the "." to indicate the current folder as this is already implicitly 
 
 When a valid image file is found, this is used when the asset is eventually required.  The image file is loaded and uploaded as a single texture.   To do this, the image size must be supported by your graphics card as each graphics cards has a size limit for textures.
 
-For the image to be uploaded as a texture however it must be a power-of-two in size but Torque 2D will internally resize it if this is not the case so that it can be uploaded.  Torque 2D will not modified the image on the disk, it does this in-memory prior to uploading as a texture so the change is completely volatile.  It also has to do this whenever the asset is loaded from disk and so whilst the process is very fast, it does waste a little time but more importantly is wasted memory on the graphics card.
+For the image to be uploaded as a texture however it must be a power-of-two in size but Torque 2D will internally re-size it if this is not the case so that it can be uploaded.  Torque 2D will not modifie the image on the disk, it does this in-memory prior to uploading as a texture so the change is completely volatile.  It also has to do this whenever the asset is loaded from disk and so whilst the process is very fast, it does waste a little time but more importantly is wasted memory on the graphics card.  It also only adds extra space to the right and bottom of the image, it does not rescale or change the image in any way so this change is completely transparent but is done purely for the benefit of the graphics card.
 
 If you turn-on the "metrics" on your SceneWindow i.e. something like 'SandboxScene.setDebugOn("metrics")' and look at the category "Textures", you'll see several entries that show you metrics like how many textures are resident on the graphics card, their total estimated size in bytes, how much main memory is used with images loaded into (ImageAsset releases its bitmaps so no need to worry about that) and finally how much waste their is on textures resident on the graphics card.  Texture waste is the "space" that was created to resize the original image into a texture that was is a power-of-two in size.  If your image was already a power-of-two in size then it will produce no waste so that's the optimal case.
 
@@ -83,14 +83,35 @@ So for example, if you have the following:
 ```xml
 <ImageAsset
     AssetName="Gems"
-    ImageFile="Gems.png"	
-    CellCountX="5"
-    CellCountY
-/>
+    ImageFile="Gems.png"
+    CellCountX="8"
+    CellCountY="8"
+    CellWidth="64"
+    CellHeight="64" />
 ```
+.. then it would be defining an asset named "Gems" with 8 x 8 frames (64) where each frame is a square 64x64 **pixels**.
 
+You can see this asset in the codebase:
+
+* [Gems Asset](https://github.com/GarageGames/Torque2D/blob/master/modules/ToyAssets/1/assets/images/gems.asset.taml)
+* [Gems Image](https://github.com/GarageGames/Torque2D/blob/master/modules/ToyAssets/1/assets/images/gems.png)
+
+It's important to remember that whilst the overall image size needs to be a power-of-two for upload to your graphics card as a texture, cell width or cell height can be anything from a single pixel to as wide or tall as the image.  Also, this example shows a 64x64 pixel cell size but the width and height don't have to be the same, you could have 1x50, 3x927, 321x33 etc.
+
+The fields "CellCountX", "CellCountY", "CellWidth" and "CellHeight" are used in combination and none should be omitted if any of the others are used i.e. they must all be used together.  If you only want a single frame then don't specify any of them and a single full-image frame is assumed in that case.
 
 ### CellStrideX & CellStrideY (integer)
+
+Typical cells are assumed to be next to each other i.e. the cell grid has no "spaces" in-between the cells.  If this isn't the case then you can control how the ImageAsset steps or "strides" from cell to cell in both the horizontal and vertical.
+
+By default, if you don't specify "CellStrideX" or "CellStrideY", the ImageAsset automatically sets them to be the "CellWidth" and "CellHeight" respectively.
+
+This means that you can set them to be whatever you like.  For instance, if each next cell in the horizontal has a single pixel space (gutter) in-between them then you want to set the "CellStrideX" to be the "CellWidth" plus one.  The same would go for any configuration in the vertical using "CellStrideY".
+
+Here's an example of that:
+
+
+
 
 ### CellOffsetX & CellOffsetY (integer)
 
