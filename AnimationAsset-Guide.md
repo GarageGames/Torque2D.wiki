@@ -38,3 +38,80 @@ The following is a complete description of each of these fields.
 
 This is a mandatory field and refers to the image asset that should be used as the source for frames.  This field should be an asset-Id that refers to an ImageAsset.  If it does not refer to a valid asset (or the module the asset is defined in has not been loaded) or it is not an ImageAsset or the asset is not valid then the animation is not be valid.
 
+An example is:
+
+```xml
+<AnimationAsset
+    AnimationName="FireAnimation"
+    Image="EffectsModule:FireImage"
+...
+/>
+```
+
+This example defines an animation named "FireAnimation" and refers to an ImageAsset named "FireImage" in the "EffectsModule" i.e. its asset-Id is "EffectsModule:FireImage".
+
+### AnimationFrames
+
+This is another mandatory field that specifies the actual frames to use from the selected ImageAsset.  You can select any number of frames and use each as many times as you like:
+
+```xml
+<AnimationAsset
+    AnimationName="FireAnimation"
+    Image="EffectsModule:FireImage"
+    AnimationFrames="0 1 2 3 4 5 4 3 2 1"
+/>
+```
+
+This example defines an animation that plays, in sequence, frames 0 to 5 to 1 i.e. it is a 10 frame animation.
+
+### Animation Time
+
+Whilst this field is not mandatory as it defaults to one (second), it's obviously important in determining how fast the animation runs.
+
+The animation time is how long it takes, in seconds, for the animation to play **all* the specified animation frames.
+
+```xml
+<AnimationAsset
+    AnimationName="FireAnimation"
+    Image="EffectsModule:FireImage"
+    AnimationFrames="0 1 2 3 4 5 4 3 2 1"
+    AnimationTime="5"    
+/>
+```
+
+This example plays all 10 frames in 5 seconds i.e. 0.5 seconds per frame.  You are free to use any value greater than zero including floating-point values.
+
+### Animation Cycle
+
+This is an optional field that controls whether the animation, when reaching the end of the selected frames should start again at the beginning or not.  By default, animation cycle is true therefore all animations are "cyclic" animations by default therefore unless you want an animation that plays only once then you do not need to specify it.
+
+```xml
+<AnimationAsset
+    AnimationName="FireAnimation"
+    Image="EffectsModule:FireImage"
+    AnimationFrames="0 1 2 3 4 5 4 3 2 1"
+    AnimationTime="5"    
+    AnimationCycle="false"
+/>
+```
+
+The example plays all 10 frame 0 to 5 to 1 then stops because the animation cycle is false.
+
+### Random Start
+
+This is an optional field that controls whether the animation, when starting, should start at a random selection of one of the specified frames.  By default, random start is off therefore the animation will start at the first frame specified.
+
+```xml
+<AnimationAsset
+    AnimationName="FireAnimation"
+    Image="EffectsModule:FireImage"
+    AnimationFrames="0 1 2 3 4 5 4 3 2 1"
+    AnimationTime="5"    
+    RandomStart="true"
+/>
+```
+
+The example animation could start at any of the frames specified i.e. 0, 1, 2, 3, 4, 5, 4, 3, 2 or 1.
+
+When starting lots of animations at the same time, having them all synchronized can look very odd, especially if the animation represents something typically random in nature such as fire, a flicker light, a swarm of insects etc.  By using random start, you ensure that all these animations appear more random.
+
