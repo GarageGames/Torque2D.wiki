@@ -47,7 +47,7 @@ The following is a complete description of each of these fields.
 
 This is the only mandatory field for the type.  It should refer to an image file that the engine can load.  It is not essential to add the file extension here as the engine will attempt different extensions for you that it knows it can load (it'll try what you originally specified, then add a ".png" then a ".jpg").
 
-If the image file could not be found or loaded then the asset is still generated however internally it is flagged as invalid.
+If the image file could not be found or loaded then the asset is still generated however internally it is flagged as invalid.  Additionally, you will see this as a warning in the console.
 
 You can refer to sub-folders here but using a format like:
 ```xml
@@ -73,6 +73,8 @@ If you don't specify any "Cell" fields or don't use the "Explicit" mode describe
 However, it's a very common practice to divide the image into a regular grid of "cells".  All the "Cell" fields allow you to configure this grid of cells.
 
 The "CellCountX" and "CellCountY" control how many of these cells there are in the horizontal and vertical axis respectively.  These two fields multiplied together state how many frames are expected e.g a "CellCountX" of "5" and "CellCountY" of "10" would together produce fifty frames.
+
+As with all the "Cell" fields described here, you must ensure that the frame areas existing within the dimensions of the image you specify.  If any of the configuration results in cells positioned beyond the dimensions of the image you specify then the whole ImageAsset is created but flagged as invalid.
 
 ### CellWidth & CellHeight (integer)
 
@@ -110,10 +112,27 @@ This means that you can set them to be whatever you like.  For instance, if each
 
 Here's an example of that:
 
+```xml
+<ImageAsset
+    AssetName="Gems"
+    ImageFile="Gems.png"
+    CellCountX="8"
+    CellCountY="8"
+    CellWidth="64"
+    CellHeight="64"
+    CellStrideX="70"
+    CellStrideY="80"/>
+```
 
+In this example, each cell is 64x64 but the next cell in the horizontal as indicated by "CellStrideX" is "70" pixels along i.e. there's a 16 pixel gap in-between.  In the vertical as indicated by the "CellStrideY", the next cell is "80" pixels down i.e. there's a "26" pixel gap in-between.
 
+You are free to only specify the horizontal or vertical strides if you so choose.
 
 ### CellOffsetX & CellOffsetY (integer)
+
+As you have seen, when calculating the area for each cell, a cell width, height and horizontal/vertical strides are used.  This however all assumes that the cells on the left of the image start at pixel 0 and likewise the cells on the top of the image start at pixel 0.  These are denoted by "CellOffsetX" and "CellOffsetY" respectively.
+
+If the cells start offset from the left of the image, you can specify this offset using "CellOffsetX".  It must always be a positive integer and defaults to zero if you don't specify it.  Likewise, if the cells start offset from the top of the image, you can specify this offset using "CellOffsetY".
 
 ### CellRowOrder (bool)
 
