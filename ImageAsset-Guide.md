@@ -2,6 +2,10 @@
 
 All assets are known engine types that allow instances to be created at runtime.  The "ImageAsset", like all assets, is derived from a base type of "[AssetBase](AssetBase-Guide)".  That means it includes all the fields from that type as well as adding its own fields specific to itself.
 
+The ImageAsset provides a way to refer to a single image file and produce logical frames that represent areas within the image itself.  It can represent a single frame or an unlimited number of frames.  Each frame is referenced using a zero-based index.
+
+For an ImageAsset to be valid, it must contain at least a single frame i.e. frame #0.
+
 # TorqueScript Bindings
 
 [ImageAsset](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/assets/ImageAsset_ScriptBinding.h)
@@ -12,18 +16,18 @@ All assets are known engine types that allow instances to be created at runtime.
 The ImageAsset type exposes the following fields in addition to those it inherits:
 
 * ImageFile
-* CellOffsetX
-* CellOffsetY
-* CellStrideX
-* CellStrideY
 * CellCountX
 * CellCountY
 * CellWidth
 * CellHeight
+* CellStrideX
+* CellStrideY
+* CellOffsetX
+* CellOffsetY
 * CellRowOrder
 * FilterMode
-* ExplicitMode
 * Force16bit
+* ExplicitMode
 
 In the list above, only "ImageFile" is mandatory, all others are completely optional.
 
@@ -43,7 +47,16 @@ The following is a complete description of each of these fields.
 
 This is the only mandatory field for the type.  It should refer to an image file that the engine can load.  It is not essential to add the file extension here as the engine will attempt different extensions for you that it knows it can load (it'll try what you originally specified, then add a ".png" then a ".jpg").
 
-If the image file could not be found or loaded then the asset is still generated however internally is is flagged as invalid.
+If the image file could not be found or loaded then the asset is still generated however internally it is flagged as invalid.
+
+You can refer to sub-folders here but using a format like:
+```xml
+<ImageAsset
+    AssetName="NinjaImages"
+    ImageFile="artwork/Ninjas.png"	
+/>
+```
+Do not use the "." to indicate the current folder as this is already implicitly assumed.  You can however use ".." to indicate a parent folder but it is highly discouraged to store artwork in parent folders.
 
 When a valid image file is found, this is used when the asset is eventually required.  The image file is loaded and uploaded as a single texture.   To do this, the image size must be supported by your graphics card as each graphics cards has a size limit for textures.
 
@@ -53,26 +66,24 @@ If you turn-on the "metrics" on your SceneWindow i.e. something like 'SandboxSce
 
 Torque 2D does not perform any packing of textures like legacy Torque 2D.  This was a major cause of performance and memory issues in that produce, especially on lower-end devices.  All those problems have been removed.  Texture packing and ensuring that the images loaded are now in the hands of artists and other content pipeline products.
 
-### CellOffsetX (integer)
+### CellCountX & CellCountY (integer)
 
-### CellOffsetY (integer)
+If you don't specify any "Cell" fields or don't use the "Explicit" mode described below then the ImageAsset will assume that the whole image is a single frame.  This makes defining "full frame" images used for things like backgrounds extremely easy.
 
-### CellStrideX (integer)
+However, it's a very common practice to divide the image into a regular grid of "cells".  All the "Cell" fields allow you to configure this grid of cells.
 
-### CellStrideY (integer)
+The "CellCountX" and "CellCountY" control how many of these cells there are in the horizontal and vertical axis respectively.  These two fields multiplied together state how many frames are expected e.g. 
 
-### CellCountX (integer)
+### CellWidth & CellHeight (integer)
 
-### CellCountY (integer)
+### CellStrideX & CellStrideY (integer)
 
-### CellWidth (integer)
-
-### CellHeight (integer)
+### CellOffsetX & CellOffsetY (integer)
 
 ### CellRowOrder (bool)
 
 ### FilterMode (enum)
 
-### ExplicitMode (bool)
-
 ### Force16bit (bool)
+
+### ExplicitMode (bool)
