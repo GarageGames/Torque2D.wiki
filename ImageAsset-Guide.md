@@ -15,43 +15,43 @@ For an ImageAsset to be valid, it must contain at least a single frame i.e. fram
 
 The ImageAsset type exposes the following fields in addition to those it inherits.  Shown are the equivalent methods available that perform the same action in setting and getting the respective field:
 
-* ImageFile
+* **ImageFile**
     * setImageFile(fileName)
     * getImageFile()
-* CellCountX
+* **CellCountX**
     * setCellCountX(integer)
     * getCellCountX():
-* CellCountY
+* **CellCountY**
     * setCellCountY(integer)
     * getCellCountY():
-* CellWidth
+* **CellWidth**
     * setCellWidth(integer)
     * getCellWidth():
-* CellHeight
+* **CellHeight**
     * setCellHeight(integer)
     * getCellHeight():
-* CellStrideX
+* **CellStrideX**
     * setCellStrideX(integer)
     * getCellStrideX():
-* CellStrideY
+* **CellStrideY**
     * setCellStrideY(integer)
     * getCellStrideY():
-* CellOffsetX
+* **CellOffsetX**
     * setCellOffsetX(integer)
     * getCellOffsetX():
-* CellOffsetY
+* **CellOffsetY**
     * setCellOffsetY(integer)
     * getCellOffsetY():
-* CellRowOrder
+* **CellRowOrder**
     * setCellRowOrder(true/false)
     * getCellRowOrder():
-* FilterMode
+* **FilterMode**
     * setFilterMode(filterMode)
     * getFilterMode():
-* Force16bit
+* **Force16bit**
     * setForce16Bit(true/false)
     * getForce16Bit():
-* ExplicitMode
+* **ExplicitMode**
     * setExplicitMode(true/false)
     * getExplicitMode():
 
