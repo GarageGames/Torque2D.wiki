@@ -1,5 +1,3 @@
-# Introduction
-
 Git is a powerful system for collaborating on projects and is something that you NEED to master if you intend to participate in and keep up to date with the Torque2D MIT (T2DMIT) project.
 
 The purpose of this guide is to get you started with T2D MIT and will focus exclusively on the use of Git-Bash.
@@ -12,7 +10,7 @@ Going through this tutorial at least once using **Git-Bash** will provide you wi
 
 You may then feel free to use the gui frontend of your choice but taking the time to learn the basics will pay off greatly down the line.
 
-### Important Git concepts  
+**Important Git concepts**
 
 Here are the basic terms you should familiarize yourself with before embarking on your journey.
 
@@ -28,7 +26,7 @@ Here are the basic terms you should familiarize yourself with before embarking o
 
 * **Staging Area** : Whenever you want to update your online *repository* (the one appearing in your github.com account), you first need to add your changes to your *staging area*. Modifying files locally will not automatically update your *staging area*'s contents.
 
-### Important Git commands
+**Important Git commands**
 
 * **Fetch** : *git fetch* will download the current state (containing updated and newly created *branches*) of an online *repository* without modifying your local repository. It places its results in .git/FETCH_HEAD.
 
