@@ -19,6 +19,7 @@ In addition to GitHub we also have our own ZIP package that combines the Torque 
 ### Getting Help
 * [Beginner Forum](http://www.garagegames.com/community/forums/84)
 * [Professional Forum](http://www.garagegames.com/community/forums/85)
+* [Tip of the Day](http://www.garagegames.com/community/forums/viewthread/133185)
 
 ### Getting Started
 * [What is Torque 2D?](wiki/Introduction)
