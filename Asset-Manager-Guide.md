@@ -36,7 +36,7 @@ The asset system maintains a database of available assets.  Available assets are
 
 When an asset is added to the database it can then be loaded, unloaded, renamed, deleted, removed etc.
 
-**INFO!  _This document refers to the "Asset System" but in actual fact, this is an engine type named "AssetManager".  At engine start-up an instance of this is automatically generated inside the engine itself.  This instance is exposed to the scripts by the named object "AssetDatabase".  It is named this because in Torque you cannot named an object the same as its type name.  The terms "Asset System", "AssetManager" & "AssetDatabase" can be used interchangeably to mean the same thing._**
+**INFO!  _This document refers to the "Asset System" but in actual fact, this is an engine type named "AssetManager".  At engine start-up an instance of this is automatically generated inside the engine itself.  This instance is exposed to the scripts by the named object "AssetDatabase".  It is named this because in Torque you cannot name an object the same as its type name.  The terms "Asset System", "AssetManager" & "AssetDatabase" can be used interchangeably to mean the same thing._**
 
 Assets typically contain the following information:
 
