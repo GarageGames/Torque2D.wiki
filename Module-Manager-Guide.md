@@ -364,4 +364,14 @@ In other words, the "ScopeSet" is useful as an aid to deleting objects you want 
 
 So far we've only seen a handful of module system functions but there are many more.  For typically day-to-day use, most of the others won't be useful as a majority are designed for administering modules by an editor system.  There are however several that are extremely useful depending on how you use modules.
 
+Here's a tour of all the functions that are exposed by the module system organized by features:
+
+### Module Scanning
+
+When you scan for modules, the module system will use by default the extension "module.taml".  You are free to change this using:
+```cpp
+ModuleDatabase.SetModuleExtension( "FunkyModules.taml" );
+```
+
+You are free to specify whatever you like for an extension.
 
