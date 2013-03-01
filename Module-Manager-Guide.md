@@ -257,7 +257,7 @@ Module dependencies are very powerful and they allow for very complex loading an
 
 Furthermore, module dependencies applies any time a module is loaded or unloaded so this means if you load a module group, any of the groups modules get their dependencies loaded as well.
 
-A final and critical rule to consider is that the module system uses the module Id to mean a unique piece of functionality.  This means that is will NOT allow the same module Id at different versions to be loaded under any circumstances.  If you attempt to do this you'll simply get a warning output to the log and the module won't load.  Having multiple versions of the same module on the disk doesn't mean they can be loaded at the same time.  This is expected because otherwise, those modules would potentially conflict in their operation.
+A final and critical rule to consider is that the module system uses the module Id to mean a unique piece of functionality.  This means that it will NOT allow the same module Id at different versions to be loaded under any circumstances.  If you attempt to do this you'll simply get a warning output to the log and the module won't load.  Having multiple versions of the same module on the disk doesn't mean they can be loaded at the same time.  This is expected because otherwise, those modules would potentially conflict in their operation.
 
 # Module Disabling
 
