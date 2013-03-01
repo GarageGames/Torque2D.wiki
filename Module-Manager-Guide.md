@@ -254,3 +254,42 @@ Module dependencies are very powerful and they allow for very complex loading an
 
 Furthermore, module dependencies applies any time a module is loaded or unload so this means if you load a module group, any of the groups modules get their dependencies loaded as well.
 
+# Module Disabling
+
+By default every module is enabled but there may be times when you don't want it to be loaded by the module system.  Instead of having to move the module outside of the folders being scanned by your application you can simply disable the module like so:
+
+```xml
+<ModuleDefinition
+	ModuleId="BlueModule"
+	VersionId="1"
+	Enabled="0"/>
+```
+
+The module system will acknowledge the module by outputing to the log that the module was found but not loaded because it was disabled.  Also, you should be careful when disabling modules that are depended on by other modules as doing so will also stop those modules from loading.
+
+# Module Deprecation
+
+You can mark a module as being deprecated.  This won't stop the module from being loaded however it will output a warning to the log saying that a deprecated module is being loaded.  This can serve as a hint to use a newer version of a module or perhaps a different module Id altogether.  It is also useful for an editor in indicating to the end-user that a module is deprecated.
+
+You flag a module as deprecated like so:
+
+```xml
+<ModuleDefinition
+	ModuleId="RedModule"
+	VersionId="1"
+	Deprecated="1"/>
+```
+
+# Module Description and Author
+
+Whilst the module system doesn't actually use either the module description or author, they are both useful fields for identification and can be used to display to the end-user for various purposes.
+
+You can configure these like so:
+
+```xml
+<ModuleDefinition
+	ModuleId="GreenModule"
+	VersionId="1"
+	Description="The really useful green module."
+	Author="Mr Green, GreenSoft Inc."/>
+```
