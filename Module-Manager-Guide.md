@@ -73,6 +73,7 @@ As you can see, the module definition is a simple type that contains fields that
 * Description - The description typically used for debugging purposes but can be used for anything.
 * Author - The author of the module.
 * Group - The module group used typically when loading modules as a group.
+* Type - The module type typically used to distinguish modules during module enumeration.  Optional: If not specified then the type is empty although this can still be used as a pseudo 'global' type for instance.
 * Dependencies - A comma-separated list of module Ids/VersionIds (<ModuleId>=<VersionId>,<ModuleId>=<VersionId>,etc) which this module depends upon. Optional: If not specified then no dependencies are assumed.
 * ScriptFile - The name of the script file to compile when loading the module.  Optional.
 * CreateFunction - The name of the function used to create the module.  Optional: If not specified then no create function is called.
@@ -298,6 +299,19 @@ You can configure these like so:
 	Author="Mr Green, GreenSoft Inc."/>
 ```
 
+# Module Type
+
+You can assign a module to a type and whilst the module system doesn't use this, it can prove extremely useful when finding modules using the "find" functions that the module system provides (covered later in the document).  Typicaly the type is used to filter modules from each other.  For instance, let's say you had a bunch of modules that provided "art" packs, you could assign the type as "ArtPack" like so:
+```xml
+<ModuleDefinition
+	ModuleId="PlatformArtPack"
+	VersionId="1"
+	Description="Lots of cool platform assets."
+	Type="ArtPack"/>
+```
+
+You can then use the "find" functions (detailed later) to find modules of the type "ArtPack".  You are free to use anything here as it is simply a string.  YOu can think of the "Type" as analogous to a category.
+
 # Module Scripts
 
 So far we've seen how to load and unload modules as well as how to configure various aspects but we've not yet seen how to actually utilize them in a real situation.
@@ -374,4 +388,132 @@ ModuleDatabase.SetModuleExtension( "FunkyModules.taml" );
 ```
 
 You are free to specify whatever you like for an extension.
+
+### Module Loading and Unload
+
+You've already seen some of the module load and unload functions but a complete list being used is:
+```cpp
+// Load the module group "CoreStuff".
+ModuleDatabase.LoadGroup( "CoreStuff" );
+
+// Unload the module group "CoreStuff".
+ModuleDatabase.UnloadGroup( "CoreStuff" );
+
+// Explicitly load the module "Game" at version "3".
+ModuleDatabase.LoadExplicit( "Game", 3 );
+
+// Explicitly unload the module "Game" at version "3".
+ModuleDatabase.UnloadExplicit( "Game", 3 );
+```
+
+### Module Searching
+
+It's important to not only be able to load and unload modules but be able to find them in the first place!  This is important when you are dynamically loading modules.  This might be because you're using certain modules as dynamic asset content or maybe code plug-ins.  No matter the use, being able to find modules is important.
+
+In all cases, when you "find" a module you get a Torque object.  This object is actually the "ModuleDefinition" instance that was loaded when scanning for module definitions.  Each module has one and it has all the fields previously described.
+
+A brief example of these functions are presented however you should refer to the reference documentation for more details.
+
+Let's start with the most basic find function:
+```cpp
+// Find the "Game" module at version 3.
+%module = ModuleDatabase.findModule( "Game", 3 );
+
+// Output its description.
+echo( %module.Description );
+```
+
+As you can see, you can find any Module Id at a specific Version Id and the object returned is the module definition itself.  This allows you to access all the module definitons state including things like its description, author, dependencies etc.
+
+Another find mechanism allows you to find all modules or only modules that are currently loaded.  Whilst this may seem very specific, it's extremely useful for an module editor:
+
+```cpp
+// Find all modules 
+%allModules = ModuleDatabase.findModules( false );
+
+// Find only loaded modules 
+%loadedModules = ModuleDatabase.findModules( true );
+```
+In this case you get a space-separated list of module-definition objects.
+
+
+A more useful find mechanism is to be able to find modules by their "Type" field.  Recall that you can assign a "Type" to any module to indicate its usage such as "ArtPack" or "PlugIn" etc.
+
+Here's how you search for modules of a specific "Type":
+
+```cpp
+// Find all "ArtPack" modules.
+%artPacks = ModuleDatabase.findModuleTypes( "ArtPack" );
+```
+
+### Module Copying and Synchronization
+
+	This is a complex topic and will be detailed later!
+
+The following methods will be detailed:
+* copyModules()
+* synchronizeDependencies()
+
+### Module Merging and Updates
+
+	This is a complex topic and will be detailed later!
+
+The following methods will be detailed:
+* isModuleMergeAvailable()
+* canMergeModules()
+* mergeModules
+
+### Module Events and Listeners
+
+When a module system performs an important action it raises a corresponding event.  The following events are raised:
+
+* onModuleRegister - Called when a module is scanned, validated and finally registered.
+* onModulePreLoad - Called prior to a module loading
+* onModulePostLoad - Called after a module has been loaded
+* onModulePreUnload - Called prior to a module unloading
+* onModulePostUnload - Called after a module has been unloaded
+
+The module system allows you to register your own objects to receive these notifications by using the following methods:
+
+* addListener()
+* removeListener()
+
+When you perform these actions from TorqueScript, you can designate an object as a listener.  When this happens, the module system will then perform the above callbacks on the object(s) you specify like so:
+```cpp
+// Create a listener object.
+new ScriptObject(MyModuleListener);
+
+// Add my object as a listener.
+ModuleDatabase.addListener(MyModuleListener);
+```
+
+If you were to do the above then you could receive notifications like so:
+```cpp
+function MyModuleListener::onModuleRegister( %module )
+{
+}
+
+function MyModuleListener::onModulePreLoad( %module )
+{
+}
+
+function MyModuleListener::onModulePostLoad( %module )
+{
+}
+
+function MyModuleListener::onModulePreUnload( %module )
+{
+}
+
+function MyModuleListener::onModulePostUnload( %module )
+{
+}
+```
+
+If knowing when modules are registered, loading or unloaded is required then this functionality will provide that information.
+
+If the object designated as a listener implements the interface class "[ModuleCallbacks](https://github.com/GarageGames/Torque2D/blob/master/engine/source/module/moduleCallbacks.h)" then it will additionally receive direct callbacks in C++.
+
+
+
 
