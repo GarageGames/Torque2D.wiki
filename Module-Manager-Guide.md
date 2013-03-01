@@ -80,7 +80,7 @@ As you can see, the module definition is a simple type that contains fields that
 * DestroyFunction - The name of the function used to destroy the module.  Optional: If not specified then no destroy function is called.
 * ScopeSet - The scope set used to control the lifetime scope of objects that the module uses.  Objects added to this set are destroyed automatically when the module is unloaded.
 * AssetTagsManifest - The name of tags asset manifest file if this module contains asset tags.  Optional: If not specified then no asset tags will be found for this module.  Currently, only a single asset tag manifest should exist.
-* Synchronized - Whether the module is should be synchronized or not.  Optional: If not specified then the module is not synchronized.
+* Synchronized - Whether the module should be synchronized or not.  Optional: If not specified then the module is not synchronized.
 * CriticalMerge - Whether the merging of a module prior to a restart is critical or not.  Optional: If not specified then the module is not merge critical.
 
 # Module Layout
