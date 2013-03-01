@@ -255,7 +255,7 @@ The golden rule for module dependencies is that if you have a module that depend
 
 Module dependencies are very powerful and they allow for very complex loading and unload situations and dependencies.  For instance, if you load a module explicitly, not only will any dependencies be loaded but also their dependencies will be loaded as well.  This is completely recursive i.e. module dependencies form a dependency directed-graph.  The module system can also detect cycles in the loading dependencies which obviously cannot be satisfied and refuse to load as well as raising a warning to the log.
 
-Furthermore, module dependencies applies any time a module is loaded or unload so this means if you load a module group, any of the groups modules get their dependencies loaded as well.
+Furthermore, module dependencies applies any time a module is loaded or unloaded so this means if you load a module group, any of the groups modules get their dependencies loaded as well.
 
 A final and critical rule to consider is that the module system uses the module Id to mean a unique piece of functionality.  This means that is will NOT allow the same module Id at different versions to be loaded under any circumstances.  If you attempt to do this you'll simply get a warning output to the log and the module won't load.  Having multiple versions of the same module on the disk doesn't mean they can be loaded at the same time.  This is expected because otherwise, those modules would potentially conflict in their operation.
 
