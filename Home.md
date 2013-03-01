@@ -29,7 +29,7 @@ In addition to GitHub we also have our own ZIP package that combines the Torque 
 * [Cloning the repository & working with Git](wiki/Cloning-the-repo-and-working-with-Git)
 
 ### Guides
-* [Module Manager _(Coming Soon)_](wiki/Module-Manager-Guide)
+* [Module Manager _(IN PROGRESS)_](wiki/Module-Manager-Guide)
 * [Asset Manager](wiki/Asset-Manager-Guide)
     * [All Assets](wiki/AssetBase-Guide)
     * [Image Asset](wiki/ImageAsset-Guide)
