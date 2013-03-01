@@ -251,7 +251,7 @@ You specify as many module dependencies as you like by using comma separation li
 	Dependencies="GameCore=1,AICore=2,AudioCore=1,PlugInCore=6"/>
 ```
 
-The golden rule for module dependencies are that if you have a module that depends on another module being loaded whether that be because you directly uses its functions directly or indirectly use its data, you must always declare a dependency on it.
+The golden rule for module dependencies is that if you have a module that depends on another module being loaded whether that be because you directly uses its functions directly or indirectly use its data, you must always declare a dependency on it.
 
 Module dependencies are very powerful and they allow for very complex loading and unload situations and dependencies.  For instance, if you load a module explicitly, not only will any dependencies be loaded but also their dependencies will be loaded as well.  This is completely recursive i.e. module dependencies form a dependency directed-graph.  The module system can also detect cycles in the loading dependencies which obviously cannot be satisfied and refuse to load as well as raising a warning to the log.
 
