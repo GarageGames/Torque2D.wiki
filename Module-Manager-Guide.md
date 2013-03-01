@@ -354,4 +354,10 @@ It's important to remember that whilst the "ScriptFile" will be compiled only on
 
 # ScopeSet
 
+As shown in the previous section, the module system will generate a named object and call both the specified "CreateFunction" and "DestroyFunction" on it.  This "ScopeSet" is extremely useful for other reasons however.  The actual object created as the "ScopeSet" is a "[SimSet](https://github.com/GarageGames/Torque2D/blob/master/engine/source/sim/simSet.cc)" and because of this you are free to any any objects you wish to it.  The reason you might do this is because of the fact that the "ScopeSet" is not only deleted when the module is unloaded but it also deletes any objects that have been added to it.
+
+In other words, the "ScopeSet" is useful as an aid to deleting objects you want removed when the module unloads.  These are typically objects such as GUI controls but can be anything.
+
+# Module Manager
+
 
