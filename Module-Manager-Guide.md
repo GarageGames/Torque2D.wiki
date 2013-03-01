@@ -254,6 +254,8 @@ Module dependencies are very powerful and they allow for very complex loading an
 
 Furthermore, module dependencies applies any time a module is loaded or unload so this means if you load a module group, any of the groups modules get their dependencies loaded as well.
 
+A final and critical rule to consider is that the module system uses the module Id to mean a unique piece of functionality.  This means that is will NOT allow the same module Id at different versions to be loaded under any circumstances.  If you attempt to do this you'll simply get a warning output to the log and the module won't load.  Having multiple versions of the same module on the disk doesn't mean they can be loaded at the same time.  This is expected because otherwise, those modules would potentially conflict in their operation.
+
 # Module Disabling
 
 By default every module is enabled but there may be times when you don't want it to be loaded by the module system.  Instead of having to move the module outside of the folders being scanned by your application you can simply disable the module like so:
@@ -293,3 +295,63 @@ You can configure these like so:
 	Description="The really useful green module."
 	Author="Mr Green, GreenSoft Inc."/>
 ```
+
+# Module Scripts
+
+So far we've seen how to load and unload modules as well as how to configure various aspects but we've not yet seen how to actually utilize them in a real situation.
+
+The most common use for a module is to host code.  When a module is loaded, it's common to want to define code to run and even automatically run a specific function.  Also, when unloading the module it's common to want to also run a specific function.  If you are not hosting code then none of this section is relevant and you can omit the fields it refers to.
+
+A module allows by using three fields:
+
+* ScriptFile
+* CreateFunction
+* DestroyFunction
+
+You typically set them up like so:
+
+```xml
+<ModuleDefinition
+	ModuleId="BlueModule"
+	VersionId="1"
+	ScriptFile="main.cs"
+	CreateFunction="create"
+	DestroyFunction="destroy"/>
+```
+
+The script file field allows you to specify a [TorqueScript](TorqueScript-Overview) file to compile when the module is loaded for the first time.  In the example above, it will execute the file "main.cs" that resides alongside the module definition TAML file itself.  This file can be named anything you like and does not have to be "main.cs".
+
+Compiling a TorqueScript file is useful in that any functions defined by the compilation suddenly become available to be called by other code.  It is however useful to execute a "create" function when the module loads that enables you to perform an action when the module is loaded.  The same goes for executing a "destroy" function when the module is unloaded.  You define these with the "CreateFunction" and "DestroyFunction" fields.
+
+These functions however are not global functions i.e. they are NOT defined like this:
+```cpp
+function create()
+{
+}
+
+function destroy()
+{
+}
+```
+
+The reason they are not like this is because there is a high likelyhood of those functions already being defined in which case Torque replaces the previous functions which can cause extremely hard to track bugs.  Instead, the module system requires that you do this:
+```cpp
+function BlueModule::create(%this)
+{
+}
+
+function BlueModule::destroy(%this)
+{
+}
+```
+This works because when a module is loaded, the module system generates an object named the same as the module Id that is being loaded.  This is known as the modules "ScopeSet" and will be covered in the next section.
+
+You should try to stick to using the namespace of the module Id i.e. "BlueModule" shown above if possible to avoid function naming conflicts however if you are careful about your naming then you can avoid this situation.  The potential for conflict can be high however if you are not in a position to supervise all the module functions that will be working together in the application i.e. if you were to accept third-party modules.
+
+Obviously, caution is indicated here.
+
+It's important to remember that whilst the "ScriptFile" will be compiled only once when the module is initially loaded, both the "CreateFunction" and the "DestroyFunction" will be call whenever the module is loaded or unloaded.
+
+# ScopeSet
+
+
