@@ -519,3 +519,11 @@ If the object designated as a listener implements the interface class "[ModuleCa
 As has been shown, when a module is loaded or unloaded, events are raise which allows third parties to be notified of those events.  This is utilized to great effect by the [Asset System](https://github.com/GarageGames/Torque2D/wiki/Asset-Manager-Guide).  When a module is loaded, the asset system needs to scab for assets in the module and likewise, when a module is unloaded, it needs to remove those assets.  It does this by listening for the module load and unload events and performing the appropriate actions.
 
 The asset system registers itself as a listener to module events [here](https://github.com/GarageGames/Torque2D/blob/master/engine/source/game/defaultGame.cc) in "initializeGame()".  More information on the actions it takes can be found in the asset system documentation.
+
+# Multiple Module Systems
+
+As already stated, the module system is simply an engine type of "ModuleManager" which the engine initially creates as a named object of "ModuleDatabase".  This is known as the primary module system however, you are free to generate more than one module system if you so desire.  This can be useful in more advanced module management scenarios.
+
+For instance, you may want to keep track, loading/unloading a specific set of modules in a different location than your primary modules and whilst you are free to scan modules in multiple locations using the primary module system, it may be convenient to use a separate module manager instance.  A good reason for this is because currently, there is no way to "unregister" a module.  If you were to use a separate module manager then simply deleting the module manager instance would result in the modules being removed from memory.
+
+There are other advanced scenarios such as when manipulating modules on the disk including copying and merging modules for product updates.  All these features were used by separate module managers in previous projects.
