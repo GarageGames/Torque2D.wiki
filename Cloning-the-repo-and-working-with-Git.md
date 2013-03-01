@@ -160,7 +160,7 @@ To switch to a branch, making it the currently active branch, type in :
 
 As an example, in order to return to your master branch, you would type in
 
-	git checkout master.
+	git checkout master
 
 -------------------------
 
