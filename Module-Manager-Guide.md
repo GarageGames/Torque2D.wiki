@@ -12,6 +12,8 @@ The module system is designed to provide users with a unit of reuse for both cod
 * Module Load/Unload Notifications
 * Module Synchronization/Publishing
 
+Essentially a module can contain code and/or data (typically assets) and its code can be tasked for almost any purpose.  For instance, a module might represent a sub-system in your game or perhaps a plug-in tool for your editor, even an asset-pack.
+
 # Prerequisite Knowledge
 
 The module system use [TAML](Taml-Guide) to load-up module definition files that declare a module so basic knowledge of that is essential.  At the very least, knowing how to modify the TAML XML format is required.
@@ -47,7 +49,7 @@ ModuleDatabase.scanModules( "MyModules" );
 
 The function "scanModules" will scan for modules defined in the path you specify.  You can specify any path you so choose, in this case it's a sub-folder named "MyModules".  By default, this function will automatically recurse all sub-folders of the location you specify searching for module definitions.  If you don't want it to do that then you can pass a second argument that specifies whether you want to search the root of the location you specify only i.e. if you specify "false" as the second argument then it'll scan the root only.
 
-The module system will scan for files ending in "module.taml" and will check to see if the file contains a type "ModuleDefinition".
+The module system will scan for files ending in "module.taml" (this can be changed) and will check to see if the file contains a type "ModuleDefinition".
 
 A bare minimum module definition file would look like this:
 ```xml
@@ -359,5 +361,7 @@ As shown in the previous section, the module system will generate a named object
 In other words, the "ScopeSet" is useful as an aid to deleting objects you want removed when the module unloads.  These are typically objects such as GUI controls but can be anything.
 
 # Module Manager
+
+So far we've only seen a handful of module system functions but there are many more.  For typically day-to-day use, most of the others won't be useful as a majority are designed for administering modules by an editor system.  There are however several that are extremely useful depending on how you use modules.
 
 
