@@ -242,7 +242,7 @@ ModuleManager.UnloadExplicit( "Game", 1 );
 
 ... the module system would first look for the "Game" module dependencies and see the "GameCore" dependency.  It then reduces the reference count for "GameCore" and if it is zero i.e. nothing is currently referencing the "GameCore" module then it unloads it.  It then proceeds to unload the "Game" module itself.
 
-You specify as many module dependencies as you like by using command separation like so:
+You specify as many module dependencies as you like by using comma separation like so:
 
 ```xml
 <ModuleDefinition
