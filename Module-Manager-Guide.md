@@ -310,7 +310,7 @@ You can assign a module to a type and whilst the module system doesn't use this,
 	Type="ArtPack"/>
 ```
 
-You can then use the "find" functions (detailed later) to find modules of the type "ArtPack".  You are free to use anything here as it is simply a string.  YOu can think of the "Type" as analogous to a category.
+You can then use the "find" functions (detailed later) to find modules of the type "ArtPack".  You are free to use anything here as it is simply a string.  You can think of the "Type" as analogous to a category.
 
 # Module Scripts
 
