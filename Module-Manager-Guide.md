@@ -527,3 +527,13 @@ As already stated, the module system is simply an engine type of "ModuleManager"
 For instance, you may want to keep track, loading/unloading a specific set of modules in a different location than your primary modules and whilst you are free to scan modules in multiple locations using the primary module system, it may be convenient to use a separate module manager instance.  A good reason for this is because currently, there is no way to "unregister" a module.  If you were to use a separate module manager then simply deleting the module manager instance would result in the modules being removed from memory.
 
 There are other advanced scenarios such as when manipulating modules on the disk including copying and merging modules for product updates.  All these features were used by separate module managers in previous projects.
+
+As an example, you are free to do this:
+```cpp
+// Create my module manager.
+%myModuleManager = new ModuleManager();
+
+// Scan for modules using my module manager.
+%myModuleManager.ScanModules( "MyModuleStuff" );
+```
+You should be extremely careful to not load the same modules loaded by other module managers as that will cause undefined results.  When using this method you should preferably be scanning/working with modules in completely different locations.
