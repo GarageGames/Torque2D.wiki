@@ -615,9 +615,9 @@ The format is as a space separated list containing the following items in the sp
 8. Collision Normal Impulse #2 (Only if two contacts)
 9. Collision Tangent Impulse #2 (Only if two contacts)
 
-As you see, the first two items are the collision shape indexes that collided within each SceneObject.  **These two items are the only two that are guaranteed to be returned.**  If this happens then it signifies that there are no contact points.  Whilst this may sound strange, Box2D doesn't produce contact points for collisions involving sensors.  In this instance you'll only know the two SceneObject and their collision shapes indexes.
+As you see, the first two items are the collision shape indexes that collided within each SceneObject.  **These two items are the only two that are guaranteed to be returned.**  If this happens then it signifies that there are no contact points.  Whilst this may sound strange, Box2D doesn't produce contact points for collisions involving sensors and therefore nothing can be returned.  In this instance you'll only know the two SceneObject and their collision shapes indexes.
 
-If you have at least a single contact point then you'll always get Collision Normal (item#3).
+If you have at least a single contact point then you'll also get a Collision Normal (item#3).
 
 For each contact point you'll get a Contact World Point, Normal Impulse and Tangent Impulse.  In the case of a single contact point this means you'll get items 4-6.  For two contact points you'll not only get items 4-6 but an additional contact of items 7-9.
 
@@ -635,12 +635,14 @@ function Scene::onCollision( %this, %sceneObjectA, %sceneObjectB, %collisionDeta
 // Collision Shape A Index = 0
 // Collision Shape B Index = 2
 // Collision Normal = (0.0, 1.0)
-// Contact World Point = (100.0, 50.0)
-// Normal Impulse = 30.0
-// Tangent Impulse = 0.0
-"0 2 0.0 1.0 100.0 50.0 30.0 0.0"
+// Contact World Point #1 = (100.0, 50.0)
+// Normal Impulse #1 = 30.0
+// Tangent Impulse #1 = 0.0
+// Contact World Point #2 = (100.0, 60.0)
+// Normal Impulse #2 = 40.0
+// Tangent Impulse #2 = 0.0
+"0 2 0.0 1.0 100.0 50.0 30.0 0.0 100.0 50.0 40.0 0.0"
 ```
-
 These are the details of each item are:
 
 * Collision Shape Index A & B - Refers to the collision shapes involved in the collision.  You can use this to retrieve specific details about those collision shapes such as whether they are sensors, their friction, restitution etc.
@@ -652,6 +654,36 @@ These are the details of each item are:
 Both the contact normals and contact points come directly from Box2D itself and Torque 2D does not manipulate them in any way.  If CCD (bullet) is not active then the contact points may not be on the perimeter of the collision shapes but in-fact are at the points where an impulse is applied to separate the objects.  With CCD active, these are always on the perimeter of the collision shape.  More information can be found in the Box2D documentation.
 
 As with all TorqueScript callbacks, extreme care should be taken on what actions occur during the callback.  If you wish to destroy an object involved in the collision you must always use the "safe delete" option and never immediately destroy an object as this can cause an exception.  Performing a safe delete operation will ensure no further collision callbacks occur should the object be involved in multiple contacts during that game loop however.
+
+Although you typically don't want all this information, here's an example of these being extracted in full:
+```cpp
+function Scene::onCollision( %this, %sceneObjectA, %sceneObjectB, %collisionDetails )
+{
+    // Fetch the collision shape indexes.
+    %shapeA = %collisionDetails._0;
+    %shapeB = %collisionDetails._1;
+
+    // Fetch how much detail we were returned.
+    %detailCount = %collisionDetails.count;
+
+    // The first contact point.
+    if ( %detailCount > 2 )
+    {
+        %collisionNormal = %collisionDetails._2 SPC %collisionDetails._3;
+        %worldPoint1 = %collisionDetails._4 SPC %collisionDetails._5;
+        %normalImpulse1 = %collisionDetails._6;
+        %tangentImpulse1 = %collisionDetails._7;
+    }
+
+    // Less common but you can have two contact points.
+    if ( %detailCount  > 8 )
+    {
+        %worldPoint2 = %collisionDetails._8 SPC %collisionDetails._9;
+        %normalImpulse2 = %collisionDetails._10;
+        %tangentImpulse2 = %collisionDetails._11;
+    }
+}
+```
 
 ### Collisions Ending
 So far we've seen two different ways to set up a callback for when a collision starts but Torque 2D also provides you with a callback when a collision ends.
