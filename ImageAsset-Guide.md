@@ -253,7 +253,7 @@ The ImageAsset has an internal list of frames.  It's this internal list that you
 // Configure the basic asset details.
 %asset.AssetName = "Stuff";
 %asset.ImageFile = "things.png"
-asset.ExplicitMode = true;
+%asset.ExplicitMode = true;
 
 // Configure the explicit cells i.e. frames.
 %asset.addExplicitCell( 0, 0, 10, 20 );
