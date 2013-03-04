@@ -530,9 +530,11 @@ The reason this is known as "supressing" collision comes from the fact that you 
 
 # Collision Callback
 
-When a collision occurs between two objects, the physics system will produce a "response" to the contact.  Box2D is a rigid-body physics system and so produces a rigid-body response.  The exception to this is if either of the collision shapes involved in the collision are sensors.  A sensor does not produce a collision response but does allow you to receive a callback that it occurred.  More details of this can be found in the Box2D manual.
+When a collision occurs between two objects, the physics system registers a "contact".  A contact is a record of the collision and the contact will persist as long as the two objects are touching.
 
-For your custom gameplay however, you'll probably be interested in knowing when specific objects collide with other objects.  To know this, you can use the collision callback system.  This system is configured on a per-SceneObject basis.  The reason for this is that the physics system can produce a huge amount of contacts and producing a callback to the scripts for each and every one of them, irrelevant of whether they are required would be prohibitively expensive.
+When a contact is created, it produces a "response" to the contact.  Box2D is a rigid-body physics system and so produces a rigid-body response.  The exception to this is if either of the collision shapes involved in the collision are sensors.  A sensor does not produce a collision response but does allow you to receive a callback that it occurred.  More details of this can be found in the Box2D manual.
+
+For your custom game-play however, you'll probably be interested in knowing when specific objects collide with other objects.  To get this information you can use the collision callback system.  This system is configured on a per-SceneObject basis.  The reason for this is that the physics system can produce a huge amount of contacts and producing a callback to the scripts for each and every one of them, irrelevant of whether they are required would be prohibitively expensive.
 
 Turning on callbacks for an object is done like this:
 
@@ -542,17 +544,64 @@ Turning on callbacks for an object is done like this:
 %obj.CollisionCallback = true;
 ```
 
-So with collision callbacks on, it's important to know how to set up the callback in TorqueScript.  A change to how legacy Torque 2D handled this is that previously, the callback was made on the SceneObject namespace.  This has now changed and for good reason.  Previously you could receive two callbacks, one for each SceneObject involved in the contact which was extremely wasteful, hindered performance and caused confusion.
+### Collisions Starting
 
-Now the collision callback method occurs on the Scene namespace i.e. "Scene::OnCollision(...)" which makes much more sense as it does not relate to any one object but a pair of objects in the Scene like so:
+So with collision callbacks on, it's important to know how to set up the callback in TorqueScript.
 
+Torque 2D is quite flexible here and allows you to get a callback from two different sources.
+
+The first is a callback from the Scene itself.  This may sound strange to some who are familiar with the legacy Torque 2D however it's quite a natural way of consuming contacts.
+
+Here's the syntax for such a collision callback:
 ```cpp
-function Scene::onCollision( %sceneObjectA, %sceneObjectB, %collisionDetails )
+function Scene::onSceneCollision( %this, %sceneObjectA, %sceneObjectB, %collisionDetails )
 {
 }
 ```
+As you can see, you simply get the two scene objects involved in the contact.  The "%collisionDetails" returns extra details about the collision which will be covered shortly.
 
-As you can see, you simply get the two scene objects involved in the contact.  The "%collisionDetails" returns extra details about the collision.  There are actually two formats for the collision details depending on whether one or two contact points occurred.
+The main reason for getting collision information from the Scene is that it provides you with a reference to both objects that collided and you don't need know any information about the SceneObjects at all.  
+
+An advantage to this approach is that you'll only get a single callback for the collision between both objects which will give you better performance.
+
+A disadvantage is that you can't write a callback for objects of a certain "class" or "name" as will be shown shortly.
+
+Another disadvantage is that you'll only get this callback if **both** objects have their collision callbacks active.
+
+It's also worth nothing that if you don't define the above callback then Torque 2D will attempt to call this on any behaviors added to the Scene object itself.
+
+So an alternate way is to get a callback from the Scene object like this:
+```cpp
+function SceneObject::onCollision( %this, %sceneObject, %collisionDetails )
+{
+}
+```
+Notice here that the syntax is slightly different in that only a reference to the object being collided with is passed.  In this case, the "%this" is the object that is colliding with the object "%sceneObject".
+
+An advantage here is that this is more useful if you have an object with a "class" or "name" like so:
+```cpp
+%sceneObject = new Sprite()
+{
+    class = "Projectile";
+};
+```
+If you have this then you can set up a callback like this:
+```cpp
+function Projectile::onCollision( %this, %sceneObject, %collisionDetails )
+{
+}
+```
+This would be called whenever a "Projectile" sprite collides with another object.
+
+Another advantage of this approach is that you'll get a call on the object if it has its collision callback active even if the object it is colliding with doesn't.  In other words, you can know if an object is colliding with another object without having to also have the "other" objects collision callback active as well as is the case when you use the Scene collision callback.
+
+A disadvantage of this approach is that if both objects have their collision callback active then you'll get two callbacks which can hurt performance if too many are happening.
+
+It's also worth nothing that if you don't define the above callback then Torque 2D will attempt to call this on any behaviors added to the SceneObject itself.
+
+### Collision Details
+
+In both cases you should notice the callbacks pass "%collisionDetails".  This returns extra details about the collision.  There are actually two formats for the collision details depending on whether one or two contact points occurred.
 
 The format is as a space separated list containing the following items in the specified order:
 
@@ -575,7 +624,7 @@ For each contact point you'll get a Contact World Point, Normal Impulse and Tang
 An example might be:
 
 ```cpp
-function Scene::onCollision( %sceneObjectA, %sceneObjectB, %collisionDetails )
+function Scene::onCollision( %this, %sceneObjectA, %sceneObjectB, %collisionDetails )
 {
    echo( %collisionDetails );
 }
@@ -604,16 +653,53 @@ Both the contact normals and contact points come directly from Box2D itself and 
 
 As with all TorqueScript callbacks, extreme care should be taken on what actions occur during the callback.  If you wish to destroy an object involved in the collision you must always use the "safe delete" option and never immediately destroy an object as this can cause an exception.  Performing a safe delete operation will ensure no further collision callbacks occur should the object be involved in multiple contacts during that game loop however.
 
-With the collision callback on, you'll not only get a callback when a contact is made between two objects but you'll also get a callback for when the contact is lost between two objects like so:
+### Collisions Ending
+So far we've seen two different ways to set up a callback for when a collision starts but Torque 2D also provides you with a callback when a collision ends.
+
+For the Scene you can use:
 
 ```cpp
-function Scene::onEndCollision( %sceneObjectA, %sceneObjectB, %collisionDetails )
+function Scene::onSceneEndCollision( %this, %sceneObjectA, %sceneObjectB, %collisionDetails )
 {
 }
 ```
-In this case, the "%collisionDetails" always contains only the collision shape indexes i.e. items #1 and #2 in the "onCollision()" callback collision details.
+For the SceneObject you can use:
+
+```cpp
+function SceneObject::onEndCollision( %this, %sceneObject, %collisionDetails )
+{
+}
+```
+
+In both cases the "%collisionDetails" always contains only the collision shape indexes i.e. items #1 and #2 in the "onCollision()" callback collision details.
 
 This therefore informs you when two scene objects stop contacting each other as well as the specific collision shape indexes.
+
+### Collision Callback Summary
+
+In summary then, you can get a collision callback via the Scene when a collision both starts and ends if both objects have their collision callback active like so:
+```cpp
+function Scene::onSceneCollision( %this, %sceneObjectA, %sceneObjectB, %collisionDetails )
+{
+}
+
+function Scene::onSceneEndCollision( %this, %sceneObjectA, %sceneObjectB, %collisionDetails )
+{
+}
+```
+You can instead get a callback via either or both SceneObject when a collision both starts and ends if either object involved in the collision have their collision callback active like so:
+```cpp
+function SceneObject::onCollision( %this, %sceneObject, %collisionDetails )
+{
+}
+
+function SceneObject::onEndCollision( %this, %sceneObject, %collisionDetails )
+{
+}
+```
+In the above case, you'll get a callback for each object that has their collision callback active so you'll either get it never, once or twice with the "%sceneObject" representing the object that was collided with.
+
+As a final and important note, it's vitally important to understand that in reality, the physics system doesn't have a concept of one object collide with another.  In reality it knows about a contact between two objects.  The Scene collision callback represents that.  The SceneObject collision callbacks are a convenience only at the expense of potentially having two callbacks per collision.  Obviously caution is indicated here as callbacks can become extremely expensive.
 
 # Contact Gathering
 
