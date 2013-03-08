@@ -441,6 +441,15 @@ AssetDatabase.removeSingleDeclaredAsset( %myPrivateAsset );
 
 **IMPORTANT!  _You must never persist object instances that have a reference to a private asset.  Doing so will work but the subsequent asset reference won't be available when the object instance is next loaded.  Even if you were to generate a new private asset next time, you cannot guarantee its asset Id as that is automatically allocated by the asset system when you add the private asset.  Doing so will result in an asset warning being emitted to the console.  You can spot these easily as private asset Ids are formatted like so <Assetype>_<Serial Number> e.g. "ImageAsset_10", "SoundAsset_3", "AnimationAsset_2" etc.  If you see these in the console then it is because an object has tried to acquire a private asset which is no longer available, probably because it was persisted like this._**
 
+As a convenience, you can also acquire a standard asset but ask for a copy of of it as a private asset.  This allows you to use the specified asset but then go on to perhaps change it.  The new cloned private asset uses the same rules including the fact that you should not persist it as a reference because its asset Id is a special asset Id allocated by the asset system and not the asset Id of the asset it came from.
+
+You can do this using:
+```cpp
+// Acquire an asset but acquire it as private asset.
+// This temporarily acquires the specified asset, clones it, adds it as a private asset then releases the asset it was cloned from.
+%privateAssetId = AssetDatabase.acquireAsset( %assetId, true );
+```
+
 # Referenced Assets
 
 The asset system primarily deals with what it terms "Declared" assets.  This term refers to the declaration of an asset i.e. the asset definition file on the disk.  When the asset system discovers an asset definition file it is discovering a declared asset.
