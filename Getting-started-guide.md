@@ -20,7 +20,7 @@ What you need
 
 ### Chapters
 
-*[I. Getting the repository](Getting Started/GetStartedGuideCh1)
+*[I. Getting the repository]
 
 *[II. Compiling the engine]
 
