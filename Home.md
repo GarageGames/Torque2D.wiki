@@ -28,6 +28,8 @@ In addition to GitHub we also have our own ZIP package that combines the Torque 
 * [TorqueScript Syntax](wiki/TorqueScript-Syntax)
 * [Cloning the repository & working with Git](wiki/Cloning-the-repo-and-working-with-Git)
 
+* [Getting Started Guide](wiki/GettingStartedIndex)
+
 ### Guides
 * [Module Manager](wiki/Module-Manager-Guide)
 * [Asset Manager](wiki/Asset-Manager-Guide)
