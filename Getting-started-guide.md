@@ -20,21 +20,30 @@ What you need
 - While TorqueScript can be edited with any Text Editor (Notepad++ comes to mind), we strongly suggest checking out Torsion http://www.garagegames.com/products/torsion
 	If you are serious about developing with T2D or T3D, Torsion is the way to go! Give it a go, the trial version will last you 30 days.
 
-### General Information
-* [Torque 2D Overview](wiki/Introduction)
-* [Contributing](wiki/Contributing)
-* [Steering Committee Charter](wiki/Steering-Committee-Charter)
 ### Chapters
+
 *[I. Getting the repository](wiki/GettingStarted/Chapter1/)
+
 *[II. Compiling the engine]
+
 *[III. Project Planning and Basic Preparations]
+
 *[IV. Creating a new module]
+
 *[V. Creating and using a SceneWindow]
+
 *[VI. Creating and using a Scene]
+
 *[VII. Creating and utilizing Assets]
+
 *[VIII. Creating and manipulating SceneObjects]
+
 *[IX. Creating and manipulating Sprites]
+
 *[X. Handling Collisions]
+
 *[XI. Packaging/deploying]
+
 *[XII. Where do we go from here?]
+
 *[XIII. Conclusion]
