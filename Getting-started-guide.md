@@ -1,5 +1,3 @@
-Introduction
-
 This guide will take you through the basics of Torque 2d MIT from obtaining the engine to distributing your work.
 
 - This guide will **NOT** go over the specifics of working with the source code and the different compilers.
@@ -22,7 +20,7 @@ What you need
 
 ### Chapters
 
-*[I. Getting the repository](wiki/GettingStarted/Chapter1/)
+*[I. Getting the repository]
 
 *[II. Compiling the engine]
 
