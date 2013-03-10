@@ -510,6 +510,7 @@ We will create three main objects in this project.
 - Some asteroids
 
 As such, create the files background.cs, spaceship.cs and asteroids.cs in *myModule/1/scripts/*.
+
 In myModule's main.cs file, remember to exec these files so that our program is aware of the functions they contain!
 
 ```cpp
@@ -519,6 +520,9 @@ exec("./scripts/asteroids.cs");
 ```
 
 ## Creating the background
+
+Open */scripts/background.cs*
+
 
 Since we will not be manipulating the background in this project, we don't need to give it a specific name when creating it. We will simply assign it to a local variable
 
