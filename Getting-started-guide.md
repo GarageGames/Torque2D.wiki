@@ -714,12 +714,12 @@ After **createSpaceShip();** in myModules's root main.cs, type in
 createAsteroids(20);
 ```
 
-*[IX. Handling Collisions]
+# Chapter X. Handling Collisions
 
-*[X. Controls]
+# Chapter XI. Controls
 
-*[XI. Packaging/deploying]
+# Chapter XII. Packaging/deploying
 
-*[XII. Where do we go from here?]
+# Chapter XIII. Where do we go from here?
 
-*[XIII. Conclusion]
+# Chapter XIV. Conclusion
