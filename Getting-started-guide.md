@@ -1,4 +1,8 @@
-This guide will take you through the basics of Torque 2d MIT from obtaining the engine to distributing your work.
+This guide will take you through the basics of Torque 2d MIT : from obtaining the engine to distributing your work.
+
+This guide is meant for beginners. We will cover basic TorqueScript techniques as well as provide a brief overview of all the concepts that are required to master Torque2D.
+
+By the end of this guide, you will have created a functional but simple game and you should be familiar with all of the important Torque2D systems.
 
 - This guide will **NOT** go over the specifics of working with the source code and the different compilers.
 - This guide will **NOT** explain every possible use of each system. 
@@ -521,15 +525,194 @@ exec("./scripts/asteroids.cs");
 
 ## Creating the background
 
-Open */scripts/background.cs*
+Open */scripts/background.cs* and add in the following function
 
+```cpp
 
-Since we will not be manipulating the background in this project, we don't need to give it a specific name when creating it. We will simply assign it to a local variable
+function createBackground()
+{
+   // Create the sprite.
+    %background = new Sprite();
+    
+    // Set the sprite as "static" so it is not affected by gravity.
+    %background.setBodyType( static );
 
-%background = new Sprite();
+    // Set the object's center to coordinates 0 0 which corresponds to the center of the Scene
+    // Remember that our camera is set to point to coordinates 0 0 as well
+
+    %background.Position = "0 0";
+
+    // Set the object's size. Notice that this corresponds to the size of our camera, which was created in
+    // scenewindow.cs. The background will thus cover the entirety of our scenewindow.
+    %background.Size = "100 75";
+    
+    // Set to the furthest background layer.
+    %background.SceneLayer = 31;
+    
+    // Sets the image to use for our background
+    %background.Image = "ToyAssets:skyBackground";
+  
+    // Create border collisions.
+    %background.createEdgeCollisionShape( -50, -37.5, -50, 37.5 );
+    %background.createEdgeCollisionShape( 50, -37.5, 50, 37.5 );
+    %background.createEdgeCollisionShape( -50, 37.5, 50, 37.5 );
+    %background.createEdgeCollisionShape( -50, -34.5, 50, -34.5 );   
+              
+    // Add the sprite to the scene.
+    myScene.add( %background );    
+}
+```
+
+The comments in the code should be enough for you to understand what is going on but notice that when we create the Sprite, we assign the result of the **new Sprite()** function to *%background*.
+
+>*%background* is a local variable. This means that it will only make sense within the current function.
+
+>In all of our previous examples when creating objects, we gave them a specific name (myScene, mySceneWindow, etc.) so that we could refer to them throughout the program.
+
+>With a local variable, we couldn't use *%background* in our main.cs file; the program would not know what %background refers to and would generate an error.
+>The only place where we can use *%background* is in the createBackground function; it won't even be recognized in the other functions contained in the background.cs file.
+
+>The alternative would have been to use the following code
+
+```cpp
+new Sprite(Background);
+```
+
+> Make sure to take the time to go through the [TorqueScript Syntax Guide](TorqueScript-Syntax) to clarify the matter if need be.
+
+Back in myModule's root main.cs, we will create the background by calling our newly-created function
+
+After **mySceneWindow.setScene(myScene);** in main.cs, type in
+```cpp
+createBackground();
+```
 
 ## Creating the Spaceship sprite
 
+In /scripts/spaceship.cs, type in the following :
+
+```cpp
+function createSpaceShip()
+{
+   // Create the sprite.
+    %spaceship = new Sprite(PlayerShip);
+    
+    // We want our spaceship to move and be affected by gravity and various forces
+    // so we set its BodyType to dynamic
+    %spaceship.setBodyType( dynamic );
+       
+    // Set the position.
+    %spaceship.Position = "0 0";
+
+    // Set the size.        
+    %spaceship.Size = "4 4";
+    
+    // Set the layer closest to the camera (above the background)
+    %spaceship.SceneLayer = 1;
+    
+    // Set the scroller to use an animation!
+    %spaceship.Image = "myModule:LoRez_SpaceShip";
+
+    // This creates a box which so that collisions with the screen edges register properly
+    // Calling createPolygonBoxCollisionShape() without arguments sets the box to the size of the 
+    // sceneobject automatically.
+    %spaceship.createPolygonBoxCollisionShape();
+
+    // Add the sprite to the scene.
+    myScene.add( %spaceship );   
+   
+}
+```
+Notice that the code is almost identical to the one we've used to create the background.
+%spaceship and PlayerShip refer to the same object.
+
+As we will want to manipulate the spaceship in other functions, we will use Playership so that we can easily access this sprite throughout our program. Once more, the local variable %spaceship will only make sense within the createSpaceShip function.
+
+Also note that we have used the asset we have created instead of the ones in ToyAssets.
+
+After **createBackground();** in myModules's root main.cs, type in
+```cpp
+createSpaceShip();
+```
+
+## Creating the Asteroids
+
+In */scripts/asteroids.cs* type in the following function while paying attention to the comments :
+
+```cpp
+function createAsteroids(%Number_of_Asteroids)
+{
+   
+   for(%i=0;%i<%Number_of_Asteroids;%i++)
+   {
+   // Create the sprite.
+    %asteroid = new Sprite();
+
+    %asteroid.setBodyType( dynamic );
+       
+    // Set the position.
+    %asteroid.Position = "-40" SPC getRandom(-35,35);
+
+    // Set the size.        
+    %asteroid.Size = "3 3";
+    
+    // Set to the frontmost layer.
+    %asteroid.SceneLayer = 1;
+
+    //Sets the collision shape to a circle with a radius of 1.5 units
+    %asteroid.createCircleCollisionShape(1.5);
+
+    //This function determines how bouncy our asteroids will be if collisions occur
+    //values between 0.0 and 1.0 should be used in most situations
+    %asteroid.setDefaultRestitution(getRandom(0.5,1.1));
+
+    //This sets the horizontal speed of our Asteroids between 15 and 35 towards the right side of the screen
+    //Negative values would send them to the left instead
+    %asteroid.setLinearVelocity(getRandom(15,35),0);
+
+    //This will make the Asteroids rotate automatically
+    %asteroid.setAngularVelocity(getRandom(5,25));
+  
+    %asteroid.Image = "ToyAssets:Asteroids";
+
+   //You will notice that the asset file for ToyAssets:Asteroids defines 4 different images
+   //in one single file. setImageFrame chooses from one of these images to add variety.
+    %asteroid.setImageFrame(getRandom(0,3));
+
+    // Add the sprite to the scene.
+    myScene.add( %asteroid );   
+   }
+   
+}
+```
+While the basic Sprite creation process is the same as before, there are several new concepts in this function.
+
+- Notice that the function named createAsteroids now takes a parameter. This means that instead of just calling createAsteroids(), we will use
+```cpp
+createAsteroids(20);   
+```
+  
+
+- We then have a basic **for** loop which will repeat *%Number_of_Asteroids* times. Calling createAsteroids(20) will thus call the creation code 20 times, giving us 20 asteroids.
+
+- Values contained between " " are called strings. In cases such as a sceneobject's position, we need to specify 2 different values in one string (the x and y positions). The **SPC** keyword inserts a space in the string, allowing us to use variables instead of writing in specific numbers.
+
+- the function *getRandom(min,max)* will return a number between min and max, allowing you to quickly add in variety to any function.
+
+You should now understand what the following line of code actually does
+
+```cpp
+    %asteroid.Position = "-40" SPC getRandom(-35,35);
+```
+All asteroids will spawn at an x position of -40 but will choose a y value between -35 and 35.
+Remember that our background sprite and camera have a y size (height) of 75 units and that 0 is in the center. Thus, our screen stretches from -37.5 to 37.5 on the y axis
+
+Spawning the asteroids in a height of 70 units ensures that they will be fully visible and won't appear partially out of the screen.
+
+After **createSpaceShip();** in myModules's root main.cs, type in
+```cpp
+createAsteroids(20);
+```
 
 *[IX. Handling Collisions]
 
