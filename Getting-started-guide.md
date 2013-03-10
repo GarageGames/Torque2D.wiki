@@ -17,27 +17,493 @@ You can find the wiki here : https://github.com/GarageGames/Torque2D/wiki
 
 - While TorqueScript can be edited with any Text Editor (Notepad++ comes to mind), we strongly suggest checking out Torsion http://www.garagegames.com/products/torsion. If you are serious about developing with T2D or T3D, Torsion is the way to go! Give it a go, the trial version will last you 30 days.
 
-### Chapters
+# Chapter I. Getting the repository
 
-*[I. Getting the repository]
+There are two ways of working with T2D, the easy way and the **git** way, also known as the right way.
 
-*[II. Compiling the engine]
+Torque 2d is a collaborative effort; we've given you the opportunity to help make the engine of your dreams a reality. 
 
-*[III. Project Planning and Basic Preparations]
+As such, learning git will allow you to keep up to date with the latest changes to the engine as well as provide you with the means of contributing back to the project.
+As an added bonus, git is also a great way to work on code in a non-destructive way.
 
-*[IV. Creating a new module]
+### - The Easy way -
 
-*[V. Creating and using a SceneWindow]
+Simply click [here](https://github.com/GarageGames/Torque2D/archive/master.zip) to get the latest master branch in .zip format.
 
-*[VI. Creating and using a Scene]
+Unzip the repository to the location of your choice and skip to section II of this document.
 
-*[VII. Creating and utilizing Assets]
+### - The Git way -
 
-*[VIII. Creating and manipulating SceneObjects]
+Once you have installed Git and performed the basic setup described on the download page, simply follow these steps to get your copy of the Torque 2D engine
 
-*[IX. Creating and manipulating Sprites]
+1. Visit https://github.com/GarageGames/Torque2D and Fork a copy of the official repository
 
-*[X. Handling Collisions]
+2. Using Git-Bash or your favorite Git client, clone the repository
+	
+	In git-bash, you would type in
+	
+		git clone git@github.com:your_username/Torque2D.git
+
+3. At this point, your local copy will represent Torque 2d MIT's master branch, which is the most stable version.
+
+Since we won't be modifying the C++ source code in this guide, we will keep it as simple as that.
+
+For a complete, detailed tutorial on the subject, take a look at the following link :  
+
+https://github.com/GarageGames/Torque2D/wiki/Cloning-the-repo-and-working-with-Git
+
+# Chapter II. Compiling the engine
+
+Here are the good news : The engine compiles out of the box, without requiring any additional libraries or setup.
+
+Simply navigate to *T2D\engine\compilers* and load up the solution file for your preferred compiler.
+
+* Compile the Release version if you want optimal performance  
+
+* Compile the Debug version if you want the engine to provide some additional information as it runs as well as the possibility to step through code using breakpoints.
+
+Note that the Debug version will run much slower than the Release version, especially with Physics simulation
+
+Compiling either version will create the appropriate executable file in your T2D directory.
+
+# Chapter III. Project Planning and Basic Preparations
+
+The only module we need to create a T2D program is called **AppCore**; note that we are completely bypassing the Sandbox and its functionality.
+
+- Create a new directory where your new project will reside.
+	We will use */MyT2DProject/* as an example. 
+
+- Create a new directory under */MyT2DProject/* called 'modules'. 
+
+- Navigate to your T2D repository (the place where we've cloned the official repository in chapter I.)
+ - under the 'modules' directory, find the directory called AppCore
+   - copy this directory and its contents in */MyT2DProject/modules/*
+
+If you did everything correctly, your directory structure should match the following image 		
+
+![directory structure] (http://www.s01l.com/folderview.png "Your directory structure should look like this")
+
+- Copy the following files from your T2D repository root directory to */MyT2DProject/*
+	- cleandso.bat
+	- main.cs
+	- OpenAL32.dll
+	- preferences.cs
+	- unicows.dll
+	- Torque2D.exe
+
+There we go! If you run the .exe, you should get a window set to the default background color.
+
+If you were to create your own game, this is as bare-bones as you can get.
+
+Before we get started on the actual game code, though, we will need to look at our AppCore module first and make some minor modifications.
+
+Open up Appcore's main.cs file and look at the create function.
+
+The first line which interests us is this one :
+
+	initializeCanvas("Torque 2D");
+
+This function obviously initializes the Canvas and sets the title of your program's window.
+Now would be a good time to change it from "Torque 2D" to "My T2D Project" or whatever you like.
+
+Take a look at the following line : 
+
+	Canvas.BackgroundColor = "CornflowerBlue";
+
+Maybe you like CornflowerBlue, it's really none of our business. You might however be interested to know where to find other color names so you may use them in your own projects.
+
+Navigate to your solution's *T2D/engine/source/graphics/colors.cc*
+
+You will find all the stock color names in this file as well as they RGBA values.
+
+The last line we will look at loads all modules belonging to the group gameBase :
+
+	ModuleDatabase.loadGroup("gameBase");
+
+ModuleDatabase.loadGroup allows us to load all modules belonging to the group gameBase.
+
+As we will only create and use one module besides AppCore, we will change this behavior to load a single module.
+
+Change the line above to
+
+	ModuleDatabse.loadExplicit("MyModule");
+
+Now, our Appcore module is configured to work with our project.
+
+It is always a good idea to structure your code in a logical manner, even if your project is small. 
+
+You should separate functionality into distinct .cs script files and place them in your scripts subfolder.
+
+# Chapter IV. Creating a new module
+
+* [Module Manager Guide](Module-Manager-Guide)
+
+In this section, we will create our main game module.
+Every action from now on will occur in your MyT2DProject folder.
+
+- Under your modules folder, create a new directory. Name it **myModule**
+
+Torque 2D's module system allows you to have several versions of the same module in your project.
+This allows you to work on new versions of your modules without messing with the earlier versions.
+
+While there are several ways to work with the module versioning system, we will keep using the methods set forth by the official repository.
+
+- Create a new folder named _1_ under *MyT2DProject/myModule/*
+
+- Create two files under _1_, named module.taml and main.cs
+
+- Create a new directory under _1_, named 'scripts'
+
+Your directory structure should now look like this
+
+![directory structure] (http://www.s01l.com/folderview2.png "Your directory structure should look like this")
+
+- Open up the module.taml file and type in the following.
+
+```xml
+<ModuleDefinition
+	ModuleId="MyModule"
+	VersionId="1"	
+	ScriptFile="main.cs"
+	CreateFunction="create"
+	DestroyFunction="destroy" />
+```
+	
+This is your module definition file. The information contained herein will inform the engine what to load and how to behave.
+
+- *ModuleID* determines the name of the module that will be used throughout the engine.
+- The *VersionId* simply states that this is version 1 of our module.
+- *Scriptfile* specifies what file to load in the current folder when the module is initialized
+- *CreateFunction* determines what function will be called when the module is initially created
+- *DestroyFunction* determines what function will be called when the module is destroyed.
+
+Save the file and open up your module's *main.cs* file.
+
+As you might have guessed, we will need two functions (at first).
+
+```cpp
+function MyModule::create( %this )
+{
+
+}
+
+function MyModule::destroy( %this )
+{
+
+}
+```
+
+If you notice, nothing here is magic; everything is as we have specified in the module definition file.
+
+# Chapter V. Creating and utilizing Assets
+
+Assets are one of the most important aspects of T2D. The Asset system is incredibly powerful yet deceptively simple to use.
+
+An Asset can be anything : an image file, a sound file, a particle effect, an animation, a gui control, etc.
+
+Assets allow you, among other things, to package your game content in modules and reuse this content wherever needed throughout your project.
+
+- create a new folder under */myModule/1/* named 'assets'
+
+Download the following image to your assets folder
+
+![directory structure] (http://www.s01l.com/ship4.png "Your directory structure should look like this")
+
+- create a new text file called ship4.asset.taml
+
+>Note that you could call your .asset.taml file however you want; it's just simpler to keep the same name as the image file.
+
+Type the following in ship4.asset.taml
+```xml
+<ImageAsset
+    AssetName="LoRez_SpaceShip"
+    ImageFile="ship4.png" />
+```
+This defines an ImageAsset which we will be able to call from any module in our project by using the nomenclature "myModule:LoRez_SpaceShip".
+
+Exposing our assets to the engine is done in our module definition file, module.taml.
+			
+We need to add a **DeclaredAssets** object as a child to our existing module definition
+
+```xml
+<ModuleDefinition
+	ModuleId="myModule"
+	VersionId="1"
+	ScriptFile="main.cs"
+	CreateFunction="create"
+	DestroyFunction="destroy">
+	
+	<DeclaredAssets
+			Path="assets"
+			Extension="asset.taml"
+			Recurse="true"/>			
+
+</ModuleDefinition>
+```
+
+Take special care to place the > and / symbols in the right place or your module.taml file will not load.
+
+When the module is first loaded, it will scan the assets folder for all files bearing the asset.taml extension and add every asset described in these files to the AssetDatabase.
+
+You can then easily refer to these Assets whenever you need them
+
+```cpp
+    %myspaceship = new Sprite();
+    %myspaceship.setImage( "myModule:LoRez_SpaceShip" );
+```
+
+In the example above, we simply create a new Sprite and assign it an image using the Asset we have previously defined.
+
+* * *
+
+A tiny little spaceship might not be enough to build a game, though. Luckily, we can use the assets that come with T2D MIT.
+
+- Navigate to your T2D repository, under the modules folder. Copy the ToyAssets folder into *MyT2DProject/modules/*.
+
+- Edit the module.taml file located in *myModule/1/* and add the line **Dependencies="ToyAssets=1"**
+```xml
+<ModuleDefinition
+	ModuleId="myModule"
+	VersionId="1"
+	Dependencies="ToyAssets=1"
+	ScriptFile="main.cs"
+	CreateFunction="create"
+	DestroyFunction="destroy">
+	
+	<DeclaredAssets
+			Path="assets"
+			Extension="asset.taml"
+			Recurse="true"/>
+			
+</ModuleDefinition>
+```
+
+>*Dependencies* specifies what modules are needed by the current one to work properly. This line states that we need version 1 of the module named ToyAssets.
+
+Just like that, we are now able to use **any** asset contained in ToyAssets by using the following nomenclature :
+```cpp
+"ToyAssets:Asset_Name"
+```
+
+Alternately, we could have added code to myModule's main.cs script file which would explicitly load the ToyAssets module.
+
+Either way, you can easily create your own asset collection modules and use them in your projects in the manner described above.
+
+# Chapter VI. Creating and using a SceneWindow
+
+First, a little big of disambiguation is required.
+
+>At the core of T2D, you have the *SceneObject*. An example of a *Sceneobject* would be a sprite, a particle effect, a character, a background prop or an invisible wall.
+
+>*SceneObjects* are contained in a *Scene* : the *Scene* determines where the *SceneObjects* are located and how physics are influencing them.
+
+>A *Scenewindow* is the Gui Control that allows you to render a *Scene* to the screen.
+
+>It is important to understand that a *SceneWindow* is nothing more than a Gui Control; Resizing a *SceneWindow* will only resize the Gui Control itself, it will not change the game's resolution or window size.
+
+>You can have multiple *SceneWindows* in a single project, as demonstrated in the Sandbox's MultiWindowToy that ships with T2D.
+
+- Under *myModule/scripts*, create a new file named 'scenewindow.cs'
+
+- In your newly created file, add the following function :
+
+```cpp
+function createSceneWindow()
+{
+    // Sanity!
+    if ( !isObject(mySceneWindow) )
+    {
+        // Create the scene window.
+        new SceneWindow(mySceneWindow);
+
+        // Push the window.
+        Canvas.setContent( mySceneWindow );                     
+    }
+   
+    mySceneWindow.setCameraPosition( 0, 0 );
+    mySceneWindow.setCameraSize( 100, 75 );
+    mySceneWindow.setCameraZoom( 1 );
+    mySceneWindow.setCameraAngle( 0 );
+	
+    mySceneWindow.setBackgroundColor("BlanchedAlmond");
+    mySceneWindow.setUseBackgroundColor(true);
+}
+```
+The first line of the function asks whether an object called mySceneWindow has already been created. 
+
+If we were to try to create a new object with the same name, it might lead to unexpected behavior and lots of headaches. Better safe than sorry!
+
+Take note of this functionality as you will find it often repeated throughout the engine, most notably when it comes to Gui Profiles.
+
+If mySceneWindow doesn't exist, we create a new scenewindow and give it the name mySceneWindow.
+
+```cpp        
+new SceneWindow(mySceneWindow);
+```
+
+As mentioned previously, a SceneWindow is nothing more than a GuiControl. As such, when we want to fill the screen with a Guicontrol, we call 
+```cpp
+Canvas.setContent (name_of_gui_control)
+```
+Once our Canvas displays our SceneWindow, we set the basic camera parameters.
+
+- Add the following function right after the createSceneWindow function
+```cpp
+function destroySceneWindow()
+{
+    // Finish if no window available.
+    if ( !isObject(mySceneWindow) )
+        return;
+    
+    // Delete the window.
+    mySceneWindow.delete();
+}
+```
+In order for our module to use our scenewindow functionality, we need to load in our newly created file.
+
+To do so, open up myModule/main.cs.
+
+- In the myModule::create function, add the following line
+
+```cpp	
+	exec("./scripts/scenewindow.cs");
+```
+	
+This makes the engine load the specified file when we first load the module and allows us to use the functions defined within it.
+
+Since we will want to display the Scenewindow when the game starts, add the following line right after the exec command :
+
+```cpp
+	createSceneWindow();
+```
+
+As we have specified in the module definition file, the create function is called when the module is loaded but what happens when we quit the game? This is where the Destroy function comes in.
+
+In the myModule::destroy function, add the following line
+
+```cpp
+destroySceneWindow();
+```
+
+Our SceneWindow is now ready to render!
+
+Since our SceneWindow doesn't contain anything, how do we know if it's working?
+
+By calling mySceneWindow.setUseBackgroundColor, we tell mySceneWindow to display its own background color instead of our Canvas's BackgroundColor (Set in AppCore's main.cs).
+
+If you run your program now, your windows should turn to a weird, pinkish hue. If something went wrong with your SceneWindow setup, your program should still display its "CornFlowerBlue" background.
+
+# Chapter VII. Creating and using a Scene
+
+As we did with the Scenewindow, create a new script file under *myModule/scripts* called scene.cs
+
+In myModule's main.cs file, add the exec command to load our new file
+
+```cpp
+exec("./scripts/scene.cs");
+```
+
+Add the following functions to your new scene.cs file
+```cpp
+function createScene()
+{
+    // Destroy the scene if it already exists.
+    if ( isObject(myScene) )
+        destroyScene();
+    
+    // Create the scene.
+    new Scene(myScene);
+    
+}
+```
+```cpp
+function destroyScene()
+{
+    // Finish if no scene available.
+    if ( !isObject(myScene) )
+        return;
+
+    // Delete the scene.
+    myScene.delete();
+}
+```
+
+Back in the myModule::create function, we will need to create the Scene by calling 
+```cpp
+createScene();
+```
+As you can see, this is pretty similar to our SceneWindow setup. As our scenewindow is name mySceneWindow, our scene will be named myScene.
+
+Still in the myModule::create function, we tell our SceneWindow to display our (still empty) Scene
+```cpp
+mySceneWindow.setScene(myScene);
+```
+mySceneWindow now displays the contents of myScene, using the camera parameters we have specified when first creating mySceneWindow.
+
+# Chapter VIII. Creating and manipulating SceneObjects
+
+Now that that our Scene is created (myScene) and is being rendered via our SceneWindow (mySceneWindow), all we are missing are SceneObjects!
+
+A SceneObject is the most basic entity you can add to a Scene.
+
+In order to create a new SceneObject, you would use the 'new' command
+
+	new SceneObject(mySceneObject);
+
+Once our object is created, we need to set its basic physics simulation parameters
+
+    mySceneObject.createPolygonBoxCollisionShape( 10, 500);
+    mySceneObject.setBodyType( "static" );
+
+The first line will create a Collision box that is the same size as the SceneObject.
+This is used to determine the object's shape when it comes to collisions with other objects.
+
+For instance, if our SceneObject were a ball with a radius of 250 units, we would call the function
+
+mySceneObject.createCircleCollisionShape(250);
+
+The size and shape of the SceneObject do not necessarily have to match the size and shape of its collision shape.
+Bear in mind that a ball with a square collision shape might look weird, so make sure to keep things logical.
+
+The second line of the above code sets the physical body of our SceneObject to 'static'
+
+static : static bodies will not respond to physical forces such as gravity and will not move when hit by other objects
+dynamic : dynamic bodies are fully responsive to physical forces and will bounce off other objects when colliding with them
+
+Once the parameters of our SceneObject are configured to our liking, we need to add it to the Scene :
+
+myScene.add(mySceneObject);
+
+Here are some of the basic properties shared by all SceneObjects
+
+- Position : It has a x and y position, allowing you to place it within the scene
+- Size : It has a width and a height
+- Collision Shape : The collision shape's parameters determine how this object will interact with others in the physics simulation.
+- Behaviors : It supports Behaviors, which are modular pieces of game code that can be shared between SceneObjects
+
+By itself, a SceneObject does not have rendering capabilities, i.e. it is invisible!
+You will rarely create SceneObjects directly except if you need an invisible physical object.
+
+Most toys in the Sandbox project create SceneObjects to act as barriers delimiting the game world.
+Since they have collision capabilities, other objects will bounce off of these 'invisible walls'.
+
+The following classes are all derived from SceneObject.
+This means that they all share the functionality provided by a SceneObject, while adding their own specialized functionality.
+
+- Sprite
+- CompositeSprite
+- ImageFont
+- ParticlePlayer
+- Scroller
+- ShapeVector
+- Trigger
+
+
+*[VIII. Creating and manipulating Sprites]
+
+*[IX. Handling Collisions]
+
+*[X. Controls]
 
 *[XI. Packaging/deploying]
 
