@@ -325,7 +325,7 @@ function createSceneWindow()
     mySceneWindow.setCameraZoom( 1 );
     mySceneWindow.setCameraAngle( 0 );
 	
-    mySceneWindow.setBackgroundColor("BlanchedAlmond");
+    mySceneWindow.setBackgroundColor("Black");
     mySceneWindow.setUseBackgroundColor(true);
 }
 ```
@@ -391,7 +391,7 @@ Since our SceneWindow doesn't contain anything, how do we know if it's working?
 
 By calling mySceneWindow.setUseBackgroundColor, we tell mySceneWindow to display its own background color instead of our Canvas's BackgroundColor (Set in AppCore's main.cs).
 
-If you run your program now, your windows should turn to a weird, pinkish hue. If something went wrong with your SceneWindow setup, your program should still display its "CornFlowerBlue" background.
+If you run your program now, your window should turn Black. If something went wrong with your SceneWindow setup, your program should still display its "CornFlowerBlue" background.
 
 # Chapter VII. Creating and using a Scene
 
@@ -444,36 +444,38 @@ mySceneWindow now displays the contents of myScene, using the camera parameters 
 
 Now that that our Scene is created (myScene) and is being rendered via our SceneWindow (mySceneWindow), all we are missing are SceneObjects!
 
+>Take special note that the current chapter is mostly theoretical. The code in this chapter is simply there to demonstrate the basics of using SceneObjects. We will use this knowledge when we use Sprites in chapter IX.
+
 A SceneObject is the most basic entity you can add to a Scene.
 
 In order to create a new SceneObject, you would use the 'new' command
-
-	new SceneObject(mySceneObject);
-
+```cpp
+	new SceneObject();
+```
 Once our object is created, we need to set its basic physics simulation parameters
-
+```cpp
     mySceneObject.createPolygonBoxCollisionShape( 10, 500);
     mySceneObject.setBodyType( "static" );
-
+```
 The first line will create a Collision box that is the same size as the SceneObject.
 This is used to determine the object's shape when it comes to collisions with other objects.
 
 For instance, if our SceneObject were a ball with a radius of 250 units, we would call the function
-
+```cpp
 mySceneObject.createCircleCollisionShape(250);
-
-The size and shape of the SceneObject do not necessarily have to match the size and shape of its collision shape.
-Bear in mind that a ball with a square collision shape might look weird, so make sure to keep things logical.
+```
+>The size and shape of the SceneObject do not necessarily have to match the size and shape of its collision shape.
+>Bear in mind that a ball with a square collision shape might look weird, so make sure to keep things logical.
 
 The second line of the above code sets the physical body of our SceneObject to 'static'
 
-static : static bodies will not respond to physical forces such as gravity and will not move when hit by other objects
-dynamic : dynamic bodies are fully responsive to physical forces and will bounce off other objects when colliding with them
+* *static* : static bodies will not respond to physical forces such as gravity and will not move when hit by other objects
+* *dynamic* : dynamic bodies are fully responsive to physical forces and will bounce off other objects when colliding with them
 
 Once the parameters of our SceneObject are configured to our liking, we need to add it to the Scene :
-
+```cpp
 myScene.add(mySceneObject);
-
+```
 Here are some of the basic properties shared by all SceneObjects
 
 - Position : It has a x and y position, allowing you to place it within the scene
@@ -487,8 +489,7 @@ You will rarely create SceneObjects directly except if you need an invisible phy
 Most toys in the Sandbox project create SceneObjects to act as barriers delimiting the game world.
 Since they have collision capabilities, other objects will bounce off of these 'invisible walls'.
 
-The following classes are all derived from SceneObject.
-This means that they all share the functionality provided by a SceneObject, while adding their own specialized functionality.
+The following classes are all derived from SceneObject; This means that they all share the functionality provided by a SceneObject, while adding their own specialized functionality.
 
 - Sprite
 - CompositeSprite
@@ -498,8 +499,33 @@ This means that they all share the functionality provided by a SceneObject, whil
 - ShapeVector
 - Trigger
 
+Remember that Positioning, sizing and collision handling will be the same for every object derived from SceneObject.
 
-*[VIII. Creating and manipulating Sprites]
+# Chapter IX. Creating and manipulating Sprites
+
+We will create three main objects in this project.
+
+- A background
+- A spaceship
+- Some asteroids
+
+As such, create the files background.cs, spaceship.cs and asteroids.cs in *myModule/1/scripts/*.
+In myModule's main.cs file, remember to exec these files so that our program is aware of the functions they contain!
+
+```cpp
+exec("./scripts/background.cs");
+exec("./scripts/spaceship.cs");
+exec("./scripts/asteroids.cs");
+```
+
+## Creating the background
+
+Since we will not be manipulating the background in this project, we don't need to give it a specific name when creating it. We will simply assign it to a local variable
+
+%background = new Sprite();
+
+## Creating the Spaceship sprite
+
 
 *[IX. Handling Collisions]
 
