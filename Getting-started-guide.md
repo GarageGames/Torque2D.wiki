@@ -8,7 +8,7 @@ By the end of this guide, you will have created a functional but simple game and
 - This guide will **NOT** explain every possible use of each system. 
 - This guide will **NOT** explain how to publishing your game to the App store or on other software portals
 
-For in-depth articles on each system, consult the project's wiki, which is constantly being updated by the Torque 2d MIT steering committee.
+For in-depth articles on each system, consult the project's wiki, which is constantly being updated by the Torque 2D MIT steering committee.
 You can find the wiki here : https://github.com/GarageGames/Torque2D/wiki
 
 **What you need**
