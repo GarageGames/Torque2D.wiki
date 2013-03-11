@@ -569,7 +569,7 @@ exec("./scripts/spaceship.cs");
 exec("./scripts/asteroids.cs");
 ```
 
-## Creating the background
+### Creating the background
 
 Open */scripts/background.cs* and add in the following function
 
@@ -633,7 +633,7 @@ After **mySceneWindow.setScene(myScene);** in main.cs, type in
 createBackground();
 ```
 
-## Creating the Spaceship sprite
+### Creating the Spaceship sprite
 
 In /scripts/spaceship.cs, type in the following :
 
@@ -681,7 +681,7 @@ After **createBackground();** in myModules's root main.cs, type in
 createSpaceShip();
 ```
 
-## Creating the Asteroids
+### Creating the Asteroids
 
 In */scripts/asteroids.cs* type in the following function while paying attention to the comments :
 
@@ -753,7 +753,7 @@ You should now understand what the following line of code actually does
 All asteroids will spawn at an x position of -40 but will choose a y value between -35 and 35.
 Remember that our background sprite and camera have a y size (height) of 75 units and that 0 is in the center. Thus, our screen stretches from -37.5 to 37.5 on the y axis
 
-Spawning the asteroids in a height of 70 units ensures that they will be fully visible and won't appear partially out of the screen.
+Spawning the asteroids within a span of 70 units ensures that they will be fully visible and won't appear partially out of the screen.
 
 After **createSpaceShip();** in myModules's root main.cs, type in
 ```cpp
@@ -761,6 +761,54 @@ createAsteroids(20);
 ```
 
 # Chapter XI. Handling Collisions
+
+[Physics Guide](Physics-Guide)
+
+As long as objects have a Collision Shape and a valid 'Body' (created by calling SceneObject.setBodyType), they will collide with each other as you can see in our example program.
+
+This behavior is fine for small toys such as those contained in the sandbox but seems a bit lacking if we were to make a full-scale game.
+
+> When two objects collide with each other, what is actually happenning is that their collision shapes come in contact with each other.
+
+When two objects come into contact, the engine 
+
+
+When our spaceship collides with other objects, we would like to know about it and execute some code.
+
+In */scripts/spaceship.cs*, after the setup code but before **myScene.add( %spaceship );**, add the following code :
+
+```cpp
+%spaceship.setCollisionCallback( true );
+```
+
+This tells the engine that every time our ship collides with something, it will run a function called onCollision.
+
+### Advanced functions
+
+Our use of functions so far has been really simple : we would create **function createspaceship(){}** and type in createspaceship() whenever we needed to call that function.
+
+In the case of collisions, however, imagine if every object in our game were to call the function onCollision. The function would need to contain the advanced collision code for all collision possibilities, making it extremely hard to read and understand.
+
+The setCollisionCallback function tells the engine to only call the onCollision associated with the spaceship object.
+
+Since we have named the spaceship when creating it, we can use that name to have functions that are only available to the spaceship and not to other objects.
+
+In */scripts/spaceship.cs*, type in the following function
+
+```cpp
+function PlayerShip::onCollision(%this, %sceneobject, %collisiondetails)
+{
+
+
+
+}
+```
+
+
+
+
+
+
 
 # Chapter XII. Controls
 
