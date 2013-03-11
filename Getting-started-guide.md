@@ -445,6 +445,14 @@ If you run your program now, your window should turn Black. If something went wr
 
 # Chapter VIII. Creating and using a Scene
 
+You can think of a Scene as our game world : All of our SceneObjects exist within the Scene.
+
+You can assign the SceneObjects to different **SceneGroups** and **SceneLayers**. There are 32 SceneGroups and 32 SceneLayers, labeled from 0 to 31.
+
+- **SceneGroups** : Grouping objects into scenegroups is more useful for collisions and logic. Scenegroups have no effect on rendering. We will talk more about Scenegroups in Chapter XI on collisions.
+
+- **SceneLayers** : SceneLayers are drawn from the farthest (31) down to the front-most SceneLayer (0). Objects drawn on SceneLayer 1 will appear to be drawn 'above' objects on SceneLayer 2, 3, etc.
+
 As we did with the Scenewindow, create a new script file under *myModule/scripts* called scene.cs
 
 In myModule's main.cs file, add the exec command to load our new file
@@ -718,7 +726,10 @@ function createAsteroids(%Number_of_Asteroids)
 
     //This will make the Asteroids rotate automatically
     %asteroid.setAngularVelocity(getRandom(5,25));
-  
+
+    //Here we assign all created Asteroids to SceneGroup 20. More on this in Chapter XI.
+    %asteroid.SceneGroup = 20;
+
     %asteroid.Image = "ToyAssets:Asteroids";
 
    //You will notice that the asset file for ToyAssets:Asteroids defines 4 different images
@@ -764,14 +775,11 @@ createAsteroids(20);
 
 [Physics Guide](Physics-Guide)
 
-As long as objects have a Collision Shape and a valid 'Body' (created by calling SceneObject.setBodyType), they will collide with each other as you can see in our example program.
+As long as objects have a Collision Shape and a valid 'Body' (created by calling SceneObject.setBodyType), all SceneObjects will collide with each other.
 
-This behavior is fine for small toys such as those contained in the sandbox but seems a bit lacking if we were to make a full-scale game.
+This behavior is fine for simple toys such as those contained in the sandbox but seems a bit lacking if we were to make a full-scale game.
 
-> When two objects collide with each other, what is actually happenning is that their collision shapes come in contact with each other.
-
-When two objects come into contact, the engine 
-
+> By default, all objects are created in SceneLayer 0 and SceneGroup 0. The default SceneObject will be set to collide with all of the SceneGroups and Scenelayers. You can limit what objects collide with each other by assigning them to different SceneLayers and SceneGroups and specifically setting what groups and layers they can collide against.
 
 When our spaceship collides with other objects, we would like to know about it and execute some code.
 
@@ -785,32 +793,139 @@ This tells the engine that every time our ship collides with something, it will 
 
 ### Advanced functions
 
-Our use of functions so far has been really simple : we would create **function createspaceship(){}** and type in createspaceship() whenever we needed to call that function.
+Imagine if every object in our game were to call the function *onCollision*. The function would need to contain the advanced collision code for all collision possibilities, making it extremely hard to read and potentially too slow for most scenarios.
 
-In the case of collisions, however, imagine if every object in our game were to call the function onCollision. The function would need to contain the advanced collision code for all collision possibilities, making it extremely hard to read and understand.
+The %spaceship.setCollisionCallback function tells the engine to only call the onCollision function which is relevant to the %spaceship object.
 
-The setCollisionCallback function tells the engine to only call the onCollision associated with the spaceship object.
+Since we have assigned the name  **PlayerShip** to the spaceship when creating it, we can use that name to have functions that will be specific to PlayerShip and not to other objects.
 
-Since we have named the spaceship when creating it, we can use that name to have functions that are only available to the spaceship and not to other objects.
-
-In */scripts/spaceship.cs*, type in the following function
+In */scripts/spaceship.cs*, add the following function at the end of the file
 
 ```cpp
 function PlayerShip::onCollision(%this, %sceneobject, %collisiondetails)
 {
 
-
-
 }
 ```
 
+We won't call this function manually in our code, it will be called automatically whenever PlayerShip collides with something.
+
+The function will always receive 3 parameters
+
+- **%this** : Represents the object which called the function. In this case, the spaceship SceneObject
+- **%sceneobject** : Represents the Sceneobject that our spaceship has collided with
+- **%collisiondetails** : Represents the contact information of the collision.
+
+In our program, the spaceship can only collide with two object types : the asteroids and the invisible barriers surrounding the background SceneObject.
+
+The function onCollision will thus be called whenever we collide with either of these objects.
+
+Let's say we want something cool to happen when we collide with Asteroids but **NOT** when we collide with the invisible barriers.
+
+Let's walk through the logic and write the function accordingly.
+
+- When we collide with another object, we determine if it is an asteroid or not
+
+> We can do this by checking if %sceneobject belongs to SceneGroup 20. Look back at the *scripts/asteroids.cs* file; all asteroids are set to be in SceneGroup 20.
+
+- Once we know that we have collided with an Asteroid, we want an explosion!
+
+> We can create a Particle Effect to play at the location where the collision occurred. We can use the *impactExplosion* Particle effect from ToyAssets for this.
+
+- We want to delete the asteroid when it has exploded.
+
+- We want to create a new asteroid to replace the one that exploded.
+
+Fill your newly created PlayerShip::onCollision function with this code :
+
+```cpp
+function PlayerShip::onCollision(%this, %sceneobject, %collisiondetails)
+{
+
+    //If we have collided with an object belonging to Scenegroup 20,
+    //execute the code between the { ... }
+    //If we collide with something else, do nothing
+  if(%sceneobject.getSceneGroup() == 20)
+  {
+    // ParticlePlayer is also derived from SceneObject, we add it just like we've added all the other
+    //objects so far
+    %explosion = new ParticlePlayer();
+
+    //We load the particle asset from our ToyAssets module
+    %explosion.Particle = "ToyAssets:impactExplosion";
+
+    //We set the Particle Player's position to %Sceneobject's position
+    %explosion.setPosition(%sceneobject.getPosition());
+
+    //This Scales the particles to twice their original size
+    %explosion.setSizeScale(2);
+
+    myScene.add(%explosion);
+
+    //This plays back the Particle Effect
+    %explosion.play();
+
+    //We delete the asteroid
+    %sceneobject.safedelete();
+    
+    //We create a new asteroid just like we did at the start of the game!
+    createAsteroids(1);  
+  }
+}
+```
+If you run the game now, you will see how ridiculously easy it was to implement our idea.
+
+The asteroids could behave better, though. Let's modify their creation function.
+
+### Updating the Asteroids
+
+We could use a bit more variety in our asteroid sizes.
+
+In *scripts/asteroids.cs*, replace the line *%asteroid.Size = "3 3";* by the following
+
+```cpp
+ %asteroidsize = getRandom(3,10);    
+ %asteroid.Size = %asteroidsize SPC %asteroidsize;
+```
+
+This assigns a random number between 3 and 10 to the local variable %asteroidsize and then uses that to set the actual Size of our Asteroids.
+
+We might want the size of our collision shapes to match the size of our graphics, else you would see objects moving right through each other. 
+
+As you may have noticed, the asteroids do not have perfectly circular shapes. We will thus make the collision circle shape take up only 85% of the sprite size. This is not perfect, of course, but it is a quick way to approximate a relatively reasonable result.
+
+Our CollisionShape is currently set to a radius of 1.5, which makes sense as it was half of our original asteroid size.
+
+We will thus simply replace that value with a simple mathematical function.
+
+```cpp
+%asteroid.createCircleCollisionShape( (%asteroidsize*0.85) / 2);
+```
+
+As you may recall, we have set the Defaultrestitution of the asteroids to a random value between 0.5 and 1.1.
+
+```cpp
+%asteroid.setDefaultRestitution(getRandom(0.5,1.1));
+```
+
+If you've noticed, the asteroids in our game always seem to slow down and end up drifting slowly in a corner.
+
+To fix this, we will modify the restitution of the background's collision shapes.
+
+In */scripts/background.cs*, add in the following line
+
+```cpp
+%background.setDefaultRestitution(1);
+```
+
+The invisible walls are now bouncy! This will help our asteroids keep momentum and will also make our spaceship bounce back!
+
+# Chapter XII. Keyboard Controls
+
+A game's main feature is its interactivity. So far, we have a cool little toy but we have no way of interacting with it! Our spaceship looks quite hopeless.
 
 
 
-
-
-
-# Chapter XII. Controls
 
 # Chapter XIII. Packaging/deploying
 
