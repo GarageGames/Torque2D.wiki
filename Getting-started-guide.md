@@ -884,11 +884,11 @@ We could use a bit more variety in our asteroid sizes.
 In *scripts/asteroids.cs*, replace the line *%asteroid.Size = "3 3";* by the following
 
 ```cpp
- %asteroidsize = getRandom(3,10);    
- %asteroid.Size = %asteroidsize SPC %asteroidsize;
+ %randomsize = getRandom(3,10);    
+ %asteroid.Size = %randomsize SPC %randomsize;
 ```
 
-This assigns a random number between 3 and 10 to the local variable %asteroidsize and then uses that to set the actual Size of our Asteroids.
+This assigns a random number between 3 and 10 to the local variable %randomsize and then uses that to set the actual Size of our Asteroids.
 
 We might want the size of our collision shapes to match the size of our graphics, else you would see objects moving right through each other. 
 
@@ -899,7 +899,7 @@ Our CollisionShape is currently set to a radius of 1.5, which makes sense as it 
 We will thus simply replace that value with a simple mathematical function.
 
 ```cpp
-%asteroid.createCircleCollisionShape( (%asteroidsize*0.85) / 2);
+%asteroid.createCircleCollisionShape( (%randomsize*0.85) / 2);
 ```
 
 As you may recall, we have set the Defaultrestitution of the asteroids to a random value between 0.5 and 1.1.
@@ -920,15 +920,84 @@ In */scripts/background.cs*, add in the following line
 
 The invisible walls are now bouncy! This will help our asteroids keep momentum and will also make our spaceship bounce back!
 
-# Chapter XII. Keyboard Controls
+# Chapter XII. Controls
 
-A game's main feature is its interactivity. So far, we have a cool little toy but we have no way of interacting with it! Our spaceship looks quite hopeless.
-
-
+* **COMING SOON!!!**
 
 
 # Chapter XIII. Packaging/deploying
 
-# Chapter XIV. Where do we go from here?
+### Scenario A - Deploying Modules
 
-# Chapter XV. Conclusion
+If you have made your own Sandbox toy and want to share it with your friends or other Torque2d users, you only need to distribute the toy module.
+
+To distribute modules, zip your desired module's directory and make it available using an online storage system like dropbox.
+
+Users will simply need to download the file and extract it into their 'modules' folder. It's that simple.
+
+If your module has dependencies other than the standard Sandbox modules, make sure to include the referenced modules as well!
+If the module cannot find the other modules it depends upon, it will simply refuse to load.
+
+### Scenario B - Use Git!
+
+Since you have forked your own version of the T2D engine, you should update your repository with your own code and modifications.
+
+If you feel like your modifications should make it into the official engine repo, you may submit a pull request on the [Torque 2d MIT's github page](https://github.com/GarageGames/Torque2D)
+Keep in mind that the T2D MIT steering committee has to review and test all pull requests before integrating them into the engine.
+
+This doesn't stop you from notifying users via the [GarageGames forums](http://www.garagegames.com/community/forums/84) about your fork!
+
+Users that are interested in your modifications will thus be able to merge your version into their local copies without destroying their work!
+It is also a great way to get feedback on your work before finishing it.
+
+### Scenario C - Deploying complete games
+
+When you are ready to make your game available to the public, you must make sure to remove all unnecessary material from the distributed package.
+
+If you want to keep your script files from being modified by the end-user, you will need to compile and encrypt your .cs files into the .dso format.
+
+> .dso files are compiled versions of your standard .cs script files which are encrypted and cannot be edited. If the engine cannot find a specified .cs file, it will look for the .cs.dso equivalent and load that instead.
+
+**WINDOWS**
+
+First, in your compiler's code, add the following line to the file *torqueConfig.h*
+```cpp
+#define TORQUE_ALLOW_DSO_GENERATION
+```
+Recompile your solution.
+
+You will also need to tell the engine to stop ignoring the DSO files in your root *main.cs* script file
+```cpp
+$Scripts::ignoreDSOs = false;
+```
+**What you must keep**
+
+- your .exe file, hopefully named something else than Torque2D.exe.
+- your modules folders.
+- the .dll files in your root directory. 
+
+**What you should remove**
+
+- The Debug version of your executable (by default, Torque2D_DEBUG.exe)
+- the engine folder (the source code has been compiled in the .exe already)
+- any .cs files EXCEPT your root main.cs file.
+- all .bat files in your root directory.
+- all torsion-related files also located in your root directory.
+
+If you plan to port your project to another supported platform, you will have to compile the engine on that platform specifically.
+
+The beauty of it is that this is the only step required; you can use the same scripts and directory structure regardless of the platform you are on.
+
+# Chapter XIV. Conclusion
+
+The first part of your your journey is over : you should now be familiar with every system that Torque 2d MIT has to offer.
+
+Bear in mind that this is only the tip of the iceberg as the possibilities are as limitless as your imagination...divided by your desire to Google stuff :)
+
+Should you desire to gain more knowledge of a specific aspect of the engine, make sure to visit the Wiki : https://github.com/GarageGames/Torque2D/wiki
+
+If something isn't 100% clear, do not be afraid to ask your questions on GarageGames' forums : http://www.garagegames.com/community/forums/84
+
+Now it's time to turn that cool idea you have and make it a reality.
+
+Make us proud!
