@@ -293,7 +293,50 @@ Alternately, we could have added code to myModule's main.cs script file which wo
 
 Either way, you can easily create your own asset collection modules and use them in your projects in the manner described above.
 
-# Chapter VI. Creating and using a SceneWindow
+# Chapter VI. A primer on Gui Controls
+
+While we won't be delving deep into the Graphical user interface (GUI) system of Torque2d, we need to clarify a few concepts before we can go forward.
+
+Every item that is part of the GUI system in T2D is derived from a C++ class called GuiControl.
+Be it a window, a drop-down menu or even a simple button, these are all derived from GuiControl and share the same basic functionality.
+
+In order to exist, though, a GuiControl requires to be linked to a GuiProfile.
+
+> A GuiProfile defines the default properties of any Gui Control.
+
+If you create a GuiControl and fail to specify its size, caption and position, the engine will look in the associated GuiProfile for this control and apply default values where possible.
+
+If you do not assign a GuiProfile to a GuiControl, the program will use GuiDefaultProfile by default.
+If we do not define a GuiDefaultProfile, the engine will refuse to create GuiControls.
+
+First, let's create a GuiDefaultProfile.
+
+- Under *Appcore/1/*, create a new folder called gui.
+
+- In this folder, create a new file called guiprofiles.cs.
+
+- Type in the following text into guiprofiles.cs :
+
+```cpp
+if(!isObject(GuiDefaultProfile)) new GuiControlProfile (GuiDefaultProfile);
+```
+This creates a basic, empty GuiDefaultProfile that will be used whenever we create new GuiControls.
+
+We need to make sure however that the Appcore module loads the file guiprofiles.cs if we are to use GuiDefaultProfile in our program.
+
+- In *Appcore/1/main.cs*, after the first few lines starting with **exec(...);**, add the following code
+
+```cpp
+    // Load GUI profiles.
+    exec("./gui/guiProfiles.cs");
+```
+
+We are all set for creating GuiControls!
+
+> If you later create new GuiControls and need specific profiles, simply add them to guiprofiles.cs directly. See the Sandbox Module for examples.
+
+
+# Chapter VII. Creating and using a SceneWindow
 
 First, a little big of disambiguation is required.
 
@@ -319,6 +362,9 @@ function createSceneWindow()
     {
         // Create the scene window.
         new SceneWindow(mySceneWindow);
+
+       // Set Gui profile.
+        SandboxWindow.Profile = GuiDefaultProfile;
 
         // Push the window.
         Canvas.setContent( mySceneWindow );                     
@@ -397,7 +443,7 @@ By calling mySceneWindow.setUseBackgroundColor, we tell mySceneWindow to display
 
 If you run your program now, your window should turn Black. If something went wrong with your SceneWindow setup, your program should still display its "CornFlowerBlue" background.
 
-# Chapter VII. Creating and using a Scene
+# Chapter VIII. Creating and using a Scene
 
 As we did with the Scenewindow, create a new script file under *myModule/scripts* called scene.cs
 
@@ -444,11 +490,11 @@ mySceneWindow.setScene(myScene);
 ```
 mySceneWindow now displays the contents of myScene, using the camera parameters we have specified when first creating mySceneWindow.
 
-# Chapter VIII. Creating and manipulating SceneObjects
+# Chapter IX. Creating and manipulating SceneObjects
 
 Now that that our Scene is created (myScene) and is being rendered via our SceneWindow (mySceneWindow), all we are missing are SceneObjects!
 
->Take special note that the current chapter is mostly theoretical. The code in this chapter is simply there to demonstrate the basics of using SceneObjects. We will use this knowledge when we use Sprites in chapter IX.
+>Take special note that the current chapter is mostly theoretical. The code in this chapter is simply there to demonstrate the basics of using SceneObjects. We will use this knowledge when we use Sprites in chapter X.
 
 A SceneObject is the most basic entity you can add to a Scene.
 
@@ -505,7 +551,7 @@ The following classes are all derived from SceneObject; This means that they all
 
 Remember that Positioning, sizing and collision handling will be the same for every object derived from SceneObject.
 
-# Chapter IX. Creating and manipulating Sprites
+# Chapter X. Creating and manipulating Sprites
 
 We will create three main objects in this project.
 
@@ -714,12 +760,12 @@ After **createSpaceShip();** in myModules's root main.cs, type in
 createAsteroids(20);
 ```
 
-# Chapter X. Handling Collisions
+# Chapter XI. Handling Collisions
 
-# Chapter XI. Controls
+# Chapter XII. Controls
 
-# Chapter XII. Packaging/deploying
+# Chapter XIII. Packaging/deploying
 
-# Chapter XIII. Where do we go from here?
+# Chapter XIV. Where do we go from here?
 
-# Chapter XIV. Conclusion
+# Chapter XV. Conclusion
