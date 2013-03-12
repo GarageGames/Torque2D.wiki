@@ -293,7 +293,7 @@ Alternately, we could have added code to myModule's main.cs script file which wo
 
 Either way, you can easily create your own asset collection modules and use them in your projects in the manner described above.
 
-# Chapter 6. A primer on Gui Controls
+# Chapter 6. A primer on the Graphical User interface
 
 While we won't be delving deep into the Graphical user interface (GUI) system of Torque2d, we need to clarify a few concepts before we can go forward.
 
