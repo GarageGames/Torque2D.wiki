@@ -21,7 +21,7 @@ You can find the wiki here : https://github.com/GarageGames/Torque2D/wiki
 
 - While TorqueScript can be edited with any Text Editor (Notepad++ comes to mind), we strongly suggest checking out Torsion http://www.garagegames.com/products/torsion. If you are serious about developing with T2D or T3D, Torsion is the way to go! Give it a go, the trial version will last you 30 days.
 
-# Chapter I. Getting the repository
+# Chapter 1. Getting the repository
 
 There are two ways of working with T2D, the easy way and the **git** way, also known as the right way.
 
@@ -56,7 +56,7 @@ For a complete, detailed tutorial on the subject, take a look at the following l
 
 https://github.com/GarageGames/Torque2D/wiki/Cloning-the-repo-and-working-with-Git
 
-# Chapter II. Compiling the engine
+# Chapter 2. Compiling the engine
 
 Here are the good news : The engine compiles out of the box, without requiring any additional libraries or setup.
 
@@ -70,7 +70,7 @@ Note that the Debug version will run much slower than the Release version, espec
 
 Compiling either version will create the appropriate executable file in your T2D directory.
 
-# Chapter III. Project Planning and Basic Preparations
+# Chapter 3. Project Planning and Basic Preparations
 
 The only module we need to create a T2D program is called **AppCore**; note that we are completely bypassing the Sandbox and its functionality.
 
@@ -79,7 +79,7 @@ The only module we need to create a T2D program is called **AppCore**; note that
 
 - Create a new directory under */MyT2DProject/* called 'modules'. 
 
-- Navigate to your T2D repository (the place where we've cloned the official repository in chapter I.)
+- Navigate to your T2D repository (the place where we've cloned the official repository in chapter 1.)
  - under the 'modules' directory, find the directory called AppCore
    - copy this directory and its contents in */MyT2DProject/modules/*
 
@@ -138,7 +138,7 @@ It is always a good idea to structure your code in a logical manner, even if you
 
 You should separate functionality into distinct .cs script files and place them in your scripts subfolder.
 
-# Chapter IV. Creating a new module
+# Chapter 4. Creating a new module
 
 * [Module Manager Guide](Module-Manager-Guide)
 
@@ -199,7 +199,7 @@ function MyModule::destroy( %this )
 
 If you notice, nothing here is magic; everything is as we have specified in the module definition file.
 
-# Chapter V. Creating and utilizing Assets
+# Chapter 5. Creating and utilizing Assets
 
 Assets are one of the most important aspects of T2D. The Asset system is incredibly powerful yet deceptively simple to use.
 
@@ -293,7 +293,7 @@ Alternately, we could have added code to myModule's main.cs script file which wo
 
 Either way, you can easily create your own asset collection modules and use them in your projects in the manner described above.
 
-# Chapter VI. A primer on Gui Controls
+# Chapter 6. A primer on Gui Controls
 
 While we won't be delving deep into the Graphical user interface (GUI) system of Torque2d, we need to clarify a few concepts before we can go forward.
 
@@ -336,7 +336,7 @@ We are all set for creating GuiControls!
 > If you later create new GuiControls and need specific profiles, simply add them to guiprofiles.cs directly. See the Sandbox Module for examples.
 
 
-# Chapter VII. Creating and using a SceneWindow
+# Chapter 7. Creating and using a SceneWindow
 
 First, a little big of disambiguation is required.
 
@@ -369,7 +369,10 @@ function createSceneWindow()
         // Push the window.
         Canvas.setContent( mySceneWindow );                     
     }
-   
+
+    //Note that the SceneWindow's camera defaults to the following values, you could omit them entirely and       
+    //obtain the same result.
+
     mySceneWindow.setCameraPosition( 0, 0 );
     mySceneWindow.setCameraSize( 100, 75 );
     mySceneWindow.setCameraZoom( 1 );
@@ -443,13 +446,13 @@ By calling mySceneWindow.setUseBackgroundColor, we tell mySceneWindow to display
 
 If you run your program now, your window should turn Black. If something went wrong with your SceneWindow setup, your program should still display its "CornFlowerBlue" background.
 
-# Chapter VIII. Creating and using a Scene
+# Chapter 8. Creating and using a Scene
 
 You can think of a Scene as our game world : All of our SceneObjects exist within the Scene.
 
 You can assign the SceneObjects to different **SceneGroups** and **SceneLayers**. There are 32 SceneGroups and 32 SceneLayers, labeled from 0 to 31.
 
-- **SceneGroups** : Grouping objects into scenegroups is more useful for collisions and logic. Scenegroups have no effect on rendering. We will talk more about Scenegroups in Chapter XI on collisions.
+- **SceneGroups** : Grouping objects into scenegroups is more useful for collisions and logic. Scenegroups have no effect on rendering. We will talk more about Scenegroups in Chapter 11 on collisions.
 
 - **SceneLayers** : SceneLayers are drawn from the farthest (31) down to the front-most SceneLayer (0). Objects drawn on SceneLayer 1 will appear to be drawn 'above' objects on SceneLayer 2, 3, etc.
 
@@ -498,7 +501,7 @@ mySceneWindow.setScene(myScene);
 ```
 mySceneWindow now displays the contents of myScene, using the camera parameters we have specified when first creating mySceneWindow.
 
-# Chapter IX. Creating and manipulating SceneObjects
+# Chapter 9. Creating and manipulating SceneObjects
 
 Now that that our Scene is created (myScene) and is being rendered via our SceneWindow (mySceneWindow), all we are missing are SceneObjects!
 
@@ -559,7 +562,7 @@ The following classes are all derived from SceneObject; This means that they all
 
 Remember that Positioning, sizing and collision handling will be the same for every object derived from SceneObject.
 
-# Chapter X. Creating and manipulating Sprites
+# Chapter 10. Creating and manipulating Sprites
 
 We will create three main objects in this project.
 
@@ -727,7 +730,7 @@ function createAsteroids(%Number_of_Asteroids)
     //This will make the Asteroids rotate automatically
     %asteroid.setAngularVelocity(getRandom(5,25));
 
-    //Here we assign all created Asteroids to SceneGroup 20. More on this in Chapter XI.
+    //Here we assign all created Asteroids to SceneGroup 20. More on this in Chapter 11.
     %asteroid.SceneGroup = 20;
 
     %asteroid.Image = "ToyAssets:Asteroids";
@@ -771,7 +774,7 @@ After **createSpaceShip();** in myModules's root main.cs, type in
 createAsteroids(20);
 ```
 
-# Chapter XI. Handling Collisions
+# Chapter 11. Handling Collisions
 
 [Physics Guide](Physics-Guide)
 
@@ -862,9 +865,6 @@ function PlayerShip::onCollision(%this, %sceneobject, %collisiondetails)
 
     myScene.add(%explosion);
 
-    //This plays back the Particle Effect
-    %explosion.play();
-
     //We delete the asteroid
     %sceneobject.safedelete();
     
@@ -883,12 +883,14 @@ We could use a bit more variety in our asteroid sizes.
 
 In *scripts/asteroids.cs*, replace the line *%asteroid.Size = "3 3";* by the following
 
-```cpp
- %randomsize = getRandom(3,10);    
- %asteroid.Size = %randomsize SPC %randomsize;
+```cpp 
+ %asteroid.Size = getRandom(3,10);
 ```
 
-This assigns a random number between 3 and 10 to the local variable %randomsize and then uses that to set the actual Size of our Asteroids.
+This assigns a random number between 3 and 10 to the .Size property of %asteroid.
+Note that usually, we would provide 2 numbers for the size : height and width.
+
+Thanks to optimizations made to the engine, if you enter just 1 number (height), the code will automatically use it for the second parameter (width) as well.
 
 We might want the size of our collision shapes to match the size of our graphics, else you would see objects moving right through each other. 
 
@@ -920,12 +922,12 @@ In */scripts/background.cs*, add in the following line
 
 The invisible walls are now bouncy! This will help our asteroids keep momentum and will also make our spaceship bounce back!
 
-# Chapter XII. Controls
+# Chapter 12. Controls
 
 * **COMING SOON!!!**
 
 
-# Chapter XIII. Packaging/deploying
+# Chapter 13. Packaging/deploying
 
 ### Scenario A - Deploying Modules
 
@@ -988,7 +990,7 @@ If you plan to port your project to another supported platform, you will have to
 
 The beauty of it is that this is the only step required; you can use the same scripts and directory structure regardless of the platform you are on.
 
-# Chapter XIV. Conclusion
+# Chapter 14. Conclusion
 
 The first part of your your journey is over : you should now be familiar with every system that Torque 2d MIT has to offer.
 
