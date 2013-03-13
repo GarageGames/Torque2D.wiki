@@ -13,11 +13,11 @@ You can find the wiki here : https://github.com/GarageGames/Torque2D/wiki
 
 **What you need**
 
-- A version of Git, which can be obtained from https://help.github.com/articles/set-up-git. Make sure you follow the instructions on this download page to properly setup your copy of git.
+- A version of git, which can be obtained from https://help.github.com/articles/set-up-git. Make sure you follow the instructions on this download page to properly setup your copy of git.
 
 - If you are working on Windows, you can use Microsoft Visual Studio 2010 or 2012. The Express edition of Visual Studio is free to use and is more than enough for working with T2D.
 
-- If you are working on Mac or wish to deploy your game to the IOS platform, you will need to obtain Xcode from https://developer.apple.com/technologies/tools/
+- If you are working on Mac or wish to deploy your game to the iOS platform, you will need to obtain Xcode version 4.5.3 or higher, which you can obtain from https://developer.apple.com/technologies/tools/.
 
 - While TorqueScript can be edited with any Text Editor (Notepad++ comes to mind), we strongly suggest checking out Torsion http://www.garagegames.com/products/torsion. If you are serious about developing with T2D or T3D, Torsion is the way to go! Give it a go, the trial version will last you 30 days.
 
@@ -36,13 +36,13 @@ Simply click [here](https://github.com/GarageGames/Torque2D/archive/master.zip) 
 
 Unzip the repository to the location of your choice and skip to section II of this document.
 
-### - The Git way -
+### - The git way -
 
-Once you have installed Git and performed the basic setup described on the download page, simply follow these steps to get your copy of the Torque 2D engine
+Once you have installed git and performed the basic setup described on the download page, simply follow these steps to get your copy of the Torque 2D engine
 
 1. Visit https://github.com/GarageGames/Torque2D and Fork a copy of the official repository
 
-2. Using Git-Bash or your favorite Git client, clone the repository
+2. Using git-Bash or your favorite git client, clone the repository
 	
 	In git-bash, you would type in
 	
@@ -66,7 +66,7 @@ Simply navigate to *T2D\engine\compilers* and load up the solution file for your
 
 * Compile the Debug version if you want the engine to provide some additional information as it runs as well as the possibility to step through code using breakpoints.
 
-Note that the Debug version will run much slower than the Release version, especially with Physics simulation
+Note that the Debug version will run much slower than the Release version, especially when it comes to physics.
 
 Compiling either version will create the appropriate executable file in your T2D directory.
 
@@ -147,16 +147,9 @@ Every action from now on will occur in your MyT2DProject folder.
 
 - Under your modules folder, create a new directory. Name it **myModule**
 
-Torque 2D's module system allows you to have several versions of the same module in your project.
-This allows you to work on new versions of your modules without messing with the earlier versions.
+- Create two files under */myModule/*, named module.taml and main.cs
 
-While there are several ways to work with the module versioning system, we will keep using the methods set forth by the official repository.
-
-- Create a new folder named _1_ under *MyT2DProject/myModule/*
-
-- Create two files under _1_, named module.taml and main.cs
-
-- Create a new directory under _1_, named 'scripts'
+- Create a new directory under */myModule/*, named 'scripts'
 
 Your directory structure should now look like this
 
@@ -207,11 +200,11 @@ An Asset can be anything : an image file, a sound file, a particle effect, an an
 
 Assets allow you, among other things, to package your game content in modules and reuse this content wherever needed throughout your project.
 
-- create a new folder under */myModule/1/* named 'assets'
+- create a new folder under */myModule/* named 'assets'
 
 Download the following image to your assets folder
 
-![directory structure] (http://www.s01l.com/ship4.png "Your directory structure should look like this")
+![Spaceship Image] (http://www.s01l.com/ship4.png "Download this image to your /assets/ folder")
 
 - create a new text file called ship4.asset.taml
 
@@ -264,7 +257,7 @@ A tiny little spaceship might not be enough to build a game, though. Luckily, we
 
 - Navigate to your T2D repository, under the modules folder. Copy the ToyAssets folder into *MyT2DProject/modules/*.
 
-- Edit the module.taml file located in *myModule/1/* and add the line **Dependencies="ToyAssets=1"**
+- Edit the module.taml file located in */myModule/* and add the line **Dependencies="ToyAssets=1"**
 ```xml
 <ModuleDefinition
 	ModuleId="myModule"
@@ -311,7 +304,7 @@ If we do not define a GuiDefaultProfile, the engine will refuse to create GuiCon
 
 First, let's create a GuiDefaultProfile.
 
-- Under *Appcore/1/*, create a new folder called gui.
+- Under */myModule/*, create a new folder called gui.
 
 - In this folder, create a new file called guiprofiles.cs.
 
@@ -322,9 +315,9 @@ if(!isObject(GuiDefaultProfile)) new GuiControlProfile (GuiDefaultProfile);
 ```
 This creates a basic, empty GuiDefaultProfile that will be used whenever we create new GuiControls.
 
-We need to make sure however that the Appcore module loads the file guiprofiles.cs if we are to use GuiDefaultProfile in our program.
+We need to make sure however that myModule loads the file guiprofiles.cs if we are to use GuiDefaultProfile in our program.
 
-- In *Appcore/1/main.cs*, after the first few lines starting with **exec(...);**, add the following code
+- In */myModule/main.cs*, after the first few lines starting with **exec(...);**, add the following code
 
 ```cpp
     // Load GUI profiles.
@@ -350,7 +343,7 @@ First, a little big of disambiguation is required.
 
 >You can have multiple *SceneWindows* in a single project, as demonstrated in the Sandbox's MultiWindowToy that ships with T2D.
 
-- Under *myModule/1/scripts*, create a new file named 'scenewindow.cs'
+- Under *myModule/scripts*, create a new file named 'scenewindow.cs'
 
 - In your newly created file, add the following function :
 
@@ -363,7 +356,10 @@ function createSceneWindow()
         // Create the scene window.
         new SceneWindow(mySceneWindow);
 
-       // Set Gui profile.
+       // Set Gui profile. While this line is not necessary, you usually would specify a .Profile for most       
+       //GuiControls. If you omit the following line, the program will still run as it uses                
+       //GuiDefaultProfile by default
+
         mySceneWindow.Profile = GuiDefaultProfile;
 
         // Push the window.
@@ -377,9 +373,6 @@ function createSceneWindow()
     mySceneWindow.setCameraSize( 100, 75 );
     mySceneWindow.setCameraZoom( 1 );
     mySceneWindow.setCameraAngle( 0 );
-	
-    mySceneWindow.setBackgroundColor("Black");
-    mySceneWindow.setUseBackgroundColor(true);
 }
 ```
 The first line of the function asks whether an object called mySceneWindow has already been created. 
@@ -414,7 +407,7 @@ function destroySceneWindow()
 ```
 In order for our module to use our scenewindow functionality, we need to load in our newly created file.
 
-To do so, open up myModule/main.cs.
+To do so, open up */myModule/main.cs.*
 
 - In the myModule::create function, add the following line
 
@@ -439,12 +432,6 @@ destroySceneWindow();
 ```
 
 Our SceneWindow is now ready to render!
-
-Since our SceneWindow doesn't contain anything, how do we know if it's working?
-
-By calling mySceneWindow.setUseBackgroundColor, we tell mySceneWindow to display its own background color instead of our Canvas's BackgroundColor (Set in AppCore's main.cs).
-
-If you run your program now, your window should turn Black. If something went wrong with your SceneWindow setup, your program should still display its "CornFlowerBlue" background.
 
 # Chapter 8. Creating and using a Scene
 
@@ -570,7 +557,7 @@ We will create three main objects in this project.
 - A spaceship
 - Some asteroids
 
-As such, create the files background.cs, spaceship.cs and asteroids.cs in *myModule/1/scripts/*.
+As such, create the files background.cs, spaceship.cs and asteroids.cs in *myModule/scripts/*.
 
 In myModule's main.cs file, remember to exec these files so that our program is aware of the functions they contain!
 
@@ -863,6 +850,7 @@ function PlayerShip::onCollision(%this, %sceneobject, %collisiondetails)
     //This Scales the particles to twice their original size
     %explosion.setSizeScale(2);
 
+    //When we add a Particle Effect to the Scene, it automatically plays
     myScene.add(%explosion);
 
     //We delete the asteroid
@@ -940,7 +928,7 @@ Users will simply need to download the file and extract it into their 'modules' 
 If your module has dependencies other than the standard Sandbox modules, make sure to include the referenced modules as well!
 If the module cannot find the other modules it depends upon, it will simply refuse to load.
 
-### Scenario B - Use Git!
+### Scenario B - Use git!
 
 Since you have forked your own version of the T2D engine, you should update your repository with your own code and modifications.
 
