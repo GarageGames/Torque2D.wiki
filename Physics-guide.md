@@ -423,21 +423,19 @@ It's possible to copy either a single collision shape or all collision shapes fr
 
 # Collision Control
 
-For two SceneObjects to collide with each other, it's important to not only understand how to configure that but to actually understand what it is that is colliding.
+For two SceneObjects to come into contact with each other, it's important to not only understand how to configure that but to actually understand what occurs when they do.
 
 As we have seen, a SceneObject encapsulates a Box2D body.  The body gives the SceneObject a position and orientation in the Scene (world).  Bodies can have both linear and angular velocities i.e. they can translate and rotate.
 
-None of this provides the ability for things to collide.  In other words, bodies don't collide with each other directly.  This happens but adding collision shapes to a body.  The collision shapes themselves can be configured to collide with other collision shapes on other bodies.
+None of this provides the ability for things to collide.  In other words, bodies don't collide with each other directly.  This happens by adding collision shapes to a body.  The collision shapes themselves can be configured to collide with other collision shapes on other bodies.
 
-When two shapes collide, they produce what is known as a "contact".  A contact is created when collision shapes touch and is destroyed when they separate therefore the physics simulation is constantly creating and destroying contacts as collision start and end.
+When two shapes collide, they produce what is known as a "contact".  A contact is created when collision shapes touch/overlap and is destroyed when they separate therefore the physics simulation is constantly creating and destroying contacts as collisions start and end.
 
-Configuring what collides with what can therefore be thought of as "filtering potential contacts".  The reason to think like this is that in 2D space, things can collide i.e. overlap each other but whether they produce a "contact" is what is important.
+Configuring what collides with what can therefore be thought of as "filtering potential contacts".
 
-To configure what the collision shape(s) on a SceneObject collide with (technically produce contacts) you specify which scene group(s) and scene layer(s) they collide with.
+To configure what a SceneObject can collide with you simply configure which scene groups and scene layers it should collide with.  Each SceneObject can be placed into a single scene group and a single scene layer.  Scene layers range from 0 to 31 as do scene groups.  The Scene group of a SceneObject is a general purpose way of grouping objects.  This can be used when picking objects from the Scene or as we'll see here for selecting collisions.  The Scene layer is the primary rendering order of the SceneObject with 0 being the front-most and 31 being the back-most.  Again, this can be used for selecting collisions i.e. only collide with stuff on certain rendering layer.  Whilst it may at first seem strange that collisions be controlled via a rendering layer, it's actually a useful way of filtering contacts however, the typical method is to restrict stuff via scene groups.
 
-A scene group and scene layer is a property of each SceneObject where each SceneObject can be placed in a specific Scene layer and Scene group.  Scene layers range from 0 to 31 as do Scene groups.  The Scene group of a SceneObject is a general purpose way of grouping objects.  This can be used when picking objects from the Scene or as we'll see here for selecting collisions.  The Scene layer is the rendering order of the object with 0 being the front-most and 31 being the back-most.  Again, this can be used for selecting collisions.  Whilst it may at first seem strange that collisions be controlled via a rendering layer, it's actually a natural way of filtering contacts.
-
-By default, a newly created SceneObject exists in SceneLayer zero and SceneGroup zero.  Note that a SceneObject can only exist in a single layer and single group.  You set these using the following methods:
+By default, a newly created SceneObject exists in SceneLayer zero and SceneGroup zero.  A SceneObject can only exist in a single layer and single group i.e. it can't be on multiple render layers or in multiple scene groups.  You set these using the following methods:
 
 * setSceneLayer( layer ) or "%obj.SceneLayer = %layer"
 * getSceneLayer()
@@ -465,6 +463,29 @@ To configure which Scene group(s) and Scene layer(s) a SceneObject can collide w
 
 By default, a SceneObject will collide with all Scene layers and all Scene groups i.e. SceneObjects collide with all other SceneObjects by default.
 
+There are also some short-cuts here that mean all groups/layers or even no groups/layers like so:
+
+```cpp
+%obj = new SceneObject();
+
+// Each of these methods select all layers!
+%obj.setCollisionLayers();
+%obj.setCollisionLayers( all );
+
+// Each of these methods select all groups!
+%obj.setCollisionGroups();
+%obj.setCollisionGroups( all );
+
+// Each of these methods select no layers!
+%obj.setCollisionLayers( none );
+%obj.setCollisionLayers( off );
+
+// Each of these methods select no groups!
+%obj.setCollisionGroups( none );
+%obj.setCollisionGroups( off );
+
+```
+
 You are free to configure both Scene layer(s) and Scene group(s) that an object collides with or you can simply use just the Scene layer(s) or Scene group(s).  In other words, you may only wish to allow a SceneObject to collide with a specific Scene group, irrelevant of the Scene layer it is on.  To do this you would just leave the collision layers at default i.e. to collide with all Scene layers) and just configured which particular Scene group(s) are to be collided with.
 
 How you organize your Scene, which Scene layers and Scene groups your objects are organized in is totally up to you.  It's typical however to use Scene groups to organize collisions rather than Scene layers.  You can apply meaning to each Scene group i.e. "0 = Aliens", "1 = Projectiles", "2 = Pickups" etc.  You can logically do the same for Scene layers however those obviously also affect the order of rendering whereas modifying the Scene group has no impact on the render order or anything else so you are free to apply any meaning to the 32 available groups you wish.
@@ -474,29 +495,23 @@ It's worth planning out your Scene groups (and possibly Scene layers if you inte
 Here's a quick example that uses Scene groups.  In this example, Scene group 10 means player and Scene group 20 means enemy:
 
 ```cpp
-// Configure the player to be in Scene group 10.
-%player = new SceneObject();
-%player.createCircleCollisionShape( 1 );
-%player.SceneGroup = 10;
+// Configure the projectile to collide with anything in collision group 10.
+%projectile = new SceneObject();
+%projectile.createCircleCollisionShape( 1 );
+%projectile.setCollisionGroup( 10 );
 
-// Configure the enemy to be in Scene group 20.
+// Configure the enemy to be in scene group 10.
 %enemy = new SceneObject();
 %enemy.createCircleCollisionShape( 1 );
-%enemy.SceneGroup = 20;
-
-// Configure the player to collide with anything in Scene group 20.
-%player.setCollisionGroups( 20 );
-
-// Configure the enemy to collide with anything in Scene group 10.
-%enemy.setCollisionGroups( 10 );
+%enemy.setSceneGroup( 10 );
 
 ```
 
-In this example, the "player" object in Scene group 10 collides with the "enemy" object in Scene group 20 and likewise the "enemy" object collides with the "player" object in Scene group 10.  It doesn't matter what Scene layers they are in as the default is to collide with all Scene layers.
+In this example, the "projectile" collides with the "enemy" object in Scene group 10.  It doesn't matter what Scene layers they are in as the default is to collide with all Scene layers.  In this case we're restricting collision by group.
 
-What is particularly interesting here is that we had to allow both the player to collide with the enemy and the enemy collide with the player.  This is known as a mutual collision.  In reality, there's no such thing as one object colliding with another, simply two objects colliding.
+What is particularly interesting here is that we only had to allow the projectile to collide with the enemy for a collision to occur, we didn't have to configure the enemy to collide with the projectile.
 
-To determine if two objects should collide, Torque 2D uses this mutual collision algorithm however, you are free to change this as it is located with in a single method located [here](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/scene/ContactFilter.cc)
+To determine if two objects should collide, Torque 2D uses this a specific contact algorithm however, you are free to change this as it is located with in a single method located [here](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/scene/ContactFilter.cc)
 
 Even with a plan of each group or layer meaning, it can be useful to not have to spread this knowledge throughout your scripts.  To help with this, you can configure a SceneObject to collide with another SceneObject without knowing the details of each SceneObject using the folllowing method:
 
@@ -546,9 +561,7 @@ Turning on callbacks for an object is done like this:
 
 ### Collisions Starting
 
-So with collision callbacks on, it's important to know how to set up the callback in TorqueScript.
-
-Torque 2D is quite flexible here and allows you to get a callback from two different sources.
+So with collision callbacks on, it's important to know how to set up the callback in TorqueScript.  Torque 2D is quite flexible here and allows you to get a callback from two different sources.
 
 The first is a callback from the Scene itself.  This may sound strange to some who are familiar with the legacy Torque 2D however it's quite a natural way of consuming contacts.
 
@@ -566,9 +579,7 @@ An advantage to this approach is that you'll only get a single callback for the 
 
 A disadvantage is that you can't write a callback for objects of a certain "class" or "name" as will be shown shortly.
 
-Another disadvantage is that you'll only get this callback if **both** objects have their collision callbacks active.
-
-It's also worth nothing that if you don't define the above callback then Torque 2D will attempt to call this on any behaviors added to the Scene object itself.
+It's also worth nothing that if you don't define the above callback method then Torque 2D will attempt to call this on any behaviors added to the Scene object itself.
 
 So an alternate way is to get a callback from the Scene object like this:
 ```cpp
@@ -591,13 +602,13 @@ function Projectile::onCollision( %this, %sceneObject, %collisionDetails )
 {
 }
 ```
-This would be called whenever a "Projectile" sprite collides with another object.
+This would be called whenever a "Projectile" sprite comes in contact with another object.  Note that an object doesn't collide with another, the physics system doesn't make that distinction.  All it really cares about is that two objects have come into contact.  The callback isn't saying that one object "caused" the collision but simply that both objects came into contact!
 
-Another advantage of this approach is that you'll get a call on the object if it has its collision callback active even if the object it is colliding with doesn't.  In other words, you can know if an object is colliding with another object without having to also have the "other" objects collision callback active as well as is the case when you use the Scene collision callback.
+A advantage of this approach is that you'll only get a call on the object if it has its collision callback active even if the object it is colliding with doesn't.  In other words, you can know if an object is colliding with another object without having to also have the "other" objects collision callback active as well.
 
-A disadvantage of this approach is that if both objects have their collision callback active then you'll get two callbacks which can hurt performance if too many are happening.
+A disadvantage of this approach is that if both objects have their collision callback active and both are configured to collide with each other then you'll get two callbacks which can hurt performance if too many are happening.  This disadvantage however is removed if you only configure objects to contact in one "direction" i.e. "projectiles" are configured to contact "enemy" but "enemty" are not configured to contact "projectiles".  In this case, when a "projectile" and an "enemy" come into contact, only the "projectile" will get a callback because it's configured to collide with the "enemy"!
 
-It's also worth nothing that if you don't define the above callback then Torque 2D will attempt to call this on any behaviors added to the SceneObject itself.
+It's also worth nothing that if you don't define the above callback method at all then Torque 2D will attempt to call this on any behaviors added to the SceneObject itself.
 
 ### Collision Details
 
