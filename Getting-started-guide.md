@@ -130,7 +130,7 @@ As we will only create and use one module besides AppCore, we will change this b
 
 Change the line above to
 
-	ModuleDatabse.loadExplicit("MyModule");
+	ModuleDatabase.loadExplicit("MyModule");
 
 Now, our Appcore module is configured to work with our project.
 
@@ -350,7 +350,7 @@ First, a little big of disambiguation is required.
 
 >You can have multiple *SceneWindows* in a single project, as demonstrated in the Sandbox's MultiWindowToy that ships with T2D.
 
-- Under *myModule/scripts*, create a new file named 'scenewindow.cs'
+- Under *myModule/1/scripts*, create a new file named 'scenewindow.cs'
 
 - In your newly created file, add the following function :
 
@@ -364,7 +364,7 @@ function createSceneWindow()
         new SceneWindow(mySceneWindow);
 
        // Set Gui profile.
-        SandboxWindow.Profile = GuiDefaultProfile;
+        mySceneWindow.Profile = GuiDefaultProfile;
 
         // Push the window.
         Canvas.setContent( mySceneWindow );                     
