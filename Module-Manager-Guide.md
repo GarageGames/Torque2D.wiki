@@ -200,7 +200,7 @@ ModuleManager.UnloadGroup( "Colors" );
 
 The code above, doesn't know what modules its loading, it's just stating that at this point in time it needs to load the "color" modules.  Imagine this were editor tooling and you wanted to load all the "plug-in" modules, this could be used for that.  Equally, you might load the "AI" modules etc.  The main point to consider is that you can add a module, assign it to a group and not have to find the code that both loads and unloads it and make modifications.  This then becomes purely data-driven.
 
-You may be wondering what "RedModule" versions it loaded?  Well the answer is that in the absence of any module dependencies it will simply load the latest version of any module Id so in the examples above, the RedModule at version 1 is loaded and unloaded.
+You may be wondering what "RedModule" versions it loaded?  Well the answer is that in the absence of any module dependencies it will simply load the latest version of any module Id so in the examples above, the RedModule at version 2 is loaded and unloaded.
 
 # Module Dependencies
 
