@@ -23,7 +23,7 @@ You can find the wiki here : https://github.com/GarageGames/Torque2D/wiki
 
 - While TorqueScript can be edited with any Text Editor (Notepad++ comes to mind), we strongly suggest checking out Torsion http://www.garagegames.com/products/torsion. If you are serious about developing with T2D or T3D, Torsion is the way to go! Give it a go, the trial version will last you 30 days.
 
-**Completed Project - .ZIP**
+### **Completed Project .ZIP**
 
 If you wish to compare your work with the finished program created from this tutorial, you can grab the zipped project folder below.
 
@@ -32,7 +32,6 @@ If you wish to compare your work with the finished program created from this tut
 Click the link below to download 
 
 http://www.s01l.com/MyT2DProject.zip
-
 
 # Chapter 1. Getting the repository
 
