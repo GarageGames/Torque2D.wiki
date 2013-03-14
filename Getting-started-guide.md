@@ -4,6 +4,8 @@ This guide is meant for beginners. We will cover basic TorqueScript techniques a
 
 By the end of this guide, you will have created a functional but simple game and you should be familiar with all of the important Torque2D systems.
 
+> **Please note that this guide is based on the master branch of the Torque 2D MIT engine. The development branch is updated frequently and might contain new functionality which might make the code of this current guide generate errors.**
+
 - This guide will **NOT** go over the specifics of working with the source code and the different compilers.
 - This guide will **NOT** explain every possible use of each system. 
 - This guide will **NOT** explain how to publishing your game to the App store or on other software portals
@@ -20,6 +22,17 @@ You can find the wiki here : https://github.com/GarageGames/Torque2D/wiki
 - If you are working on Mac or wish to deploy your game to the iOS platform, you will need to obtain Xcode version 4.5.3 or higher, which you can obtain from https://developer.apple.com/technologies/tools/.
 
 - While TorqueScript can be edited with any Text Editor (Notepad++ comes to mind), we strongly suggest checking out Torsion http://www.garagegames.com/products/torsion. If you are serious about developing with T2D or T3D, Torsion is the way to go! Give it a go, the trial version will last you 30 days.
+
+**Completed Project - .ZIP**
+
+If you wish to compare your work with the finished program created from this tutorial, you can grab the zipped project folder below.
+
+> **Note that you will have to provide the .exe file to run the program, simply place Torque2D.exe in a folder of your choice and extract the contents of the zip archive into the same folder.**
+
+Click the link below to download 
+
+http://www.s01l.com/MyT2DProject.zip
+
 
 # Chapter 1. Getting the repository
 
@@ -90,8 +103,7 @@ If you did everything correctly, your directory structure should match the follo
 - Copy the following files from your T2D repository root directory to */MyT2DProject/*
 	- cleandso.bat
 	- main.cs
-	- OpenAL32.dll
-	- preferences.cs
+	- OpenAL32.dll	
 	- unicows.dll
 	- Torque2D.exe
 
@@ -124,7 +136,9 @@ The last line we will look at loads all modules belonging to the group gameBase 
 
 	ModuleDatabase.loadGroup("gameBase");
 
-ModuleDatabase.loadGroup allows us to load all modules belonging to the group gameBase.
+> **ModuleDatabase.loadGroup** allows us to load all modules belonging to the group gameBase.
+
+> **ModuleDatabase.loadExplicit** allows us to load one module specifically.
 
 As we will only create and use one module besides AppCore, we will change this behavior to load a single module.
 
@@ -149,7 +163,7 @@ Every action from now on will occur in your MyT2DProject folder.
 
 - Create two files under */myModule/*, named module.taml and main.cs
 
-- Create a new directory under */myModule/*, named 'scripts'
+- Create three directories under */myModule/*, named 'scripts', 'gui' and 'assets'
 
 Your directory structure should now look like this
 
@@ -159,7 +173,7 @@ Your directory structure should now look like this
 
 ```xml
 <ModuleDefinition
-	ModuleId="MyModule"
+	ModuleId="myModule"
 	VersionId="1"	
 	ScriptFile="main.cs"
 	CreateFunction="create"
@@ -169,14 +183,16 @@ Your directory structure should now look like this
 This is your module definition file. The information contained herein will inform the engine what to load and how to behave.
 
 - *ModuleID* determines the name of the module that will be used throughout the engine.
-- The *VersionId* simply states that this is version 1 of our module.
+- The *VersionId* states that this is version 1 of our module.
 - *Scriptfile* specifies what file to load in the current folder when the module is initialized
 - *CreateFunction* determines what function will be called when the module is initially created
 - *DestroyFunction* determines what function will be called when the module is destroyed.
 
+> In the above example, the engine would load the file main.cs and execute a function named **myModule::create();**
+
 Save the file and open up your module's *main.cs* file.
 
-As you might have guessed, we will need two functions (at first).
+We will need two functions (at first).
 
 ```cpp
 function MyModule::create( %this )
@@ -194,15 +210,15 @@ If you notice, nothing here is magic; everything is as we have specified in the 
 
 # Chapter 5. Creating and utilizing Assets
 
+* [Asset Guide](Asset-Manager-Guide)
+
 Assets are one of the most important aspects of T2D. The Asset system is incredibly powerful yet deceptively simple to use.
 
 An Asset can be anything : an image file, a sound file, a particle effect, an animation, a gui control, etc.
 
 Assets allow you, among other things, to package your game content in modules and reuse this content wherever needed throughout your project.
 
-- create a new folder under */myModule/* named 'assets'
-
-Download the following image to your assets folder
+Download the following image to your */scripts/assets/* folder
 
 ![Spaceship Image] (http://www.s01l.com/ship4.png "Download this image to your /assets/ folder")
 
@@ -240,7 +256,7 @@ We need to add a **DeclaredAssets** object as a child to our existing module def
 
 Take special care to place the > and / symbols in the right place or your module.taml file will not load.
 
-When the module is first loaded, it will scan the assets folder for all files bearing the asset.taml extension and add every asset described in these files to the AssetDatabase.
+When the module is first loaded, it will scan the assets folder for all files bearing the asset.taml extension and add every asset described in these files to the *AssetDatabase*.
 
 You can then easily refer to these Assets whenever you need them
 
@@ -277,7 +293,7 @@ A tiny little spaceship might not be enough to build a game, though. Luckily, we
 
 >*Dependencies* specifies what modules are needed by the current one to work properly. This line states that we need version 1 of the module named ToyAssets.
 
-Just like that, we are now able to use **any** asset contained in ToyAssets by using the following nomenclature :
+We are now able to use **any** asset contained in ToyAssets by using the following nomenclature :
 ```cpp
 "ToyAssets:Asset_Name"
 ```
@@ -304,9 +320,7 @@ If we do not define a GuiDefaultProfile, the engine will refuse to create GuiCon
 
 First, let's create a GuiDefaultProfile.
 
-- Under */myModule/*, create a new folder called gui.
-
-- In this folder, create a new file called guiprofiles.cs.
+- In the *scripts/gui/* folder, create a new file called guiprofiles.cs.
 
 - Type in the following text into guiprofiles.cs :
 
@@ -315,7 +329,7 @@ if(!isObject(GuiDefaultProfile)) new GuiControlProfile (GuiDefaultProfile);
 ```
 This creates a basic, empty GuiDefaultProfile that will be used whenever we create new GuiControls.
 
-We need to make sure however that myModule loads the file guiprofiles.cs if we are to use GuiDefaultProfile in our program.
+We need to make sure however that myModule loads the file guiprofiles.cs if we want to use GuiDefaultProfile in our program.
 
 - In */myModule/main.cs*, after the first few lines starting with **exec(...);**, add the following code
 
@@ -356,13 +370,12 @@ function createSceneWindow()
         // Create the scene window.
         new SceneWindow(mySceneWindow);
 
-       // Set Gui profile. While this line is not necessary, you usually would specify a .Profile for most       
-       //GuiControls. If you omit the following line, the program will still run as it uses                
-       //GuiDefaultProfile by default
+       // Set Gui profile. If you omit the following line, the program will still run as it uses                
+       // GuiDefaultProfile by default
 
         mySceneWindow.Profile = GuiDefaultProfile;
 
-        // Push the window.
+        // Place the sceneWindow on the Canvas
         Canvas.setContent( mySceneWindow );                     
     }
 
@@ -423,7 +436,7 @@ Since we will want to display the Scenewindow when the game starts, add the foll
 	createSceneWindow();
 ```
 
-As we have specified in the module definition file, the create function is called when the module is loaded but what happens when we quit the game? This is where the Destroy function comes in.
+As we have specified in the module definition file, the function *myModule::create* is called when the module is loaded but what happens when we quit the game? This is where the Destroy function comes in.
 
 In the myModule::destroy function, add the following line
 
@@ -444,12 +457,6 @@ You can assign the SceneObjects to different **SceneGroups** and **SceneLayers**
 - **SceneLayers** : SceneLayers are drawn from the farthest (31) down to the front-most SceneLayer (0). Objects drawn on SceneLayer 1 will appear to be drawn 'above' objects on SceneLayer 2, 3, etc.
 
 As we did with the Scenewindow, create a new script file under *myModule/scripts* called scene.cs
-
-In myModule's main.cs file, add the exec command to load our new file
-
-```cpp
-exec("./scripts/scene.cs");
-```
 
 Add the following functions to your new scene.cs file
 ```cpp
@@ -476,6 +483,12 @@ function destroyScene()
 }
 ```
 
+In myModule's main.cs file, add the exec command to load our new file
+
+```cpp
+exec("./scripts/scene.cs");
+```
+
 Back in the myModule::create function, we will need to create the Scene by calling 
 ```cpp
 createScene();
@@ -492,7 +505,7 @@ mySceneWindow now displays the contents of myScene, using the camera parameters 
 
 Now that that our Scene is created (myScene) and is being rendered via our SceneWindow (mySceneWindow), all we are missing are SceneObjects!
 
->Take special note that the current chapter is mostly theoretical. The code in this chapter is simply there to demonstrate the basics of using SceneObjects. We will use this knowledge when we use Sprites in chapter X.
+>Take special note that the current chapter is mostly theoretical. The code in this chapter is simply there to demonstrate the basics of using SceneObjects. We will use this knowledge when we use Sprites in chapter 10.
 
 A SceneObject is the most basic entity you can add to a Scene.
 
@@ -508,17 +521,14 @@ Once our object is created, we need to set its basic physics simulation paramete
 The first line will create a Collision box that is the same size as the SceneObject.
 This is used to determine the object's shape when it comes to collisions with other objects.
 
-For instance, if our SceneObject were a ball with a radius of 250 units, we would call the function
-```cpp
-mySceneObject.createCircleCollisionShape(250);
-```
 >The size and shape of the SceneObject do not necessarily have to match the size and shape of its collision shape.
+
 >Bear in mind that a ball with a square collision shape might look weird, so make sure to keep things logical.
 
 The second line of the above code sets the physical body of our SceneObject to 'static'
 
-* *static* : static bodies will not respond to physical forces such as gravity and will not move when hit by other objects
-* *dynamic* : dynamic bodies are fully responsive to physical forces and will bounce off other objects when colliding with them
+> **static** : static bodies will not respond to physical forces such as gravity and will not move when hit by other objects
+> **dynamic** : dynamic bodies are fully responsive to physical forces and will bounce off other objects when colliding with them
 
 Once the parameters of our SceneObject are configured to our liking, we need to add it to the Scene :
 ```cpp
@@ -526,15 +536,15 @@ myScene.add(mySceneObject);
 ```
 Here are some of the basic properties shared by all SceneObjects
 
-- Position : It has a x and y position, allowing you to place it within the scene
-- Size : It has a width and a height
-- Collision Shape : The collision shape's parameters determine how this object will interact with others in the physics simulation.
-- Behaviors : It supports Behaviors, which are modular pieces of game code that can be shared between SceneObjects
+- *Position* : It has a x and y position, allowing you to place it within the scene
+- *Size* : It has a width and a height
+- *Collision Shape* : The collision shape's parameters determine how this object will interact with others in the physics simulation.
+- *Behaviors* : It supports Behaviors, which are modular pieces of game code that can be shared between SceneObjects
 
 By itself, a SceneObject does not have rendering capabilities, i.e. it is invisible!
 You will rarely create SceneObjects directly except if you need an invisible physical object.
 
-Most toys in the Sandbox project create SceneObjects to act as barriers delimiting the game world.
+Most toys in the Sandbox project create bare-bones SceneObjects to act as barriers delimiting the game world.
 Since they have collision capabilities, other objects will bounce off of these 'invisible walls'.
 
 The following classes are all derived from SceneObject; This means that they all share the functionality provided by a SceneObject, while adding their own specialized functionality.
@@ -624,7 +634,7 @@ new Sprite(Background);
 
 > Make sure to take the time to go through the [TorqueScript Syntax Guide](TorqueScript-Syntax) to clarify the matter if need be.
 
-Back in myModule's root main.cs, we will create the background by calling our newly-created function
+Back in myModule's main.cs file, we will create the background by calling our newly-created function
 
 After **mySceneWindow.setScene(myScene);** in main.cs, type in
 ```cpp
@@ -645,7 +655,7 @@ function createSpaceShip()
     // so we set its BodyType to dynamic
     %spaceship.setBodyType( dynamic );
        
-    // Set the position.
+    // Set the position at the center of our Scene
     %spaceship.Position = "0 0";
 
     // Set the size.        
@@ -670,9 +680,9 @@ function createSpaceShip()
 Notice that the code is almost identical to the one we've used to create the background.
 %spaceship and PlayerShip refer to the same object.
 
-As we will want to manipulate the spaceship in other functions, we will use Playership so that we can easily access this sprite throughout our program. Once more, the local variable %spaceship will only make sense within the createSpaceShip function.
+As we will want to manipulate the spaceship in other functions, we will use **Playership** so that we can easily access this sprite throughout our program. Once more, the local variable %spaceship will only make sense within the createSpaceShip function.
 
-Also note that we have used the asset we have created instead of the ones in ToyAssets.
+Also note that we have used the asset we have created in Chapter 5 instead of the ones in ToyAssets.
 
 After **createBackground();** in myModules's root main.cs, type in
 ```cpp
@@ -871,14 +881,16 @@ We could use a bit more variety in our asteroid sizes.
 
 In *scripts/asteroids.cs*, replace the line *%asteroid.Size = "3 3";* by the following
 
-```cpp 
- %asteroid.Size = getRandom(3,10);
+```cpp
+%randomsize = getRandom(3,10);
+%asteroid.Size = %randomsize;
 ```
 
-This assigns a random number between 3 and 10 to the .Size property of %asteroid.
-Note that usually, we would provide 2 numbers for the size : height and width.
+This assigns a random number between 3 and 10 to the %randomsize variable and assigns the value to the .Size property of %asteroid.
 
-Thanks to optimizations made to the engine, if you enter just 1 number (height), the code will automatically use it for the second parameter (width) as well.
+> Note that usually, we would provide 2 numbers for the size : height and width.
+
+>Thanks to optimizations made to the engine, if you enter just 1 number (height), the code will automatically use it for the second parameter (width) as well.
 
 We might want the size of our collision shapes to match the size of our graphics, else you would see objects moving right through each other. 
 
@@ -909,6 +921,8 @@ In */scripts/background.cs*, add in the following line
 ```
 
 The invisible walls are now bouncy! This will help our asteroids keep momentum and will also make our spaceship bounce back!
+
+![myT2DProject] (http://www.s01l.com/Screenshot.png "This is what your game should look like!")
 
 # Chapter 12. Controls
 
