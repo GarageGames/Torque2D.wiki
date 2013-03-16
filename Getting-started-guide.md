@@ -35,33 +35,33 @@ http://www.s01l.com/MyT2DProject.zip
 
 # Table of Contents
 
-[**Chapter 1.** Getting the repository](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-1-getting-the-repository)
+[**Chapter 1.** Getting the repository](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-1-getting-the-repository)
 
-[**Chapter 2.** Compiling the engine](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-2-compiling-the-engine)
+[**Chapter 2.** Compiling the engine](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-2-compiling-the-engine)
 
-[**Chapter 3.** Project Planning and Basic Preparations](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-3-project-planning-and-basic-preparations)
+[**Chapter 3.** Project Planning and Basic Preparations](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-3-project-planning-and-basic-preparations)
 
-[**Chapter 4.** Creating a New Module](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-4-creating-a-new-module)
+[**Chapter 4.** Creating a New Module](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-4-creating-a-new-module)
 
-[**Chapter 5.** Creating and utilizing Assets](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-5-creating-and-utilizing-assets)
+[**Chapter 5.** Creating and utilizing Assets](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-5-creating-and-utilizing-assets)
 
-[**Chapter 6.** A Primer on the Graphical User Interface](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-6-a-primer-on-the-graphical-user-interface)
+[**Chapter 6.** A Primer on the Graphical User Interface](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-6-a-primer-on-the-graphical-user-interface)
 
-[**Chapter 7.** Creating and using a SceneWindow](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-7-creating-and-using-a-scenewindow)
+[**Chapter 7.** Creating and using a SceneWindow](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-7-creating-and-using-a-scenewindow)
 
-[**Chapter 8.** Creating and using a Scene](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-8-creating-and-using-a-scene)
+[**Chapter 8.** Creating and using a Scene](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-8-creating-and-using-a-scene)
 
-[**Chapter 9.** Creating and Manipulating SceneObjects](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-9-creating-and-manipulating-sceneobjects)
+[**Chapter 9.** Creating and Manipulating SceneObjects](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-9-creating-and-manipulating-sceneobjects)
 
-[**Chapter 10.** Creating and manipulating Sprites](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-10-creating-and-manipulating-sprites)
+[**Chapter 10.** Creating and manipulating Sprites](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-10-creating-and-manipulating-sprites)
 
-[**Chapter 11.** Handling Collisions](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-11-handling-collisions)
+[**Chapter 11.** Handling Collisions](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-11-handling-collisions)
 
-[**Chapter 12.** Controls](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-12-controls)
+[**Chapter 12.** Controls](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-12-controls)
 
-[**Chapter 13.** Packaging / Deploying](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-13-packagingdeploying)
+[**Chapter 13.** Packaging / Deploying](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-13-packagingdeploying)
 
-[**Chapter 14.** Conclusion](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-14-conclusion)
+[**Chapter 14.** Conclusion](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-14-conclusion)
 
 # Chapter 1. Getting the repository
 
