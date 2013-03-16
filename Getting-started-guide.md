@@ -31,9 +31,9 @@ If you wish to compare your work with the finished program created from this tut
 
 > **On Windows, make sure to also copy the files OpenAL32.dll and unicows.dll into your folder**
 
-Click the link below to download 
+Click the link below to download
 
-http://www.s01l.com/MyT2DProject.zip
+[myT2DProject completed - zip file](http://www.s01l.com/MyT2DProject.zip)
 
 # Table of Contents
 
