@@ -29,6 +29,8 @@ If you wish to compare your work with the finished program created from this tut
 
 > **Note that you will have to provide the .exe or .app file to run the program, simply place Torque2D.exe/.app in a folder of your choice and extract the contents of the zip archive into the same folder.**
 
+> **On Windows, make sure to also copy the files OpenAL32.dll and unicows.dll into your folder**
+
 Click the link below to download 
 
 http://www.s01l.com/MyT2DProject.zip
