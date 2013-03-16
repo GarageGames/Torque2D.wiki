@@ -27,7 +27,7 @@ You can find the wiki here : https://github.com/GarageGames/Torque2D/wiki
 
 If you wish to compare your work with the finished program created from this tutorial, you can grab the zipped project folder below.
 
-> **Note that you will have to provide the .exe file to run the program, simply place Torque2D.exe in a folder of your choice and extract the contents of the zip archive into the same folder.**
+> **Note that you will have to provide the .exe or .app file to run the program, simply place Torque2D.exe/.app in a folder of your choice and extract the contents of the zip archive into the same folder.**
 
 Click the link below to download 
 
@@ -99,14 +99,19 @@ If you did everything correctly, your directory structure should match the follo
 
 ![directory structure] (http://www.s01l.com/folderview.png "Your directory structure should look like this")
 
-- Copy the following files from your T2D repository root directory to */MyT2DProject/*
-	- cleandso.bat
-	- main.cs
-	- OpenAL32.dll	
-	- unicows.dll
-	- Torque2D.exe
+Copy the following files from your T2D repository root directory to */MyT2DProject/*, depending on your OS
+> **All Platforms**
+- main.cs
 
-There we go! If you run the .exe, you should get a window set to the default background color.
+> **Windows**
+- Torque2D.exe
+- OpenAL32.dll
+- unicows.dll
+
+> **OSX**
+- Torque2D.app
+
+There we go! If you run the .exe or .app, you should get a window set to the default background color.
 
 If you were to create your own game, this is as bare-bones as you can get.
 
@@ -330,7 +335,7 @@ This creates a basic, empty GuiDefaultProfile that will be used whenever we crea
 
 We need to make sure however that myModule loads the file guiprofiles.cs if we want to use GuiDefaultProfile in our program.
 
-- In */myModule/main.cs*, after the first few lines starting with **exec(...);**, add the following code
+- In */myModule/main.cs*, add the following code in the *MyModule::create* function
 
 ```cpp
     // Load GUI profiles.
@@ -954,9 +959,9 @@ We will now add basic controls to our program, officially making it a game!
 
 There are three types of controls available to you in T2D
 
-- Mouse and Touch Input
-- Keyboard Input
-- Joystick Input
+* Mouse and Touch Input
+* Keyboard Input
+* Joystick Input
 
 Bear in mind that on iOS, only Touch input is supported. As such, if you plan to make your game cross-platform, make sure to think about how your controls will work on a touchscreen vs. a keyboard or joystick.
 
@@ -1002,6 +1007,8 @@ We will use onTouchDown's %worldposition to determine the coordinates of our cli
 
 If one of the objects in this list belongs to SceneGroup 20, we will delete it. As you may remember from our Collision code, only Asteroids belong to SceneGroup 20.
 
+We will keep this section light and clean but you could easily use the code from **PlayerShip::onCollision** to add an explosion and spawn a new asteroid.
+
 In *myModule/scripts/scenewindow.cs*, add the callback function
 
 ```cpp
@@ -1030,33 +1037,33 @@ for(%i=0; %i<%picked.count; %i++)
 }
 ```
 
-If you run the game now, clicking an asteroid will delete it!
+If you run the game now, clicking an asteroid will delete it! 
 
-Here are some examples of advanced **pickpoint** uses
+### Advanced uses of the pickpoint function
 
-> **pickpoint** will return all objects in the *Scene* that were hit by our click/touch. You can optionally specify which SceneGroups and SceneLayers to use when performing the pick.
+The myScene.pickpoint() function will return all objects in the *Scene* that were hit by our click/touch. You can optionally specify which SceneGroups and SceneLayers to use when performing the pick.
 
 ```cpp
 myScene.pickpoint(%worldposition, %SceneGroupMask, %SceneLayerMask);
 ```
 
-> By default, **pickpoint** will return results based on a SceneObject's size. You can tell **pickpoint** to return results based on CollisionShapes instead.
+By default, the pickpoint function will return results based on a SceneObject's size. You can tell pickpoint to return results based on CollisionShapes instead.
 
 ![Collision vs. size] (http://www.s01l.com/Boundaries.png "Collision Shape vs. Sprite size")
 
-> Clicking the light blue area in this diagram would return a valid object if "collision" was selected.
+Clicking the light blue area in the diagram above would return a valid object if "collision" was selected.
 
-'''cpp
+```cpp
 myScene.pickpoint(%worldposition, %SceneGroupMask, %SceneLayerMask, "collision");
-'''
+```
 
-> Clicking anywhere within the square frame would return a valid object if "size" was selected.
+Clicking anywhere within the square frame would return a valid object if "size" was selected.
 
 ```cpp
 myScene.pickpoint(%worldposition, %SceneGroupMask, %SceneLayerMask, "size");
 ```
 
-Now that you understand the basic logic of the input system, we suggest looking into the Sandbox module of your T2D repository for more advanced examples.
+Now that you understand the basic logic of the mouse and touch input system, we suggest looking into the Sandbox module of your T2D repository for more advanced examples.
 
 ## Keyboard Input
 
@@ -1064,71 +1071,248 @@ In order to keep our program clean, we will create a new file under *myModule/sc
 
 There are two basic concepts to understand about input, binding and Actionmaps.
 
-* Binding
+**Binding**
 
 A binding is the action of assigning a key or button to a specific command.
 
 For example, "press A to jump" would bind key 'A' to the jump command.
 
-There are several function to bind a key or button to an action
+There are three functions to bind a key or button to an action :
 
-- ActionMap.bindCmd
-- ActionMap.bind
-- ActionMap.bindObj
+ActionMap.bindCmd, ActionMap.bind and ActionMap.bindObj
 
-In our game, we will require an action when we press the key and another action when we release the key. As such, we will be using binCmd, which is the only choice that provides us with this functionality.
+In our game, we will require an action to be triggered when we press the key and another action when we release the key. As such, we will be using *ActionMap.bindCmd* exclusively, which is the only choice that provides us with this functionality.
 
-* Action Maps
+The function works like this
+```cpp
+ActionMap.bindCmd(device, command, makefunction, breakfunction);
+```
+
+- *device* means the keyboard, joystick or even the mouse
+- *command* is the key or button we want to bind our function to
+- *makefunction* is the function to be called when we initially press the key or button
+- *breakfunction* is the function to be called when we release the key or button
+ 
+**Action Maps**
 
 An action map can be seen as a collection of key bindings.
-This system allows users to easily create their own control schemes.
+This system allows users to easily remap buttons if they are not comfortable with the default keyboard or joystick layout initially chosen by the programmers.
 
-At the base of all input is a GlobalActionMap where we define the bindings which will be used throughout the program. 
+At the base of all input is a *GlobalActionMap* where we define the bindings which will be used throughout the program. The *GlobalActionMap*'s bindings cannot be overriden by other ActionMaps.
 
-For example, a standard GlobalActionMap would allow users to press ~ to bring up the console, press F5 to take a screenshot, etc.
+For example, a standard *GlobalActionMap* would allow users to press ~ to bring up the console, press F5 to take a screenshot, etc. These keys would then be unavailable to use by other ActionMaps.
 
-In order to use our own ActionMap, we need to **push** the ActionMap on top of the GlobalActionMap. Any ActionMap that was last pushed will be the one that dictates what keybindings to observe.
+In order to use our own ActionMap, we need to **push** the ActionMap on top of the *GlobalActionMap*. Any ActionMap that was last pushed will be the one that dictates what keybindings to observe.
 
 In *myModule/scripts/controls.cs* we will create a function as follows :
 
-'''cpp
-
+```cpp
 function Init_controls()
 {
 //Create our new ActionMap
 new ActionMap(shipcontrols);
 
 // Press "a" to execute "PlayerShip::turnleft();"
-// Release "a" to execute "PlayerShip::stop();"
+// Release "a" to execute "PlayerShip::stopturn();"
 
-shipcontrols.bindCmd(keyboard, "a", "PlayerShip.turnleft();", "PlayerShip.stop();");
-shipcontrols.bindCmd(keyboard, "d", "PlayerShip.turnright();", "PlayerShip.stop();");
-shipcontrols.bindCmd(keyboard, "w", "PlayerShip.accelerate();", "PlayerShip.stop();");
+shipcontrols.bindCmd(keyboard, "a", "PlayerShip.turnleft();", "PlayerShip.stopturn();");
+shipcontrols.bindCmd(keyboard, "d", "PlayerShip.turnright();", "PlayerShip.stopturn();");
+shipcontrols.bindCmd(keyboard, "w", "PlayerShip.accelerate();", "PlayerShip.stopthrust();");
 
 //Push our ActionMap on top of the stack
 shipcontrols.push();
 }
-'''
+```
 
-Once the game is over, we want to disable the ActionMap. We will do so by editing the function *myModule::destroy* located in *myModules/main.cs*, by adding the following line
-'''cpp
+In *myModule/main.cs* add the following code to initialize our controls when the game starts :
+
+```cpp
+exec("./scripts/controls.cs");
+Init_controls();
+```
+Once the game is over, we want to disable the ActionMap. We will do so by editing the function *myModule::destroy* located in *myModules/main.cs*, by adding the following line **before** *destroyscenewindow()*
+
+```cpp
 shipcontrols.pop();
-'''
+```
 
+### Adding player-controlled ship movement
 
+Let's prepare our ship for deep-space maneuvering.
 
+In *myModule/scripts/spaceship.cs*, at the end of the *createSpaceShip* function, add the following :
 
+```cpp
+//setFixedAngle prevents the spaceship's rotation from being influenced by Collisions and physics forces
+//The spaceship will still bounce when it collides with other objects.
+%spaceship.setFixedAngle(true);
 
+//create a new variable and set it to false.
+%spaceship.isThrusting = false;
+```
 
+We will set the variable *isThrusting* to true when the user holds down **w** (accelerate) and set it to false when the **w** key is released
 
+Let's start with the most complicated function, PlayerShip::accelerate.
 
+> It is important to remember that **%this** refers to the spaceship. In this function, we could exchange **PlayerShip** and **%this** and obtain the same results.
 
+> Do not worry if you don't understand the math and physics of this code snippet 100%. Read through the comments and follow the logical outline of the function. It will get clearer when you try the game for yourself.
 
+> The *schedule* function at the end of the accelerate function will call Playership::accelerate continously, until we release the 'w' key.
 
+Scroll to the bottom of your spaceship.cs file and add the following function :
+
+```cpp
+function PlayerShip::accelerate(%this)
+{
+   //Get the angle of our spaceship. When the ship is pointing upwards, its Angle is 0.
+   %adjustedAngle = %this.Angle;
+
+//Make sure that the angle is always between 0 and 360 degrees
+if(%adjustedAngle < 0) %adjustedAngle *= -1;
+else if(%adjustedAngle > 0) %adjustedAngle = 360-%adjustedAngle;
+
+//When used as a math operand, % refers to modulo (or modulus) operator
+//This function can be read as %adjusted angle = %adjustedAngle % 360;
+%adjustedAngle %= 360;
+
+//If we are thrusting, shorten our vector
+if(%this.isThrusting)
+{  
+//Calculate a direction from an Angle and Magnitude
+%ThrustVector= Vector2Direction(%adjustedAngle,35);
+}
+else
+{
+%ThrustVector = Vector2Direction(%adjustedAngle,95);
+
+//We temporarily remove the Damping of Linear Velocity to allow full power!
+%this.setLinearDamping(0.0);
+
+//We temporarily increase the Damping of Angular velocity so that the ship turns slower when at full thrust
+%this.setAngularDamping(2.0);
+}
+
+//Adding our position to the ThrustVector determines the strength of our thrust
+   %MywordX = %this.Position.x + %ThrustVector.x;
+   %MywordY = %this.Position.y + %ThrustVector.y;  
+
+//applyLinearImpulse pushes on our spaceship, using %ThrustVector as the impulse vector.
+//The second parameter is the point in the ship's collision shape used to apply the thrust
+%this.applyLinearImpulse(%ThrustVector, "0 0");
+
+//We are now thrusting, we will set this to false when we release the 'w' key
+%this.isThrusting = true;
+   
+//We create a schedule to repeat this thrust every 100 milliseconds
+%this.thrustschedule = %this.schedule(100,accelerate);   
+}
+```
+
+### Schedules
+----------------
+
+Schedules are used throughout T2D projects to execute code at regular intervals or after a specified delay.
+
+There are two ways to call a schedule.
+
+One way is used to call generic functions (i.e. createAsteroids)
+```cpp
+schedule(time, objID, function_name, args);
+```
+
+- time : time in milliseconds (1000 ms in one second) before the function is called
+- objID : an optional ID to add to the schedule to keep track of it. Usually 0.
+- function_name : The name of the function to call, without arguments
+- the arguments to use in the function call
+
+If we wanted to create 3 asteroids in 1.5 seconds from now, we would use :
+```cpp
+schedule(1500,0,createAsteroids,3);
+```
+
+Another way to use schedule is to call functions that are linked to an object name or class, like *PlayerShip::accelerate* in our current game.
+
+We call these schedules a bit differently :
+```cpp
+%this.thrustschedule = PlayerShip.schedule(100, accelerate, %arguments);
+```
+
+This function will call PlayerShip::accelerate in 100 milliseconds.
+
+To cancel a scheduled function, we would use the *cancel* function. This is where the schedule ID is important.
+In the above example %this.thrustschedule (equivalent to PlayerShip.thrustschedule) is a new variable we create that will hold the ID of the schedule.
+
+To cancel our schedule, we would use :
+```cpp
+cancel(%this.thrustschedule);
+```
+----------------
+
+Now that we know everything about schedules, adding the functions to turn left and write is going to be incredibly straightforward!
+
+Just like before, we will call *turnleft* or *turnright* repeatedly as long as we hold down the corresponding key.
+
+> If the angular velocity of an object is positive (>0), the object will spin to the right.
+> If the angular velocity of an object is negative (<0), the object will spin to the left.
+> An angular velocity of 0 means the object is not spinning.
+
+After the *PlayerShip::accelerate* function, type in these new functions :
+
+```cpp
+function PlayerShip::turnleft(%this)
+{
+//adds the value of 20 to our current Angular Velocity
+%this.setAngularVelocity(%this.getAngularVelocity()+ 20);
+%this.turnschedule = %this.schedule(100,turnleft);
+}
+
+function PlayerShip::turnright(%this)
+{
+//substracts the value of 20 from our current Angular velocity
+%this.setAngularVelocity(%this.getAngularVelocity()- 20);
+
+%this.turnschedule = %this.schedule(100,turnright);
+}
+```
+
+Finally, we add the two final functions that are called when we release the keys.
+
+Note that we use *%this.turnschedule* in our turning functions and *%this.thrustschedule* in our accelerate function. This allows us to keep accelerating as we turn and vice-versa. 
+
+Releasing 'a' will not stop us from accelerating and releasing 'w' will not stop us from turning at the same time.
+
+Add the following after the previous functions
+
+```cpp
+function PlayerShip::stopturn(%this)
+{
+//cancels all scheduled turning
+   cancel(%this.turnschedule);
+//Stop us from spinning
+   %this.setAngularVelocity(0);
+}
+
+function PlayerShip::stopthrust(%this)
+{ 
+//We add Damping to the Linear Velocity, which slows down the ship when the key is released
+%this.setLinearDamping(0.8);
+//We set Angular Damping to 0 so that we can turn as fast as possible
+%this.setAngularDamping(0.0);
+
+cancel(%this.thrustschedule);
+
+//we set isThrusting to false to indicate that we are no longer thrusting.
+//Next time we hit 'w', our accelerate function will use a bigger acceleration boost to get us going faster!
+%this.isThrusting = false;
+}
+```
+Voilà! We can now control the spaceship using the keyboard and click asteroids to delete them!
 
 ## Joystick Input
 
-* Coming Soon!
+###**Coming Soon!**
 
 
 # Chapter 13. Packaging/deploying
@@ -1164,8 +1348,6 @@ If you want to keep your script files from being modified by the end-user, you w
 
 > .dso files are compiled versions of your standard .cs script files which are encrypted and cannot be edited. If the engine cannot find a specified .cs file, it will look for the .cs.dso equivalent and load that instead.
 
-**WINDOWS**
-
 First, in your compiler's code, add the following line to the file *torqueConfig.h*
 ```cpp
 #define TORQUE_ALLOW_DSO_GENERATION
@@ -1178,14 +1360,14 @@ $Scripts::ignoreDSOs = false;
 ```
 **What you must keep**
 
-- your .exe file, hopefully named something else than Torque2D.exe.
-- your modules folders.
-- the .dll files in your root directory. 
+- your .exe or .app file, hopefully named something else than Torque2D.exe/.app
+- your modules folders
+- the .dll files in your root directory if you are on a Windows OS.
 
 **What you should remove**
 
-- The Debug version of your executable (by default, Torque2D_DEBUG.exe)
-- the engine folder (the source code has been compiled in the .exe already)
+- The Debug version of your executable (by default, Torque2D_DEBUG.exe/.app)
+- the engine folder (the source code has been compiled in the .exe/.app already)
 - any .cs files EXCEPT your root main.cs file.
 - all .bat files in your root directory.
 - all torsion-related files also located in your root directory.
