@@ -500,6 +500,31 @@ mySceneWindow.setScene(myScene);
 ```
 mySceneWindow now displays the contents of myScene, using the camera parameters we have specified when first creating mySceneWindow.
 
+### Debug view
+
+You will often want to visualize the collision shapes of the objects in your scene, their boundaries, positions and the location of joints.
+
+This can easily be triggered with the **setDebugOn** and **setDebugOff** functions
+```cpp
+//Enable the debug visualization for "collision", "position" and "aabb"
+myScene.setDebugOn("collision", "position", "aabb");
+//Disable the debug visualization for "collision", "position" and "aabb"
+myScene.setDebugOff("collision", "position", "aabb");
+```
+
+You can choose from any of the following options 
+
+- "fps"
+- "controllers"
+- "joints"
+- "wireframe"
+- "aabb"
+- "oobb"
+- "sleep"
+- "collision"
+- "position"
+- "sort"
+
 # Chapter 9. Creating and manipulating SceneObjects
 
 Now that that our Scene is created (myScene) and is being rendered via our SceneWindow (mySceneWindow), all we are missing are SceneObjects!
@@ -925,7 +950,185 @@ The invisible walls are now bouncy! This will help our asteroids keep momentum a
 
 # Chapter 12. Controls
 
-* **COMING SOON!!!**
+We will now add basic controls to our program, officially making it a game!
+
+There are three types of controls available to you in T2D
+
+- Mouse and Touch Input
+- Keyboard Input
+- Joystick Input
+
+Bear in mind that on iOS, only Touch input is supported. As such, if you plan to make your game cross-platform, make sure to think about how your controls will work on a touchscreen vs. a keyboard or joystick.
+
+## Mouse and Touch Input
+
+T2D MIT is meant to be multi-platform. As such, when it comes to input, the main callback functions that are used are tied to the TouchScreen concept and nomenclature.
+
+Touch and mouse input is also tied in directly to the GUI System. Whenever a user clicks a mouse button or touches the screen, the engine will call the input functions on the control that was hit.
+
+> We will **Not** be discussing Right Mouse Button (RMB) or MouseWheel input callbacks in this guide.
+
+The functions for Touchscreen input and Left Mouse Button (LMB) clicks are as follows :
+
+- *onTouchDown* (occurs when we touch tthe screen or click LMB)
+
+- *onTouchUp* (occurs when we remove our finger from the screen or release LMB)
+
+- *onTouchDragged* (is called continuously when you drag your finger across the screen or when you move the mouse while holding LMB down)
+
+all of the above functions take two parameters, 
+
+* %touchID, which returns the unique ID number of the event
+* %worldposition, which returns the scene's x / y position of our click or touch.
+
+> %touchID will be useful to track multi-touch input, as demonstrated in the Sandbox module's manipulation scripts.
+
+First, our SceneWindow object's profile must be modified to accommodate input.
+
+In *myModule/gui/guiprofiles.cs*, change the GuiDefaultProfile declaration to the following
+```cpp
+if(!isObject(GuiDefaultProfile)) new GuiControlProfile (GuiDefaultProfile)
+{
+Modal = true;   
+};
+```
+> The way the GuiSystem is set up, it will only execute input callbacks if a GuiControl has properties **Active** and **Modal** set to **true**.
+
+### Picking objects from your scene
+
+We will use onTouchDown's %worldposition to determine the coordinates of our click/touch using the function *myScene.pickpoint*.
+
+*myScene.pickpoint*'s result will be a list containing all the objects which we have hit. In our program, this would include the background, spaceship and asteroids.
+
+If one of the objects in this list belongs to SceneGroup 20, we will delete it. As you may remember from our Collision code, only Asteroids belong to SceneGroup 20.
+
+In *myModule/scripts/scenewindow.cs*, add the callback function
+
+```cpp
+function mySceneWindow::onTouchDown(%this, %touchId, %worldposition)
+{    
+
+//We assign the list of objects that were hit to variable %picked
+%picked = myScene.pickPoint(%worldposition);
+
+//%picked.count is the number of items listed in the %picked variable
+
+for(%i=0; %i<%picked.count; %i++)
+   {
+   
+    //When iterating through the list, getWord will return item number %i in variable %picked
+   
+      %myobj = getWord(%picked,%i);
+      
+    //If this item belongs to SceneGroup 20, we delete it
+      if(%myobj.getSceneGroup() == 20)
+      {
+      %myobj.safedelete();
+      }
+    
+   }   
+}
+```
+
+If you run the game now, clicking an asteroid will delete it!
+
+Here are some examples of advanced **pickpoint** uses
+
+> **pickpoint** will return all objects in the *Scene* that were hit by our click/touch. You can optionally specify which SceneGroups and SceneLayers to use when performing the pick.
+
+```cpp
+myScene.pickpoint(%worldposition, %SceneGroupMask, %SceneLayerMask);
+```
+
+> By default, **pickpoint** will return results based on a SceneObject's size. You can tell **pickpoint** to return results based on CollisionShapes instead.
+
+![Collision vs. size] (http://www.s01l.com/Boundaries.png "Collision Shape vs. Sprite size")
+
+> Clicking the light blue area in this diagram would return a valid object if "collision" was selected.
+
+'''cpp
+myScene.pickpoint(%worldposition, %SceneGroupMask, %SceneLayerMask, "collision");
+'''
+
+> Clicking anywhere within the square frame would return a valid object if "size" was selected.
+
+```cpp
+myScene.pickpoint(%worldposition, %SceneGroupMask, %SceneLayerMask, "size");
+```
+
+Now that you understand the basic logic of the input system, we suggest looking into the Sandbox module of your T2D repository for more advanced examples.
+
+## Keyboard Input
+
+In order to keep our program clean, we will create a new file under *myModule/scripts/* called *controls.cs*.
+
+There are two basic concepts to understand about input, binding and Actionmaps.
+
+* Binding
+
+A binding is the action of assigning a key or button to a specific command.
+
+For example, "press A to jump" would bind key 'A' to the jump command.
+
+There are several function to bind a key or button to an action
+
+- ActionMap.bindCmd
+- ActionMap.bind
+- ActionMap.bindObj
+
+In our game, we will require an action when we press the key and another action when we release the key. As such, we will be using binCmd, which is the only choice that provides us with this functionality.
+
+* Action Maps
+
+An action map can be seen as a collection of key bindings.
+This system allows users to easily create their own control schemes.
+
+At the base of all input is a GlobalActionMap where we define the bindings which will be used throughout the program. 
+
+For example, a standard GlobalActionMap would allow users to press ~ to bring up the console, press F5 to take a screenshot, etc.
+
+In order to use our own ActionMap, we need to **push** the ActionMap on top of the GlobalActionMap. Any ActionMap that was last pushed will be the one that dictates what keybindings to observe.
+
+In *myModule/scripts/controls.cs* we will create a function as follows :
+
+'''cpp
+
+function Init_controls()
+{
+//Create our new ActionMap
+new ActionMap(shipcontrols);
+
+// Press "a" to execute "PlayerShip::turnleft();"
+// Release "a" to execute "PlayerShip::stop();"
+
+shipcontrols.bindCmd(keyboard, "a", "PlayerShip.turnleft();", "PlayerShip.stop();");
+shipcontrols.bindCmd(keyboard, "d", "PlayerShip.turnright();", "PlayerShip.stop();");
+shipcontrols.bindCmd(keyboard, "w", "PlayerShip.accelerate();", "PlayerShip.stop();");
+
+//Push our ActionMap on top of the stack
+shipcontrols.push();
+}
+'''
+
+Once the game is over, we want to disable the ActionMap. We will do so by editing the function *myModule::destroy* located in *myModules/main.cs*, by adding the following line
+'''cpp
+shipcontrols.pop();
+'''
+
+
+
+
+
+
+
+
+
+
+
+
+## Joystick Input
+
+* Coming Soon!
 
 
 # Chapter 13. Packaging/deploying
@@ -996,6 +1199,12 @@ The beauty of it is that this is the only step required; you can use the same sc
 The first part of your your journey is over : you should now be familiar with every system that Torque 2d MIT has to offer.
 
 Bear in mind that this is only the tip of the iceberg as the possibilities are as limitless as your imagination...divided by your desire to Google stuff :)
+
+The first step should be to modify this example project to your tastes.
+
+How would you like the spaceship to maneuver? Maybe you'd like different behavior for the onTouchDown function? What about enemies? 
+
+With the knowledge you have gained in this guide and the varied toys offered in the Sandbox, you have in your hands the perfect playground to try out your ideas and to learn the ins and outs of Torque 2D and game development.
 
 Should you desire to gain more knowledge of a specific aspect of the engine, make sure to visit the Wiki : https://github.com/GarageGames/Torque2D/wiki
 
