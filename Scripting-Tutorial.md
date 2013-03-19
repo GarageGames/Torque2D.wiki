@@ -43,7 +43,7 @@ When talking about creating or editing a script for Torque 2D, this always trans
 
 Scripts are written and stored in .cs files, which are compiled and executed by a binary compiled via the C++ engine (.exe for Windows or .app OS X). The CS extension stands for "C Script," meaning the language resembles C programming. Though there is a connection, TorqueScript is a much higher level language which is easier to learn than standard C or C++.
 
-> **This file format should not be confused with Microsoft's C#, which also uses a .cs extension. The two languages are completely unrelated**
+> **This file format should not be confused with Microsoft's C#, which also uses a .cs extension. The two languages are completely unrelated. If you have C# editing software installed, such as Visual Studio, there will be a conflict when opening a TorqueScript file. It's up to you to manage what programs should open a .cs file.**
 
 # Chapter 2. Creating a script
 Creating the file.
