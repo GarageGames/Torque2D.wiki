@@ -10,6 +10,12 @@ The following guide(s) are useful to have available while completing this tutori
 * [TorqueScript Overview](https://github.com/GarageGames/Torque2D/wiki/TorqueScript-Overview)
 * [TorqueScript Syntax](https://github.com/GarageGames/Torque2D/wiki/TorqueScript-Syntax)
 
+**What you need**
+* A local checkout of of Torque 2D
+* A text editor. Generally, any text editor will work fine as long as it does not introduce whitespace symbols. Avoid any advanced word processor, such as Microsoft Word. Recommended editors include, but are not limited to:
+  * **Windows**: Torsion, Notepad++, Visual Studio
+  * **OS X**: Xcode, TextWrangler, TextEdit (in "no formatting" mode)
+
 # Table of Contents
 
 [**Chapter 1.** Script Definition](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-1-script-definition)
