@@ -39,6 +39,7 @@ The following guide(s) are useful to have available while completing this tutori
 [**Chapter 10.** Conclusion](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-10-conclusion)
 
 # Chapter 1. Script Definition
+
 When talking about creating or editing a script for Torque 2D, this always translates to a **TorqueScript** file. TorqueScript (TS) is a proprietary scripting language developed specifically for Torque technology. The language itself is derived from the scripting used for Tribes 2, which was the base tech Torque evolved from. 
 
 Scripts are written and stored in .cs files, which are compiled and executed by a binary compiled via the C++ engine (.exe for Windows or .app OS X). The CS extension stands for "C Script," meaning the language resembles C programming. Though there is a connection, TorqueScript is a much higher level language which is easier to learn than standard C or C++.
@@ -48,34 +49,45 @@ Scripts are written and stored in .cs files, which are compiled and executed by 
 # Chapter 2. Creating a script
 
 ### - Windows: Explorer -
+
 Using Windows file system to create a TorqueScript file.
 
 ### - Windows: Torsion -
+
 Using Torsion to create a TorqueScript file.
 
 ### - OS X -
+
 Using OS X file system to create a TorqueScript file.
 
 # Chapter 3. Executing a script
+
 Loading the file into the engine.
 
 # Chapter 4. Script scope
+
 Local vs Global. Variables vs Objects.
 
 # Chapter 5. Global functions
+
 Stand-alone functions.
 
 # Chapter 6. Object method
+
 Functions attached to objects.
 
 # Chapter 7. Callbacks
+
 Functions called from the engine source.
 
 # Chapter 8. Named objects
+
 Uniquely named objects in script.
 
 # Chapter 9. Packages
+
 Isolating code to packages.
 
 # Chapter 10. Conclusion
+
 Finally...
