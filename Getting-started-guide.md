@@ -989,13 +989,12 @@ The invisible walls are now bouncy! This will help our asteroids keep momentum a
 
 We will now add basic controls to our program, officially making it a game!
 
-There are three types of controls available to you in T2D
+There are two types of controls available to you in T2D
 
 * Mouse and Touch Input
 * Keyboard Input
-* Joystick Input
 
-Bear in mind that on iOS, only Touch input is supported. As such, if you plan to make your game cross-platform, make sure to think about how your controls will work on a touchscreen vs. a keyboard or joystick.
+Bear in mind that on iOS, only Touch input is supported. As such, if you plan to make your game cross-platform, make sure to think about how your controls will work on a touchscreen vs. a keyboard.
 
 ## Mouse and Touch Input
 
@@ -1120,7 +1119,7 @@ The function works like this
 ActionMap.bindCmd(device, command, makefunction, breakfunction);
 ```
 
-- *device* means the keyboard, joystick or even the mouse
+- *device* means the keyboard or the mouse
 - *command* is the key or button we want to bind our function to
 - *makefunction* is the function to be called when we initially press the key or button
 - *breakfunction* is the function to be called when we release the key or button
@@ -1128,7 +1127,7 @@ ActionMap.bindCmd(device, command, makefunction, breakfunction);
 **Action Maps**
 
 An action map can be seen as a collection of key bindings.
-This system allows users to easily remap buttons if they are not comfortable with the default keyboard or joystick layout initially chosen by the programmers.
+This system allows users to easily remap buttons if they are not comfortable with the default keyboard layout initially chosen by the programmers.
 
 At the base of all input is a *GlobalActionMap* where we define the bindings which will be used throughout the program. The *GlobalActionMap*'s bindings cannot be overriden by other ActionMaps.
 
@@ -1341,11 +1340,6 @@ cancel(%this.thrustschedule);
 }
 ```
 Voilà! We can now control the spaceship using the keyboard and click asteroids to delete them!
-
-## Joystick Input
-
-###**Coming Soon!**
-
 
 # Chapter 13. Packaging/deploying
 
