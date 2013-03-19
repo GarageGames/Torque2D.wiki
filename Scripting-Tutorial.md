@@ -2,6 +2,13 @@
 
 This guide will take you through the process of creating a basic script for Torque 2D.
 
+The following guide(s) are recommended before you begin this tutorial
+* [Getting Started Tutorial](https://github.com/GarageGames/Torque2D/wiki/Getting-Started-Guide)
+
+The following guide(s) are useful to have available while completing this tutorial:
+* [TorqueScript Overview](https://github.com/GarageGames/Torque2D/wiki/TorqueScript-Overview)
+* [TorqueScript Syntax](https://github.com/GarageGames/Torque2D/wiki/TorqueScript-Syntax)
+
 # Table of Contents
 
 [**Chapter 1.** Script Definition](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-1-script-definition)
