@@ -46,7 +46,15 @@ Scripts are written and stored in .cs files, which are compiled and executed by 
 > **This file format should not be confused with Microsoft's C#, which also uses a .cs extension. The two languages are completely unrelated. If you have C# editing software installed, such as Visual Studio, there will be a conflict when opening a TorqueScript file. It's up to you to manage what programs should open a .cs file.**
 
 # Chapter 2. Creating a script
-Creating the file.
+
+### - Windows: Explorer -
+Using Windows file system to create a TorqueScript file.
+
+### - Windows: Torsion -
+Using Torsion to create a TorqueScript file.
+
+### - OS X -
+Using OS X file system to create a TorqueScript file.
 
 # Chapter 3. Executing a script
 Loading the file into the engine.
