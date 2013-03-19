@@ -2,7 +2,8 @@
 
 This guide will take you through the process of creating a basic script for Torque 2D.
 
-The following guide(s) are recommended before you begin this tutorial
+The following guide(s) are recommended before you begin this tutorial:
+* [Cloning the repo and working with Git](https://github.com/GarageGames/Torque2D/wiki/Cloning-the-repo-and-working-with-Git)
 * [Getting Started Tutorial](https://github.com/GarageGames/Torque2D/wiki/Getting-Started-Guide)
 
 The following guide(s) are useful to have available while completing this tutorial:
