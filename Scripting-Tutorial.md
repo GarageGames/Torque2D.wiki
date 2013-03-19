@@ -1,3 +1,5 @@
+### !!!THIS IS A WORK IN PROGRESS TUTORIAL. NOT READY FOR REVIEW OR CONSUMPTION!!!
+
 This guide will take you through the process of creating a basic script for Torque 2D.
 
 # Table of Contents
