@@ -1,12 +1,10 @@
 * This is a work in progress!  It requires the development branch as of Mar 19, 2013.*
 
-# Behavior Tutorial
-
 ## Overview
 
 In this tutorial, we’ll be learning about behaviors as well as many other bits and pieces of the engine.  In the process, we’ll make a basic game of survival, where you will control a fish that needs to be fed to stay alive.
 
-## Prerequesites
+## Prerequisites
 
 To get the most out of this tutorial you should have some basic knowledge of TorqueScript and should be familiar with laying out the project structure of a Torque2D game.  As this is a tutorial, however, advanced knowledge of either is not necessary.
 
