@@ -412,4 +412,4 @@ Now, when you call `helloWorld` the first time, you will get a message letting y
 
 # Chapter 10. Conclusion
 
-Finally...
+As with all code, you should always try to plan out what you are trying to achieve ahead of time. Try to figure out what object methods you will need, when its appropriate to use a global function, whether or not you need packages, and so on. This tutorial was a very brief peek at TorqueScript, but hopefully it was enough to get you started on writing your own functions. Remember to refer back to the TorqueScript Overview and Syntax guides when you need in depth coverage of the language.
