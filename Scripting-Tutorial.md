@@ -1,7 +1,5 @@
 ### !!!THIS IS A WORK IN PROGRESS TUTORIAL. NOT READY FOR REVIEW OR CONSUMPTION!!!
 
-![Test](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/ScreenShot001.jpg)
-
 This guide will take you through the process of creating a basic script for Torque 2D.
 
 The following guide(s) are recommended before you begin this tutorial:
@@ -54,13 +52,36 @@ Scripts are written and stored in .cs files, which are compiled and executed by 
 
 Using Windows file system to create a TorqueScript file.
 
+![Step 1](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Win_1_ChooseModule.jpg)
+
+![Step 2](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Win_2_NewTextDocument.jpg)
+
+![Step 3](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Win_3_ChangeExtension.jpg)
+
+
 ### - Windows: Torsion -
 
 Using Torsion to create a TorqueScript file.
 
+![Step 1](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Tor_1_ChooseModule.jpg)
+
+![Step 2](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Tor_2_NewScript.jpg)
+
+![Step 3](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Tor_3_Result.jpg)
+
 ### - OS X -
 
 Using OS X file system to create a TorqueScript file.
+
+![Step 1](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/OSX_1_main_script.png)
+
+![Step 2](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/OSX_2_mainCopy.png)
+
+![Step 3](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/OSX_3_myScript.png)
+
+![Step 4](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/OSX_4_chooseModule.png)
+
+![Step 5](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/OSX_5_script_copied.png)
 
 # Chapter 3. Executing a script
 
