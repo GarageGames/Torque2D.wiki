@@ -192,7 +192,7 @@ Proper scoping is much more important when dealing with objects. For example, ch
 // %message - The text you wish to print
 function helloWorld(%message)
 {
-    // Store the text in a global variable
+    // Create a new ScriptObject
     %myObject = new ScriptObject();
 }
 ```
@@ -204,6 +204,44 @@ If you do not want an object to exist outside of a function, you will have to de
 # Chapter 6. Extending Objects
 
 In addition to the creation of stand-alone functions, TorqueScript allows you to create and call methods attached to objects. The first step is to create a namespace for your object. The two most common ways of doing achieving this is by giving an object a name or assigning a class.
+
+***Naming an object***
+```cpp
+// Global function used to print text to the console
+// %message - The text you wish to print
+function helloWorld(%message)
+{
+    // Create a new ScriptObject named MyScriptObject
+    %myObject = new ScriptObject(MyScriptObject);
+}
+```
+
+The above code named the new object "MyScriptObject". You can access and extend that specific object in a way beyond how a global variable works. The following is just example code, so need to copy it:
+
+```cpp
+// Called in some other function
+%id = MyScriptObject.getId();
+```
+
+Naming an object is supposed to make it unique. You should never create multiple objects using the same name. Naming a second object MyScriptObject will result in losing track of the original. It will still exist and have a unique ID, but you can not refer to it by name.
+
+***Giving an object a class***
+```cpp
+// Global function used to print text to the console
+// %message - The text you wish to print
+function helloWorld(%message)
+{
+    // Create a new ScriptObject named MyScriptObject
+    %myObject = new ScriptObject()
+    {
+        class = "Messenger";
+    };
+}
+```
+
+The above code drops the name and constructs the object using the `{};` syntax. You can fill out the properties of an object by declaring and assigning them inside of the object body. This allows you to create multiple objects with similar attributes, such as the `class` field, without namespace stomping.
+
+Speaking of namespaces, stomping, and extending, let's talk about object methods.
 
 # Chapter 7. Object method
 
