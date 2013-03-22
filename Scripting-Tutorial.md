@@ -24,9 +24,9 @@ The following guide(s) are useful to have available while completing this tutori
 
 [**Chapter 3.** Executing a script](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-3-executing-a-script)
 
-[**Chapter 4.** Script scope](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-4-script-scope)
+[**Chapter 4.** Global functions](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-4-global-functions)
 
-[**Chapter 5.** Global functions](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-5-global-functions)
+[**Chapter 5.** Script scope](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-5-script-scope)
 
 [**Chapter 6.** Object method](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-6-object-methods)
 
@@ -64,13 +64,13 @@ Using OS X file system to create a TorqueScript file.
 
 Loading the file into the engine.
 
-# Chapter 4. Script scope
-
-Local vs Global. Variables vs Objects.
-
-# Chapter 5. Global functions
+# Chapter 4. Global functions
 
 Stand-alone functions.
+
+# Chapter 5. Script scope
+
+Local vs Global. Variables vs Objects.
 
 # Chapter 6. Object method
 
