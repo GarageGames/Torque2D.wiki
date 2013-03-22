@@ -351,7 +351,64 @@ function SpriteToy::create( %this )
 }
 ```
 
-Notice that `activatePackage` must be called before the `helloWorld` function. Otherwise, the `Messenger::onAdd` function technicall does not exist and will not be called.
+Notice that `activatePackage` must be called before the `helloWorld` function. Otherwise, the `Messenger::onAdd` function technicall does not exist and will not be called. The true power of this system comes to light when you have multiple packages that can be toggled at will. Add the following `PackageTwo`:
+
+```cpp
+package PackageOne
+{
+    // Callback invoked when a "Messenger" has been added to the simulation
+    function Messenger::onAdd(%this)
+    {
+        // Get this object's unique ID
+        %id = %this.getId();
+        
+        // Concatenate the ID with a string
+        %onAddMessage = %id SPC "was added";
+        
+        // Print the onAdd message
+        echo(%onAddMessage);
+    }
+};
+
+package PackageTwo
+{
+    // Callback invoked when a "Messenger" has been added to the simulation
+    function Messenger::onAdd(%this)
+    {
+        // Do nothing
+    }
+};
+```
+
+Notice the `Messenger::onAdd` function in `PackageTwo` does nothing at all. You will never want multiple packages activated if they are overriding the same functions. Instead, use `activatePackage` and `deactivatePackage` to toggle them. Add the following code to the script where you activated the first package:
+
+```cpp
+function SpriteToy::create( %this )
+{
+    // Load the script
+    exec("./myScript.cs");
+
+    // Enable PackageOne
+    activatePackage( PackageOne );
+    
+    // Call the new function
+    helloWorld("Hello World");
+    
+    // Disable PackageOne
+    deactivatePackage( PackageOne );
+    
+    // Enable PackageTwo
+    activatePackage( PackageTwo );
+    
+    // Call the function again
+    helloWorld("Hello World");
+
+    // ...rest of function is unchanged
+}
+```
+
+Now, when you call `helloWorld` the first time, you will get a message letting you know that a `Messenger` object has been added. When that is deactivated, then `PackageTwo` is activated, you will not get the `onAdd` message when `helloWorld` is called again.
+
 
 # Chapter 10. Conclusion
 
