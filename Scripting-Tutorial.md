@@ -86,7 +86,7 @@ Much of your TorqueScript experience will come down to calling existing function
 There are essentially two types of functions: global and object method. The simplest `function` is a stand-alone global. Add the following to your script (myScript.cs in this example):
 
 ```cpp
-// Global function that uses a new sprite to print a message
+// Global function used to print the message "Hello World"
 function helloWorld()
 {
     // Call the echo function with the phrase "Hello World"
@@ -128,7 +128,7 @@ Your console should output `"Hello World"` after the function is called.
 Next, let's make some changes to the `helloWorld` function. Change the code to the following:
 
 ```cpp
-// Global function that uses a new sprite to print a message
+// Global function used to print the message "Hello World"
 function helloWorld()
 {
     // Store the text in a local variable
@@ -142,7 +142,7 @@ function helloWorld()
 The `%myVariable = "Hello World";` demonstrates storing a value in a local variable. That variable is then used by the `echo` function to print a message. As soon as the function finishes executing, %myVariable and its value will be lost. It will no longer consume memory or be usable. If you want your variable to exist outside of the `helloWorld` function, use a global variable:
 
 ```cpp
-// Global function that uses a new sprite to print a message
+// Global function used to print the message "Hello World"
 function helloWorld()
 {
     // Store the text in a global variable
@@ -153,8 +153,22 @@ function helloWorld()
 }
 ```
 
-The above code stores the value in `$MyVariable`, which is a global variable. Even after the function finishes executing, you can access and manipulate `$MyVariable`.
+The above code stores the value in `$MyVariable`, which is a global variable. Even after the function finishes executing, you can access and manipulate `$MyVariable`. The a global variables impact on memory and performance is next to nothing.
 
+Proper scoping is much more important when dealing with objects. For example, change the `helloWorld` function body to do the following:
+
+```cpp
+// Global function that creates a single ScriptObject
+function helloWorld()
+{
+    // Store the text in a global variable
+    %myObject = new ScriptObject();
+}
+```
+
+The `%myObject` local variable will store the ID of the new ScriptObject. Once the function finishes, the local variable goes away. You can no longer access it by name. However, the ScriptObject will continue to exist outside of the function. If you know its ID or name, you can access it after the `helloWorld` function is called. This is extremely important to remember. 
+
+If you do not want an object to exist outside of a function, you will have to delete it before the function finishes or you will essentially have a "memory leak." You can always delete the object outside of the function, if you know the name or ID. However, unless you are tracking that some how, you will be hard pressed to do so.
 
 # Chapter 6. Extending Objects
 
