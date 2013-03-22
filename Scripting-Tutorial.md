@@ -287,7 +287,26 @@ That's a very simple chain that takes longer to explain than it does to code and
 
 # Chapter 8. Callbacks
 
-Functions called from the engine source.
+Callbacks are functions that will be called as soon as a certain condition is met. Basically, a trigger occurs that will result in a function being called on an object. The C++ code contains many callback executions. One of the most common is the `onAdd` callback. If this function is written for the object in TorqueScript, it will be executed when the object has been successfully created.
+
+What happens in that function is up to you. It's completely your call on what the callback should do. Here is an example of a callback being implemented on the `Messenger` class:
+
+```cpp
+// Callback invoked when a "Messenger" has been added to the simulation
+function Messenger::onAdd(%this)
+{
+    // Get this object's unique ID
+    %id = %this.getId();
+    
+    // Concatenate the ID with a string
+    %onAddMessage = %id SPC "was added";
+    
+    // Print the onAdd message
+    echo(%onAddMessage);
+}
+```
+
+You can add the above code to your myScript.cs script. When your object is created in `helloWorld`, that ::onAdd function will be called. The body of the function simply gets the ID of the created object, concatenates it with the string "was added", and prints the message to the console.
 
 # Chapter 9. Packages
 
