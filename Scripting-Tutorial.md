@@ -1,5 +1,7 @@
 ### !!!THIS IS A WORK IN PROGRESS TUTORIAL. NOT READY FOR REVIEW OR CONSUMPTION!!!
 
+![Test](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/ScreenShot001.jpg)
+
 This guide will take you through the process of creating a basic script for Torque 2D.
 
 The following guide(s) are recommended before you begin this tutorial:
