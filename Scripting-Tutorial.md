@@ -105,10 +105,56 @@ The `function` keyword, like other TorqueScript keywords, is case sensitive. If 
 
 A `ConsoleFunction` is a global function written in C++, then exposed to TorqueScript. You should never try to create a script version, such as `function echo()`. You will have bad results.
 
+Your function is now ready to use. You can call it at any point ***after*** your script has been executed. For example, the following code in myScript.cs shows the call:
+
+```cpp
+function SpriteToy::create( %this )
+{
+    // Execute the script. In this example, the file is in the same 
+    // as the directory as this script.
+    exec("./myScript.cs");
+
+    // Call the new function
+    helloWorld();
+
+    // ...rest of function is unchanged
+}
+```
+
+Your console should output `"Hello World"` after the function is called.
 
 # Chapter 5. Script scope
 
-Local vs Global. Variables vs Objects.
+Next, let's make some changes to the `helloWorld` function. Change the code to the following:
+
+```cpp
+// Global function that uses a new sprite to print a message
+function helloWorld()
+{
+    // Store the text in a local variable
+    %myVariable = "Hello World";
+
+    // Call the echo function, passing %myVariable as the value
+    echo(%myVariable);
+}
+```
+
+The `%myVariable = "Hello World";` demonstrates storing a value in a local variable. That variable is then used by the `echo` function to print a message. As soon as the function finishes executing, %myVariable and its value will be lost. It will no longer consume memory or be usable. If you want your variable to exist outside of the `helloWorld` function, use a global variable:
+
+```cpp
+// Global function that uses a new sprite to print a message
+function helloWorld()
+{
+    // Store the text in a global variable
+    $MyVariable = "Hello World";
+
+    // Call the echo function, passing $MyVariable as the value
+    echo($MyVariable);
+}
+```
+
+The above code stores the value in `$MyVariable`, which is a global variable. Even after the function finishes executing, you can access and manipulate `$MyVariable`.
+
 
 # Chapter 6. Extending Objects
 
