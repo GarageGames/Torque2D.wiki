@@ -62,11 +62,49 @@ Using OS X file system to create a TorqueScript file.
 
 # Chapter 3. Executing a script
 
-Loading the file into the engine.
+Now that we have a script, the first step you should always take is executing the file. Sometimes you will see this mentioned as "exec'ing". 
+
+Without executing, Torque will not use any code that will be written in the new script. All you need to know is the function call and path to the script. The example in this tutorial has created myScript.cs in the modules/SpriteToy/1 directory. The following code is called at the very top of the SpriteToy::create function:
+
+```cpp
+function SpriteToy::create( %this )
+{
+    // Execute the script. In this example, the file is in the same 
+    // as the directory as this script.
+    exec("./myScript.cs");
+
+    // ...rest of function is unchanged
+}
+```
+
+Now, all the code you write in your script will be loaded in Torque. Let's add some code now.
 
 # Chapter 4. Global functions
 
-Stand-alone functions.
+Much of your TorqueScript experience will come down to calling existing functions and writing your own. Functions are a blocks of code that only execute when you call them by name.
+
+There are essentially two types of functions: global and object method. The simplest `function` is a stand-alone global. Add the following to your script (myScript.cs in this example):
+
+```cpp
+// Global function that uses a new sprite to print a message
+function helloWorld()
+{
+    // Call the echo function with the phrase "Hello World"
+    echo("Hello World!");
+}
+```
+
+The above code demonstrates the following important concepts:
+
+1. Proper TorqueScript syntax
+2. A global `function` structure
+3. Commenting
+4. Calling a ConsoleFunction that was written in C++ previously
+
+The `function` keyword, like other TorqueScript keywords, is case sensitive. If you were to use `Function`, your code would not work. Comments start with the `//` syntax. Any text on the same line as the comment will be ignored by the TorqueScript processor. These are useful for providing information about your code, so you should comment as often as possible.
+
+A `ConsoleFunction` is a global function written in C++, then exposed to TorqueScript. You should never try to create a script version, such as `function echo()`. You will have bad results.
+
 
 # Chapter 5. Script scope
 
@@ -74,11 +112,12 @@ Local vs Global. Variables vs Objects.
 
 # Chapter 6. Extending Objects
 
-How to add to an object created in TorqueScript
+In addition to the creation of stand-alone functions, TorqueScript allows you to create and call methods attached to objects. The first step is to create a namespace for your object. The two most common ways of doing achieving this is by giving an object a name or assigning a class.
+
 
 # Chapter 7. Object method
 
-Functions attached to objects.
+Some of the more important ConsoleMethods are already written in C++, then exposed to script. When you want functionality not provided out of the box, you can add script based functions to objects.
 
 # Chapter 8. Callbacks
 
