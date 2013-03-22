@@ -125,7 +125,7 @@ Your console should output `"Hello World"` after the function is called. Now, le
 
 ```cpp
 // Global function used to print text to the console
-/// %message - The text you wish to print
+// %message - The text you wish to print
 function helloWorld(%message)
 {
     // Call the echo function, passing %message as the argument
@@ -133,7 +133,7 @@ function helloWorld(%message)
 }
 ```
 
-Now that the function signature has changed, you need to update your call back. Change that code to the following:
+Now that the function signature has changed, you need to update your call. Change that code to the following:
 
 ```cpp
 function SpriteToy::create( %this )
@@ -153,28 +153,30 @@ The above is just an example of passing a parameter. You can pass whatever text 
 
 # Chapter 5. Script scope
 
-Next, let's make some changes to the `helloWorld` function. Change the code to the following:
+Next, let's make some more changes to the `helloWorld` function. Change the code to the following:
 
 ```cpp
-// Global function used to print the message "Hello World"
-function helloWorld()
+// Global function used to print text to the console
+// %message - The text you wish to print
+function helloWorld(%message)
 {
     // Store the text in a local variable
-    %myVariable = "Hello World";
+    %myVariable = %message;
 
     // Call the echo function, passing %myVariable as the value
     echo(%myVariable);
 }
 ```
 
-The `%myVariable = "Hello World";` demonstrates storing a value in a local variable. That variable is then used by the `echo` function to print a message. As soon as the function finishes executing, %myVariable and its value will be lost. It will no longer consume memory or be usable. If you want your variable to exist outside of the `helloWorld` function, use a global variable:
+The `%myVariable = %message;` demonstrates storing a value in a local variable. That variable is then used by the `echo` function to print a message. As soon as the function finishes executing, %myVariable and its value will be lost. It will no longer consume memory or be usable. If you want your variable to exist outside of the `helloWorld` function, use a global variable:
 
 ```cpp
-// Global function used to print the message "Hello World"
-function helloWorld()
+// Global function used to print text to the console
+// %message - The text you wish to print
+function helloWorld(%message)
 {
     // Store the text in a global variable
-    $MyVariable = "Hello World";
+    $MyVariable = %message;
 
     // Call the echo function, passing $MyVariable as the value
     echo($MyVariable);
@@ -186,8 +188,9 @@ The above code stores the value in `$MyVariable`, which is a global variable. Ev
 Proper scoping is much more important when dealing with objects. For example, change the `helloWorld` function body to do the following:
 
 ```cpp
-// Global function that creates a single ScriptObject
-function helloWorld()
+// Global function used to print text to the console
+// %message - The text you wish to print
+function helloWorld(%message)
 {
     // Store the text in a global variable
     %myObject = new ScriptObject();
@@ -201,7 +204,6 @@ If you do not want an object to exist outside of a function, you will have to de
 # Chapter 6. Extending Objects
 
 In addition to the creation of stand-alone functions, TorqueScript allows you to create and call methods attached to objects. The first step is to create a namespace for your object. The two most common ways of doing achieving this is by giving an object a name or assigning a class.
-
 
 # Chapter 7. Object method
 
