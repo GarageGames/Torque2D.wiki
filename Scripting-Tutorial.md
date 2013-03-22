@@ -308,9 +308,50 @@ function Messenger::onAdd(%this)
 
 You can add the above code to your myScript.cs script. When your object is created in `helloWorld`, that ::onAdd function will be called. The body of the function simply gets the ID of the created object, concatenates it with the string "was added", and prints the message to the console.
 
+There are many other callbacks written in the source code. If you perform a search using in an IDE (like Visual Studio or AppCode), look for `Con::executef`. The search results should give you a full list of callbacks and what they are attached to.
+
 # Chapter 9. Packages
 
-Isolating code to packages.
+One final topic we will cover is the concept of script packages. You can create one using the keyword `package`. The purpose of this encapsulate functions inside of a structure that must be activated before use. The following example moves the `Messenger::onAdd` function into a package:
+
+```cpp
+package PackageOne
+{
+    // Callback invoked when a "Messenger" has been added to the simulation
+    function Messenger::onAdd(%this)
+    {
+        // Get this object's unique ID
+        %id = %this.getId();
+        
+        // Concatenate the ID with a string
+        %onAddMessage = %id SPC "was added";
+        
+        // Print the onAdd message
+        echo(%onAddMessage);
+    }
+};
+```
+
+The `Messenger::onAdd` function will no longer be called when the object is created. This is because the package must be activated. If you switch back to the script where you execute the script file, you can make the following change:
+
+```cpp
+function SpriteToy::create( %this )
+{
+    // Execute the script. In this example, the file is in the same 
+    // as the directory as this script.
+    exec("./myScript.cs");
+
+    // Activate the first package
+    activatePackage( PackageOne );
+
+    // Call the new function
+    helloWorld("Hello World");
+
+    // ...rest of function is unchanged
+}
+```
+
+Notice that `activatePackage` must be called before the `helloWorld` function. Otherwise, the `Messenger::onAdd` function technicall does not exist and will not be called.
 
 # Chapter 10. Conclusion
 
