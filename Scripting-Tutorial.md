@@ -121,7 +121,35 @@ function SpriteToy::create( %this )
 }
 ```
 
-Your console should output `"Hello World"` after the function is called.
+Your console should output `"Hello World"` after the function is called. Now, let's say you want to change the text that is printed to the console. You could change the line of code that has "Hello World", or you can pass in a parameter. Change `helloWorld` to the following:
+
+```cpp
+// Global function used to print text to the console
+/// %message - The text you wish to print
+function helloWorld(%message)
+{
+    // Call the echo function, passing %message as the argument
+    echo(%message);
+}
+```
+
+Now that the function signature has changed, you need to update your call back. Change that code to the following:
+
+```cpp
+function SpriteToy::create( %this )
+{
+    // Execute the script. In this example, the file is in the same 
+    // as the directory as this script.
+    exec("./myScript.cs");
+
+    // Call the new function
+    helloWorld("Hello World");
+
+    // ...rest of function is unchanged
+}
+```
+
+The above is just an example of passing a parameter. You can pass whatever text you want, making your `helloWorld` function more flexible. Now that variables and arguments are being introduced, we should cover ***scope***.
 
 # Chapter 5. Script scope
 
