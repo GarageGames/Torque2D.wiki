@@ -245,7 +245,45 @@ Speaking of namespaces, stomping, and extending, let's talk about object methods
 
 # Chapter 7. Object method
 
-Some of the more important ConsoleMethods are already written in C++, then exposed to script. When you want functionality not provided out of the box, you can add script based functions to objects.
+Some of the more important ConsoleMethods are already written in C++, then exposed to script. When you want functionality not provided out of the box, you can add script based functions to objects. As shown in the previous section, you will need to start by creating a namespace for the object. Naming an object applies limitations, so we're going to use the class instead.
+
+For this example, we are going to add a function to the `Messenger` class. All this function will do is take in an argument, which will then be printed to the console using `echo`. Add the following code to your script:
+
+```cpp
+// Global function used to print text to the console
+// %message - The text you wish to print
+function helloWorld(%message)
+{
+    // Create a new ScriptObject named MyScriptObject
+    %myObject = new ScriptObject()
+    {
+        class = "Messenger";
+    };
+
+    %myObject.printMessage(%message);
+}
+```
+
+Currently, that last line of code will produce a warning in the console. The warning will state that the method could not be found. It needs to be implemented first. Right after the `helloWorld` function, add the following:
+
+```cpp
+// Object method called from a ScriptObject with a class of "Messenger"
+function Messenger::printMessage(%this, %message)
+{
+    echo(%message);
+}
+```
+
+The above code implements the `printMessage` object method for the `Messenger` namespace. If you remember, the class field for the new object was set to `Messenger`. Let's recap everything so far.
+
+1. You created a script
+2. You loaded it into Torque using `exec("./myScript.cs");`
+3. You added the global `helloWorld` function, which takes in a single argument
+4. In that function, you created a new `ScriptObject` with a class of `Messenger`
+5. You added an object method to the `Messenger` namespace, called `printMessage`
+6. When you call `helloWorld("Hello World");`, that text is sent to the global function, which is then passed into `%myObject.printMessage(%message);`.
+
+That's a very simple chain that takes longer to explain than it does to code and execute. There is another type of function that can also be utilized when extending an object. That would be a callback function.
 
 # Chapter 8. Callbacks
 
