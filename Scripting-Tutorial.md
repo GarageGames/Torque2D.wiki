@@ -28,11 +28,11 @@ The following guide(s) are useful to have available while completing this tutori
 
 [**Chapter 5.** Script scope](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-5-script-scope)
 
-[**Chapter 6.** Object method](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-6-object-methods)
+[**Chapter 6.** Extending objects](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-6-extending-objects)
 
-[**Chapter 7.** Callbacks](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-7-named-callbacks)
+[**Chapter 7.** Object method](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-6-object-methods)
 
-[**Chapter 8.** Named objects](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-8-named-objects)
+[**Chapter 8.** Callbacks](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-7-named-callbacks)
 
 [**Chapter 9.** Packages](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial#chapter-9-packages)
 
@@ -72,17 +72,17 @@ Stand-alone functions.
 
 Local vs Global. Variables vs Objects.
 
-# Chapter 6. Object method
+# Chapter 6. Extending Objects
+
+How to add to an object created in TorqueScript
+
+# Chapter 7. Object method
 
 Functions attached to objects.
 
-# Chapter 7. Callbacks
+# Chapter 8. Callbacks
 
 Functions called from the engine source.
-
-# Chapter 8. Named objects
-
-Uniquely named objects in script.
 
 # Chapter 9. Packages
 
