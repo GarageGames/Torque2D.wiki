@@ -228,7 +228,7 @@ function helloWorld(%message)
 }
 ```
 
-The above code stores the value in `$MyVariable`, which is a global variable. Even after the function finishes executing, you can access and manipulate `$MyVariable`. The a global variables impact on memory and performance is next to nothing.
+The above code stores the value in `$MyVariable`, which is a global variable. Even after the function finishes executing, you can access and manipulate `$MyVariable`. A global variable's impact on memory and performance is next to nothing.
 
 Proper scoping is much more important when dealing with objects. For example, change the `helloWorld` function body to do the following:
 
@@ -261,7 +261,7 @@ function helloWorld(%message)
 }
 ```
 
-The above code named the new object "MyScriptObject". You can access and extend that specific object in a way beyond how a global variable works. The following is just example code, so need to copy it:
+The above code named the new object "MyScriptObject". You can access and extend that specific object in a way beyond how a global variable works. The following is just example code, no need to copy it:
 
 ```cpp
 // Called in some other function
@@ -396,7 +396,7 @@ function SpriteToy::create( %this )
 }
 ```
 
-Notice that `activatePackage` must be called before the `helloWorld` function. Otherwise, the `Messenger::onAdd` function technicall does not exist and will not be called. The true power of this system comes to light when you have multiple packages that can be toggled at will. Add the following `PackageTwo`:
+Notice that `activatePackage` must be called before the `helloWorld` function. Otherwise, the `Messenger::onAdd` function technically does not exist and will not be called. The true power of this system comes to light when you have multiple packages that can be toggled at will. Add the following `PackageTwo`:
 
 ```cpp
 package PackageOne
@@ -457,4 +457,4 @@ Now, when you call `helloWorld` the first time, you will get a message letting y
 
 # Chapter 10. Conclusion
 
-As with all code, you should always try to plan out what you are trying to achieve ahead of time. Try to figure out what object methods you will need, when its appropriate to use a global function, whether or not you need packages, and so on. This tutorial was a very brief peek at TorqueScript, but hopefully it was enough to get you started on writing your own functions. Remember to refer back to the TorqueScript Overview and Syntax guides when you need in depth coverage of the language.
+As with all code, you should always try to plan out what you are trying to achieve ahead of time. Try to figure out what object methods you will need, when its appropriate to use a global function, whether or not you need packages, and so on. This tutorial was a very brief peek at TorqueScript, but hopefully it was enough to get you started on writing your own functions. Remember to refer back to the [TorqueScript Overview](https://github.com/GarageGames/Torque2D/wiki/TorqueScript-Overview) and [TorqueScript Syntax](https://github.com/GarageGames/Torque2D/wiki/TorqueScript-Syntax) guides when you need in depth coverage of the language.
