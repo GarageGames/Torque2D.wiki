@@ -50,12 +50,17 @@ Scripts are written and stored in .cs files, which are compiled and executed by 
 
 ### - Windows: Explorer -
 
-Using Windows file system to create a TorqueScript file.
+Creating a new TorqueScript file on Windows, without a tool, is as simple as creating an new text document:
+
+***Step 1: Pick the directory you wish to create the file. In this tutorial, I chose Torque2D/modules/SpriteToy/1/.***
 
 ![Step 1](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Win_1_ChooseModule.jpg)
 
+***Step 2: Create a new text document (*.txt). I just right click->New->Text Document.***
+
 ![Step 2](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Win_2_NewTextDocument.jpg)
 
+***Step 3: When given the option, or after it has been created, change the name of the script file. What's important is that the extension is changed from .txt to .cs. In this example, I named it myScript.cs***
 ![Step 3](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Win_3_ChangeExtension.jpg)
 
 
