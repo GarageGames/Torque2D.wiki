@@ -56,7 +56,7 @@ Creating a new TorqueScript file on Windows, without a tool, is as simple as cre
 
 ![Step 1](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Win_1_ChooseModule.jpg)
 
-***Step 2: Create a new text document (.txt). I just right click->New->Text Document. ***
+***Step 2: Create a new text document (.txt). I just right click->New->Text Document.***
 
 ![Step 2](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Win_2_NewTextDocument.jpg)
 
@@ -67,11 +67,17 @@ Creating a new TorqueScript file on Windows, without a tool, is as simple as cre
 
 ### - Windows: Torsion -
 
-Using Torsion to create a TorqueScript file.
+If you are using Torsion, you can use its interface to create a script file. This can be done in three simple steps:
+
+***Step 1: In the project tab on the left, choose the folder where you want the new script. Here, I chose Torque2D/modules/SpriteToy/1/***
 
 ![Step 1](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Tor_1_ChooseModule.jpg)
 
+***Step 2: Right click on the folder. When context menu pops up, select New Script:***
+
 ![Step 2](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Tor_2_NewScript.jpg)
+
+***Step 3: Name your script. In this tutorial, I chose newScript.cs***
 
 ![Step 3](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Tor_3_Result.jpg)
 
