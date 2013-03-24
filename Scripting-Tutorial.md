@@ -95,7 +95,7 @@ One of the fastest ways to create a new script on OS X is to just use the Finder
 
 ![Step 3](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/OSX_3_myScript.png)
 
-*** Step 4: Choose the new location where you will be copying your script. In this tutorial, I used Torque2D/modules/SpriteToy/1/.
+*** Step 4: Choose the new location where you will be copying your script. In this tutorial, I used Torque2D/modules/SpriteToy/1/.***
 
 ![Step 4](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/OSX_4_chooseModule.png)
 
@@ -104,6 +104,8 @@ One of the fastest ways to create a new script on OS X is to just use the Finder
 ![Step 5](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/OSX_5_script_copied.png)
 
 # Chapter 3. Executing a script
+
+For the rest of this tutorial, I will be using Torsion on Windows. What you choose to edit with is up to you. There is a list of suggestions at the top of this document. 
 
 Now that we have a script, the first step you should always take is executing the file. Sometimes you will see this mentioned as "exec'ing". 
 
