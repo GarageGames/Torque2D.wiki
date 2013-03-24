@@ -56,11 +56,12 @@ Creating a new TorqueScript file on Windows, without a tool, is as simple as cre
 
 ![Step 1](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Win_1_ChooseModule.jpg)
 
-***Step 2: Create a new text document (*.txt). I just right click->New->Text Document.***
+***Step 2: Create a new text document (.txt). I just right click->New->Text Document. ***
 
 ![Step 2](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Win_2_NewTextDocument.jpg)
 
 ***Step 3: When given the option, or after it has been created, change the name of the script file. What's important is that the extension is changed from .txt to .cs. In this example, I named it myScript.cs***
+
 ![Step 3](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Win_3_ChangeExtension.jpg)
 
 
