@@ -31,6 +31,7 @@ In addition to GitHub we also have our own ZIP package that combines the Torque 
 
 ### Guides
 * [Getting Started Guide](wiki/Getting-Started-Guide)
+* [Scripting Tutorial](wiki/Scripting-Tutorial)
 * [Behavior Tutorial](wiki/Behavior-Tutorial)
 * [Module Manager](wiki/Module-Manager-Guide)
 * [Asset Manager](wiki/Asset-Manager-Guide)
