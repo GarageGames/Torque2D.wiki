@@ -73,7 +73,7 @@ If you are using Torsion, you can use its interface to create a script file. Thi
 
 ![Step 1](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Tor_1_ChooseModule.jpg)
 
-***Step 2: Right click on the folder. When context menu pops up, select New Script:***
+***Step 2: Right click on the folder. When context menu pops up, select New Script***
 
 ![Step 2](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/Tor_2_NewScript.jpg)
 
@@ -83,15 +83,25 @@ If you are using Torsion, you can use its interface to create a script file. Thi
 
 ### - OS X -
 
-Using OS X file system to create a TorqueScript file.
+One of the fastest ways to create a new script on OS X is to just use the Finder to copy and edit an existing script. If you are using something like AppCode or Xcode, you can later add templates that make this process easier. For now, you can just copy a script we already provided:
+
+***Step 1: Find a script to copy. You will delete all the contents later, so just pick something easily accessible. In this tutorial, I picked the root main.cs***
 
 ![Step 1](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/OSX_1_main_script.png)
 
+***Step 2: Duplicate the main.cs file, which should give you a file called main copy.cs***
+
 ![Step 2](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/OSX_2_mainCopy.png)
+
+***Step 3: Rename the duplicate file to what you want your script to be called. In this tutorial, I use myScript.cs***
 
 ![Step 3](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/OSX_3_myScript.png)
 
+*** Step 4: Choose the new location where you will be copying your script. In this tutorial, I used Torque2D/modules/SpriteToy/1/.
+
 ![Step 4](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/OSX_4_chooseModule.png)
+
+*** Step 5: Copy or move your new script file to the location you chose. It should look like this when you are finished.***
 
 ![Step 5](https://raw.github.com/wiki/GarageGames/Torque2D/Script_Tutorial_Images/OSX_5_script_copied.png)
 
