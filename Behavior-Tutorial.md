@@ -261,9 +261,11 @@ To review, we now have a seahorse, in an ocean scene, and we can move that seaho
 
 ### Make Some Fish Food
 
-Let’s recap the steps involved in adding an object, so we can add some fish food to our game.  We need a new Sprite set with a food-like image asset, a position, size, collision bounds, etc.  If we plan to control this object with behaviors instead of a class definition (although you can do both at the same time!), we don’t need to add any class scripts.  However, we do need to create or add behavior scripts to our project to use them.  And, once we have these new behavior scripts, we need to be sure and `exec` the new behaviors into our game so we can  create instances to attach to our food.
+Let’s recap the steps involved in adding an object, so we can add some fish food to our game.  We need a new `SceneObject` with a food-like image asset on it.  It needs a position, size, collision bounds, etc.  If we plan to control this object with behaviors instead of a class definition, we don’t need to add a class name or any class script (although you can have a class *and* behaviors on the same object).  
 
-Always going for the quickest visually rewarding test, we’ll put the food `Sprite` in first.  It won't do much yet, however.  Go to the end of your `DeadlyReef/main.cs` file and add the following function.
+To affect our new object with behaviors, we'll need to create a new script or two for our project.  And, once we have these new behavior scripts, we need to be sure and `exec` the new behaviors into our game.  Only then can be add behavior instances to our new object.
+
+Always going for the quickest visually rewarding test, we’ll put the food scene object in first.  It won't do much yet.  Go to the end of your `DeadlyReef/main.cs` file and add the following function.
 
 ```cpp
     In DeadlyReef/main.cs
@@ -283,6 +285,8 @@ Always going for the quickest visually rewarding test, we’ll put the food `Spr
         };
     
         %food.createPolygonBoxCollisionShape(5, 5);
+        %food.setCollisionShapeIsSensor(0, true);
+        // fish food need only collide with walls
         %food.setCollisionGroups( 15 );
         mainScene.add( %food ); 
     }
@@ -347,8 +351,7 @@ You could run it now and make sure your log does not have any new errors in it. 
 
     function DriftBehavior::onCollision(%this, %object, %collisionDetails)
     {
-        if (%object.class $= "AquariumBoundary")
-            %this.recycle(%object.side);
+        %this.recycle(%object.side);
     }
 
     function DriftBehavior::recycle(%this)
@@ -365,7 +368,7 @@ That wasn't *too* many lines for a new BehaviorTemplate that provides a new inde
     In DeadlyReef/main.cs
     
     ...
-    %food.FixedAngle = true;
+    %food.setCollisionGroups( "15" );
 
     %move = DriftBehavior.createInstance();
     %food.addBehavior(%move);
@@ -384,13 +387,50 @@ Second, we want a continuous stream of fish food, but we'll use the rule that an
 
 Eventually, our piece of food  may make it the bottom of the tank.  If so, we will consider it "finished" and replace it with a new piece.  (As described before, we will really recycle the current piece.)  But how do we know when we've reached the bottom?
 
-We have an aquarium, built with the `TropicalAssets` module’s script.  Specifically, if you want to follow along, go to the `TropicalAssets/1/scripts/aquarium.cs:buildAquarium` function.  And this function, in turn calls `addAquariumBoundaries`.  Now it’s the `addAquariumBoundaries` function that we need to talk about.  It creates four scene objects which surround the aquarium and act as passive triggers or sensors, that can be collided with.  This is how we know when a fish or a piece of fish food has reached the edge of the aquarium.
+We have an aquarium, built with the `aquarium.cs` script in our `DeadlyReef` module.  Specifically, if you want to follow along, go to the `DeadlyReef/scripts/aquarium.cs:buildAquarium` function.  And this function, in turn calls `addAquariumBoundaries`.  Now it’s the `addAquariumBoundaries` function that we need to talk about.  It creates four scene objects which surround the aquarium and act as passive triggers or sensors, that can be collided with.  This is how we know when a fish or a piece of fish food has reached the edge of the aquarium.
 
-We can use these triggers, to know when our fish food has reached the bottom of the tank.  The triggers have been set to the *class* of `AquariumBoundary` which will allow us to double-check what we collided with.
+We can use these triggers, to know when our fish food has reached the bottom of the tank.  There are three possible ways to do this.
 
-You’ll see that our fish food has an `onCollision` method which checks for the *class* `AquariumBoundary`, and if that is indeed what is hit, it will recycle itself.  Scratch that.  Actually the `DriftBehavior` has the `onCollision` method!  If our scene object hits anything of note, one or all of our behaviors get a chance to handle it!  That is serious power.
+First, the sensors around the tank have been given the class `AquariumBoundary`.  They don't any class methods so this is just to allow other objects to pool for the class.  Our drift behavior could do the following:
 
-Want to see the triggers?  Well they are invisible by design, but let’s do a little debug trick.  If we turn on the debug visualization of bounds around scene objects, we can see them.  We haven’t been to your project’s top level `main.cs` in the top level directory in a while.  Go there now and add the following lines of code in context:
+```cpp
+function DriftBehavior::onCollision(%this, %object, %collisionDetails)
+{
+    if (%object.class $= "AquariumBoundary")
+    {
+        // we've hit an aquarium boundary.  act appropriately.
+    }
+}
+```
+
+If we were coming into contact with several classes, we could decide what to do based on the *%object.class*.
+
+Second, the aquarium boundary sensors were laced with a dyamic field named `side`.  You could create any number of dynamic fields of any name.  The different sides of the aquarium are marked "left", "right", "top," or "bottom".  We could poll this value and even know which side we are colliding with:
+
+
+```cpp
+function DriftBehavior::onCollision(%this, %object, %collisionDetails)
+{
+    if (%object.side $= "bottom")    {
+        // we've hit the aquarium bottom.  act appropriately.
+    }
+}
+```
+
+We could also combine class and side in our case to make sure this is a fish tank and that this is the bottom of the fish tank.  Although, technically, any object with a *side* field will return the empty string *""* as side.  We could use that fact, albeit not a great design, to know this isn't an aquarium boundary.  Probably.
+
+Finally, we come to the choice made in our tutorial.  Because the fish food on collides with objects in group 15, and because only the aquarium bounds are in that group, we know that any callback to the `DriftBehavior` instance attached to our fish food *must* be the wall.  We used collision masks to do the selecting for us.  We can always add specificity later.
+
+```cpp
+function DriftBehavior::onCollision(%this, %object, %collisionDetails)
+{
+    // we know this will be the "bottom" of the aquarium.  so recycle
+}
+```
+
+To recap, when our fish food hits the bottom of the aquarium (the only direction it drifts) it will recycle itself.  Scratch that; it was oversimplified.  Actually the `DriftBehavior` will handle the collision!  If our scene object collides, one or all of our behaviors get a chance to handle it!  That is serious power.
+
+Want to see the aquarium triggers?  Well they are invisible by design, but let’s do a little debug session.  If we turn on the debug visualization of bounds around scene objects, we can see the aquarium boudnary sensors.  We haven’t been to your project’s `main.cs` in the top level directory in a while.  Go there now and add the following lines of code in context.  Remember this is the *top level* `main.cs` not the one in `DeadlyReef`:
 
 ```cpp
     In /main.cs
