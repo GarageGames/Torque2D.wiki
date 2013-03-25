@@ -2,7 +2,7 @@
 
 ## Overview
 
-This tutorial will take you through the creation of behaviors as well as talk about many other bits and pieces of the engine.  In the process, we’ll make a basic game of survival, where you will control a fish that needs to be fed to stay alive.
+This tutorial will take you through the creation of `Behaviors`.  In the process, we will discuss many other bits and pieces of the engine.  We’ll make a basic game of survival, where you will control a fish that needs to be fed to stay alive.
 
 Before embarking on this tutorial, you will need to have obtained and built the Torque2D engine.  We will not remind you how to start the Torque2D engine, nor how to create and edit a script file.  To learn more about those concepts, please see our earlier tutorials:
 
@@ -30,25 +30,39 @@ To get the most out of this tutorial you should have some basic knowledge of Tor
 
 ## Chapter 1. Create Our Project
 
-For this tutorial, a `"template"` is provided to get you up and running quickly.  However, the starter project is basic, so there is plenty to learn and do.
-
 Our first step is to create a new project. We are going to start with a *template* – a pre-planned structure that follows best practices.  This is merely to save a little time creating and naming directories.  We’ll still need to bring in modules and add our own code to make it all work.
 
-With your original Torque2D project directory there is a folder `templates`.  And within that folder there is a tutorial starter project `fishTutorialBase`.  Make a copy of this starter template to any place you’d like to keep your project -- somewhere you can start a new project and almost certainly *not* in the `templates` directory itself.  It should be laid out as follows:
- 
-Inside of this project, there is a starter module named `DeadlyReef`.  This will not be enough, however.  We’ll need a copy of the `AppCore` and a copy of the `TropicalAssets` from the main Torque2D project directory.  Copy those from the original Torque2D project to your directory now.
+Go to your original Torque2D project directory and then into the folder `templates`.  Within that folder there is a tutorial starter project `fishTutorialBase`.
 
-Finally, you will also need a copy of the engine itself to reside in the top directory of your project.  The way Torque2D works is that it starts up and then searches its current directory for a `main.cs` script.  We do have the `main.cs` script ready to go, but we need a copy of the engine in our  project.  Assuming you have obtained or built the Torque2D engine, copy it to this starter directory.  That is, copy the following to your top-level directory:
+![tutorial base in finder](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/tutorials.png)
 
-* On Windows:
+Make a copy of this starter template to any place you’d like to keep your project -- somewhere you can start a new project and almost certainly *not* in the `templates` directory itself.  Before any changes, you should have the following setup:
+
+![tutorial base in finder](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/fish tutorial raw.png)
+
+Inside of this project, there is a starter module named `DeadlyReef`.  This will not be enough, however.  We’ll need a copy of the `AppCore` and a copy of the `TropicalAssets` from the main Torque2D project directory.  Go back to your Torque2D/modules directory and copy these to your project.  Here is a list of all the modules in your main Torque2D module directory.  The two we want are highlighted:
+
+![tutorial base in finder](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/modules to copy.png)
+
+You should now have the following layout in your copy of the fishTutorialBase:
+
+![tutorial base in finder](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/copied modules.png)
+
+Finally, you will also need a copy of the engine itself to reside in the top directory of your project.  Assuming you have obtained or built the Torque2D engine, copy it to this starter directory.  That is, copy the following files to your top-level directory, depending on your operating system:
+
+* **Windows**
   * Torque2D.exe  
   * OpenAL32.dll  
   * unicows.dll
 
-* On Mac:
+* **Mac**
   * Torque2D(.app)
 
-Already, your project should run!  If you copied over the engine, the `TropicalAssets` module, and the `AppCore` module, you should be able to run and see the following scene.
+Your final setup should look as follows (on Mac in the picture):
+
+![tutorial base in finder](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/ready tutorial.png)
+
+Already, your project should run!  If all was copied correctly, you should be able to run and see the following scene.
 
 [![Clean Start](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_clean_start_thumb.png)](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_clean_start.png)
 
@@ -56,7 +70,7 @@ There isn't that much going on, but for the effort, we are progressing quite nic
 
 ### What just happened, really?
 
-Torque2D started up, and read the `main.cs` script file in your top-level directory.  This is how every project starts.  From there, it is up to our `main.cs` script to load and run the game.  In our case, `main.cs` did two things.  One, it scanned the module directory, meaning that is found all the modules available to your project, just for reference.  Then, `main.cs` loaded the *group* of modules with the group name `game` as follows.
+Torque2D started up, and read the `main.cs` script file in your top-level directory.  This is how every project starts.  From there, it is up to our `main.cs` script to load and run the game.  In our case, it did two things.  One, it scanned the module directory, meaning that is found all the modules available to your project, just for reference.  Then, it loaded the `group` of modules with the group name `game`.  Here are those two steps.
 
     ModuleDatabase.scanModules( "modules" );
     ModuleDatabase.LoadGroup( "game" );
@@ -76,9 +90,9 @@ Any modules with a *group* attribute set to `game` will now load.  Any number of
     </ModuleDefinition>
 ```
 
-OK.  So now that `DeadlyReef` has loaded, it calls the `create` function in `DeadlyReef`’s own `main.cs` file.  For tutorial purposes, our startup has been condensed a lot.  Look at `DeadlyReef/main.cs/create`, you will see that it creates a canvas, a scene window, and a scene in quick succession.  Up and running!
+OK.  So now that `DeadlyReef` has loaded, it calls the `create` function in `DeadlyReef/main.cs`.  For tutorial purposes, our startup has been condensed a lot.  Look at the function `DeadlyReef/main.cs:create`, you will see that it creates a canvas, a scene window, and a scene in quick succession.  Up and running!
 
-`DeadlyReef/main.cs` then calls to the `TropicalAsset`’s function `buildAquarium`.  Wait a minute.  `TropicalAsset` is not in the group `game` so how did it get loaded?  To see how, look back at `DeadlyReef`’s module definition again.  It depends on `TropicalAssets`.  You have to admit, that’s pretty awesome.  As long as modules know there place in the hierarchy – what they depend on, how to initialize themselves via a create function, etc. – things work at any scale of game, from the smallest infinite runner to the biggest RPG.
+`DeadlyReef/main.cs` then calls to the `TropicalAsset` module's function `buildAquarium`.  Wait a minute.  `TropicalAsset` is not in the group `game` so how did it get loaded?  To see how, look back at the `DeadlyReef` module definition again.  It depends on `TropicalAssets`.  You have to admit, that’s pretty awesome.  As long as modules know there place in the hierarchy – what they depend on, how to initialize themselves via a create function, etc. – things work at any scale of game, from the smallest infinite runner to the biggest RPG.
 
 But, we digress.  Our purpose here is to make a game.  We are going to feed that seahorse.  And, yes, a seahorse is a fish.
 
@@ -88,7 +102,7 @@ Our first order of business will be to get our fish moving about at our command.
 
 ### What Is a Behavior?
 
-A behavior is similar to a class.  It has a definition that is instantiated; it contains any number of methods and fields.  However, several behaviors can be “attached” to one game object.  Ideally, each behavior handles one aspect of a game object's state independent of the other behaviors.
+A behavior is similar to a class.  It has a definition with methods and fields.  It can be instantiated.  However, several behaviors can be “attached” to one game object.  Ideally, each behavior handles one aspect of a game object's state independent of the other behaviors.
 
 Games tend to be made of many objects each interacting with each other in similar but different ways.  For example, many objects will probably move, fight, take injuries, make sounds, model health loss, etc.  Each of these concepts are relatively separate from the others.  Each could be an individual behavior instead of a chunk of functions within one big class.
 
@@ -109,9 +123,7 @@ First, let’s just try it and see what happens.  Edit your `DeadlyReef/main.cs`
     {
        // … not showing some of the code to save space
 
-       // load some scripts and variables
-       // exec("./scripts/someScript.cs");
-
+       exec("./scripts/aquarium.cs");
        exec("./scripts/behaviors/movement/shooterControls.cs");
 
        buildAquarium(mainScene);
@@ -158,7 +170,7 @@ That should do it!  You just instantiatd a Behavior and attached it to your fish
 
 Now restart the game and you should be able to use W, A, S, and D to move around.  Not working?  Be *very* careful of your variable names.  Did you always use *%controls* and not  *%control* on accident.  Is there any error output in console.log that can help?
 
-Once all is well, you can decide on arrows or WASD from here on it.
+Once all is well, you can decide on arrows or WASD from here on.
 
 ### Behavior Breakdown
 
@@ -189,25 +201,27 @@ Go into the `movement` directory and open the `ShooterControls.cs` file.  A comm
     }
 ```
 
-Don’t let the curly braces at the begin and end of this section throw you.  This is not a function!  What we have is an `if` statement at the global level.  Unlike a function, which is not run when `exec`’d -- only defined (so it can be used later) -- this `if` statement is run immediately when `exec`’d.  And, really, it is just a sanity measure around the real code.  If the `BehaviorTemplate` named `ShooterControlsBehavior` is already defined, this section will be skipped.  Otherwise, this section will create it.  This is only covered here because it is standard to use an `if` protector around your `BehaviorTemplate`.
+Don’t let the curly braces at the begin and end of this section throw you.  This is not a function!  What we have is an *if* statement at the global level.  When this file is `exec`'d, this *if* statement will run immediately.  And, really, it is just a sanity measure around the real code.  If the `BehaviorTemplate` named `ShooterControlsBehavior` is already defined, this section will be skipped.  Otherwise, this section will create it.  This is only covered here because it is standard to use an *if* protector around your `BehaviorTemplate`.
 
-So what is a `BehaviorTemplate` and why is it created here?  A `BehaviorTemplate` is similar to a class definition.  You have to have one in order to instantiate behavior instances.  One line above provides the new template which can be instantiated and then attached to any number of objects.
+So what is a `BehaviorTemplate` and why is it created here?  A `BehaviorTemplate` is similar to a class definition.  You have to have one in order to instantiate behavior instances.  One line above provides the new template.
 
     %template = new BehaviorTemplate(ShooterControlsBehavior);
 
 And using the TorqueScript grammar, we now have a global name *ShooterControlsBehavior* which we can use anywhere.  The rest of the lines are all to give this behavior some reusability weight.  It has a friendly name, a description, and even a type.  By the way, this type is simply for documentation.  It does not effect when and how you can use the behavior.
 
-This leaves six more sophisticated lines of code, all calling the function `addBehaviorField`.  Each one adds one field to the behavior.  For instance, in our case, we get new instance variables named *upKey*, *leftKey*, *verticalSpeed*, etc.  Each can be used within an instance behavior as `%this.upKey`, and so on.  Again, this is similar to a class.  So these relatively complex looking functions each create a field using a few parameters.  The first is the name of the field that will be created for the behavior.  The second is a description.  The next two are more interesting.  The third parameter expresses the type of the field while the fourth is the default value.
+This leaves six more sophisticated lines of code, all calling the function `addBehaviorField`.  Each one adds one field to the behavior.  For instance, in our case, we get new instance variables named *upKey*, *leftKey*, *verticalSpeed*, etc.  Each can be used within an instance behavior as `%this.upKey`, and so on.  Again, this is similar to a class.
 
-Check out the definition of *upKey* above.  It’s type is a `keybind` and it’s default is `keyboard up`.  (Remember in our WASD example we change the value to `keyboard W` and it worked.  There are a few different parameter types all of which help to constraint the meaning of the field.  We are probably going too deep for now, however.  But notice one last thing.  The defaults are often helpful.  If set right, you don't need to set each field for the behavior, which is what we got away with when using the arrow keys.
+So these relatively complex looking functions each create one field.  The parameters of `addBehaviorField` aren't too confusing when you break them down.  The first is the name of the field that will be created for the behavior.  The second is a description.  The next two are more interesting.  The third parameter expresses the type of the field while the fourth is the default value.
 
-> The astute reader may wonder, since TorqueScript is a dynamic language and any object can have dynamic variables added to it, couldn’t we skip all this Behavior setup?  The only *real* line here was
+Check out the definition of *upKey* above.  Its type is a `keybind` and it’s default is `keyboard up`.  (Remember in our WASD example we change the value to `keyboard W` and it worked.  There are a few different parameter types all of which help to constrain the meaning of the field.  We are probably going too deep for now, however.  But notice one last thing.  The defaults are often helpful.  If set right, you don't need to set each field for the behavior instance, which is what we got away with when using the arrow keys.
+
+> The astute reader may wonder, since TorqueScript is a dynamic language and any object can have dynamic fields added to it, couldn’t we skip all this Behavior setup?  The only *real* line here was
 ```cpp
      %template = new BehaviorTemplate(ShooterControlsBehavior);
 ```
 > And then later when we create an instance, we could still careful provide each important field:
 ```cpp
-     %controls = ShooterControlsBehavior.createInstance();
+    %controls = ShooterControlsBehavior.createInstance();
     %controls.upKey = "keyboard w";
     %controls.downKey = "keyboard s";
     %controls.leftKey = "keyboard A";
@@ -215,11 +229,11 @@ Check out the definition of *upKey* above.  It’s type is a `keybind` and it’
     %fish.addBehavior(%controls);       
 ```
 
-> The answer is, yes, you could just do that.  The fields that describe a BehaviorTemplate and the functions addBehaviorField that helps create field definnitions are all optional.  However, they are useful to document and specify your behaviors.  Besides, they also provide defaults for important fields.  Also imagine how an object editor can use this documentation to organize and/or visualize a behavior and its “official” fields.  But enough philosophy for a while…
+> The answer is, yes, you could just do that.  However, describing your `BehaviorTemplate` is good practice.  There are other benefits to defining each field with `addBehaviorField` as well.  First, your fields now have sensible defaults.  Second, you can constraint the type to float, color, etc.  But enough philosophy for a while…
 
 ### Tweaking Movement Behavior
 
-Let’s tweak our behavior and discover a new field `owner`.  You may have noticed that the seahorse always faces the same direction.  It would be nice if he turned to face the direction he was moving.  We can do this in two lines of code.  Go into your shooterControls.cs script and add the following lines in context.
+Let’s tweak our behavior and discover a new field `owner`.  You may have noticed that the seahorse always faces the same direction.  It would be nice if he turned to face the direction he was moving.  We can do this in two lines of code.  Go into your `shooterControls.cs` script and add the following lines in context.
 
 ```cpp
     In ShooterControls.cs
@@ -235,7 +249,9 @@ Let’s tweak our behavior and discover a new field `owner`.  You may have notic
 
 Give this a test first and see if it worked.  Then let’s go over a few more basics.
 
-First, notice how each function in a behavior template is like a class in itself.  It is scoped with the function name `ShooterControlsBehavior`.  It also has a `%this` “pointer” so you can affect the behavior's values.  But notice that our two new lines go a bit further.  We also have a field `owner`.  We can act on `%this.owner` as well and the action will be handled by the scene object on which the behavior is attached, whatever that may be!
+First, notice how each function in a behavior is like a class method.  It is scoped with the function name `ShooterControlsBehavior`.  It also has a `%this` “pointer” so you can affect the behavior's values.  But notice that our two new lines go a bit further.  We also have a special field `owner`.  We can act on `%this.owner` as well and the action will be handled by the scene object on which the behavior is attached, whatever that may be!
+
+Again, a behavior can have methods and fields for itself.  But it can also reach the behaviors and fields of the object to which it is attached.  Your choice.  This way, several behaviors attached to the same scene object can keep their bookkeeping variables to themselves.
 
 If you remember, we attached our behavior to the seahorse object.  Ultimately we’ll want to affect the object that the behavior is attached to.  In the current case, we change the seahorse `Sprite` value of `flipX` which turns around the sprite image.
 
