@@ -2,17 +2,31 @@
 
 ## Overview
 
-In this tutorial, we’ll be learning about behaviors as well as many other bits and pieces of the engine.  In the process, we’ll make a basic game of survival, where you will control a fish that needs to be fed to stay alive.
+This tutorial will take you through the creation of behaviors as well as talk about many other bits and pieces of the engine.  In the process, we’ll make a basic game of survival, where you will control a fish that needs to be fed to stay alive.
 
-## Prerequisites
+Before embarking on this tutorial, you will need to have obtained and built the Torque2D engine.  We will not remind you how to start the Torque2D engine, nor how to create and edit a script file.  To learn more about those concepts, please see our earlier tutorials:
+
+* [Cloning the repo and working with Git](https://github.com/GarageGames/Torque2D/wiki/Cloning-the-repo-and-working-with-Git)
+* [Getting Started Tutorial](https://github.com/GarageGames/Torque2D/wiki/Getting-Started-Guide)
+* [Scripting Tutorial](https://github.com/GarageGames/Torque2D/wiki/Scripting-Tutorial)
 
 To get the most out of this tutorial you should have some basic knowledge of TorqueScript and should be familiar with laying out the project structure of a Torque2D game.  As this is a tutorial, however, advanced knowledge of either is not necessary.
 
-## Starting Out
+**What you need**
+* A local checkout of Torque 2D
+* A text editor.
 
-For this tutorial, a "template" is provided to get you up and running quickly.  However, the starter project is basic at best, so there is plenty to learn and do.
+# Table of Contents
 
-### Create Our Project
+[**Chapter 1.** Create Our Project](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-1-create-our-project)
+[**Chapter 2.** Behaviors](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-2-behaviors)
+[**Chapter 3.** Adding Game Play](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-3-adding-game-play)
+[**Chapter 4.** Adding *Real* Game Play](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-4-adding-real-game-play----motivation)
+[**Chapter 5.** Fish Enemies](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-5-fish-enemies)
+
+## Chapter 1. Create Our Project
+
+For this tutorial, a `"template"` is provided to get you up and running quickly.  However, the starter project is basic, so there is plenty to learn and do.
 
 Our first step is to create a new project. We are going to start with a *template* – a pre-planned structure that follows best practices.  This is merely to save a little time creating and naming directories.  We’ll still need to bring in modules and add our own code to make it all work.
 
@@ -64,7 +78,7 @@ OK.  So now that `DeadlyReef` has loaded, it calls the `create` function in `Dea
 
 But, we digress.  Our purpose here is to make a game.  We are going to feed that seahorse.  And, yes, a seahorse is a fish.
 
-## Behaviors
+## Chapter 2. Behaviors
 
 Our first order of business will be to get our fish moving about at our command.  There are two ways we could move the seahorse and stay within the bounds of good design.  One is to give the fish a class, and provide class methods.  But in this tutorial, we will create a reusable *Behavior* and attach it to the fish.
 
@@ -221,7 +235,7 @@ First, notice how each function in a behavior template is like a class in itself
 
 If you remember, we attached our behavior to the seahorse object.  Ultimately we’ll want to affect the object that the behavior is attached to.  In the current case, we change the seahorse `Sprite` value of `flipX` which turns around the sprite image.
 
-## Adding Game Play
+## Chapter 3. Adding Game Play
 
 To review, we now have a seahorse, in an ocean scene, and we can move that seahorse around using our choice of keyboard keys.  We are at a good stage to implement some basic game play aspects. First, we will add falling food to the level, so we can move our fish to gather the food. Later we can add obstacles, but first we need to get the food spawning and the gathering working.
 
@@ -365,9 +379,9 @@ Want to see the triggers?  Well they are invisible by design, but let’s do a l
 
     mainScene.setDebugOn( "aabb" );
     mainWindow.setCameraSize(200, 150);
-```
 
     //---------------------------------------------
+```
 
 When you restart, you will see axis-aligned bounding boxes (aka AABBs) around your items.
 
@@ -377,7 +391,7 @@ You don’t care about some of them for now, but you can see the triggers around
 
 Well, this is getting a bit interesting!  We are designing a game that’s starting to look more fun, and we are integrating code with the rest of the game, all the while organizing bits of our gameplay into coordinated behaviors.  Sweet!
 
-## Adding *Real* Game Play -- Motivation
+## Chapter 4. Adding *Real* Game Play -- Motivation
 
 We need to give the fish a goal of eating the food, and provide a motivation for reaching that goal. Why does it need to eat the food? We will give the fish some hit points, which will slowly decrease.  When it eats food it will gain hit points. If the fish doesn't eat food quickly enough it will die.
 
@@ -616,7 +630,7 @@ To collect our nutrients, and start a new piece of fish food falling, add the fo
 
 Run your game.  You should be able to touch the fish food with your seahorse for a increase in hit points.
 
-## Fish Enemies
+## Chapter 5. Fish Enemies
 
 Let's get one last easy update into our game.  We need some competition for the fish food, so we'll create some meandering fish that just may snap it up before we get it.
 
