@@ -485,7 +485,6 @@ While still in main.cs, go to `DeadlyReef::spawnPlayerFish` and update it to mat
 
 ```cpp
         ...
-        %controls.rightKey = "keyboard D";
         %fish.addBehavior(%controls);
 
         %life = LifeTimerBehavior.createInstance();
@@ -543,7 +542,7 @@ Congratulations!  You just created your first scene object with more than one be
     }
 ```
 
-Here we added a new function to the `LifeTimerBehavior` class called `modifyLife`. The `%dmg` value will actually represent either damage or life gained. If we want to add life we pass a positive value, and if we want to subtract life we pass a negative value. We don't want hit points to go above 100, so we check to see if this new life value is greater than 100, if so, we set it to 100. If our fish has 30 life or less, then it is dead and we call the `dead` function (this is a function we need to add). If the fish's life isn't zero, then it is still alive and we need to update its size, so we call `updateLifeSize` (this is also a function we need to create). Now, let’s create our `updateLifeSize` function. So add this after `ourmodifyLife` function.
+Here we added a new `BehaviorTemplate`, an initialize function (`onBehaviorAdd`) and a method called `modifyLife`. The `%dmg` value will actually represent either damage or life gained. If we want to add life we pass a positive value, and if we want to subtract life we pass a negative value. We don't want hit points to go above 100, so we check to see if this new life value is greater than 100, if so, we set it to 100. If our fish has 30 life or less, then it is dead and we call the `dead` function (this is a function we need to add). If the fish's life isn't zero, then it is still alive and we need to update its size, so we call `updateLifeSize` (this is also a function we need to create). Now, let’s create our `updateLifeSize` function. So add this after `ourmodifyLife` function.
 
 ```cpp
     In lifeTimer.cs
@@ -591,10 +590,9 @@ As a visual of our fish's death, we flip its Y direction so it is upside-down. W
 
 This function first calls our modifyLife() function, passing it the `%this.burnPoints` field. This will effectively decrease our fish's life by however much we specified. We want to continue running this function every `%this.burnRate` milliseconds as long as the fish is alive, so we check to make sure that our fish isn't dead before rescheduling.
 
-This may be your first self-scheduling method?  After accomplishing our purpose -- modifying the scene object's hit points over, we schedule ourself `lowerLife` to run again. But we want to make sure there is stopping point or we could run forever.  And in this case that stopping point is the fish's death.  We have effectively created a “loop”. We also needed to "seed" this loop by calling it once from outside the loop.  As you can see, this was done in `onBehaviorAdd`.
+This may be your first self-scheduling method?  After accomplishing our purpose -- adjusting our owner's hit points -- we schedule ourself to run again. But we want to make sure there is a stopping point or we could run forever.  And in this case that stopping point is the fish's death.  We have effectively created a “loop”. We also needed to "seed" this loop by calling it once from outside the loop.  As you can see, this was done in `onBehaviorAdd`.
 
 If you start up the engine, you will see your fish withering away.  You can try to eat the food, but there is no collision set up between the two yet.  After a little time, our fish dies.
-
 
 [![Dead Seahorse](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_dead_horse_thumb.png)](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_dead_horse.png)
 
@@ -642,7 +640,9 @@ Also add the following lines to the beginning of updateMovement in the same file
     }
 ```
 
-Run your game again.  This time your fish should be uncontrollable once he has died.  You just sent a function call to the `owner` which in turn allows any or many of the behaviors to respond.  Notice also that this time it was a user-defined function.  We have seen a system-level function (onCollision) work his way, but we can create our own methods as well.
+Run your game again.  This time your fish should be uncontrollable once he has died.  You just sent a function call to the `owner` which in turn allows any or many of the behaviors to respond.  In our case `ShooterControlsBehavior` responded.
+
+Technically, we have seen behaviors run for their owners before.  This is what `onCollision` has been doing.  This time, it was our own user-defined function that we called from one behavior and responded to in another.
 
 ### Finally.  Feeding the Fish!
 
@@ -663,7 +663,7 @@ For this experiment, we’ll put the nutritional value of the food directly in t
 
 Note, we could probably set a negative nutrition value and make a toxic pellet.  Hmm.  Register that idea away for later.
 
-While we are in `main.cs`, we have another addition to make.   Currently fish only collide with objects in group 15.  To see this, look in the `spawnPlayerFish` function and see the line
+While we are in `main.cs`, we have another addition to make.   Currently fish only collide with objects in group 15 -- the aquarium boundaries group.  To see this, look in the `spawnPlayerFish` function and see the line
 
 ```cpp
     %fish.setCollisionGroups( 15 );
@@ -675,14 +675,7 @@ On the other hand, food is in group 10.  To be sure, look into `spawnFishFood` a
     %fish.setCollisionGroups( “10 15” );
 ```
 
-And set the collision groups line in `spawnFishFood` to the following
-
-```cpp
-    %fish.setCollisionGroups( “14 15” );
-```
-
-> Thought I shouldn’t have to do this now?
-
+> Note that the fish did the colliding with the fish food.  We don't have to set the fish food's collision group in response.  If either one is set to collide with the other, the collision will happen.  Further the `onCollision` call will only go to the object(s) that are set to collide.  This is a nice way of receiving an `onCollision` for a fish when it touches the food, while avoiding getting an `onCollision` for the fish food, which doesn't take an active role in this collision.
 
 To collect our nutrients, and start a new piece of fish food falling, add the following onCollision function to your LifeTimerBehavior.
 
