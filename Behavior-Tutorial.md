@@ -19,9 +19,13 @@ To get the most out of this tutorial you should have some basic knowledge of Tor
 # Table of Contents
 
 [**Chapter 1.** Create Our Project](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-1-create-our-project)
+
 [**Chapter 2.** Behaviors](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-2-behaviors)
+
 [**Chapter 3.** Adding Game Play](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-3-adding-game-play)
+
 [**Chapter 4.** Adding *Real* Game Play](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-4-adding-real-game-play----motivation)
+
 [**Chapter 5.** Fish Enemies](https://github.com/GarageGames/Torque2D/wiki/_preview#chapter-5-fish-enemies)
 
 ## Chapter 1. Create Our Project
