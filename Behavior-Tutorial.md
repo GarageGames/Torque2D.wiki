@@ -275,6 +275,7 @@ Always going for the quickest visually rewarding test, we’ll put the food scen
         %food = new Sprite()
         {
             Image = "TropicalAssets:bubble";
+            class = "FishFoodClass";
             position = "20 20";
             size = "3 3";
             SceneLayer = "15";
@@ -669,10 +670,10 @@ While we are in `main.cs`, we have another addition to make.   Currently fish on
     %fish.setCollisionGroups( 15 );
 ```
 
-On the other hand, food is in group 10.  To be sure, look into `spawnFishFood` and see the Sprite set with a `sceneGroup` of 10.  What we need to do is make sure the fish and the food collide so we can get a callback.  In `spawnPlayerFish`, change the collision groups line to the following.
+Food is in group 10.  To be sure, look into `spawnFishFood` and see the Sprite set with a `sceneGroup` of 10.  What we need to do is make sure the fish and the food collide so we can get a callback.  In `spawnPlayerFish`, change the collision groups line to the following.
 
 ```cpp
-    %fish.setCollisionGroups( “10 15” );
+    %fish.setCollisionGroups( "10 15" );
 ```
 
 > Note that the fish did the colliding with the fish food.  We don't have to set the fish food's collision group in response.  If either one is set to collide with the other, the collision will happen.  Further the `onCollision` call will only go to the object(s) that are set to collide.  This is a nice way of receiving an `onCollision` for a fish when it touches the food, while avoiding getting an `onCollision` for the fish food, which doesn't take an active role in this collision.
@@ -813,6 +814,7 @@ And then provide the `spawnEnemyFish` that was just called at the bottom of the 
         };
     
         %fish.createPolygonBoxCollisionShape( %fishSize );
+        %fish.setCollisionShapeIsSensor(0, true);
         %fish.setCollisionGroups( "10 15" );
         %fish.fixedAngle = true;
         
@@ -823,17 +825,19 @@ And then provide the `spawnEnemyFish` that was just called at the bottom of the 
     }
 ```
 
-Note how we have already added the MeanderBehavior to the enemy fish. You should be set to run the game once again, with competition.
+We have already added the MeanderBehavior to the enemy fish. You should be set to run the game once again, with competition.
 
 [![Clean Start](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_competition_thumb.png)](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_competition.png)
 
 This concludes the behavior tutorial.  As a quick review, we have learned how to 
 
+* Borrow modules to get a quick asset boost
 * Create and understand a `BehaviorTemplate`
 * Instantiate a behavior with `createInstance`
 * Attach one or more behaviors to `SceneObjects`
 * Handle method calls sent to the `SceneObject` with the behaviors attached to it
 * Keep fields and functions localized to behaviors thus separating concerns
 * Keep code uncoupled by sending calls from any behavior to another unspecified behavior via the `owner`
+* Experimented with collision groups and onCollision parameters
 
 Thanks!
