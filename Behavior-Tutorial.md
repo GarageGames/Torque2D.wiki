@@ -4,7 +4,7 @@
 
 This tutorial will take you through the creation of `Behaviors`.  In the process, we will discuss many other bits and pieces of the engine.  We’ll make a basic game of survival, where you will control a fish that needs to be fed to stay alive.
 
-Before embarking on this tutorial, you will need to have obtained and built the Torque2D engine.  You should have already obtained the engine, learned some about the structure of a Torque-based game, and created and edited your first script file.  To learn more about those concepts, please see our earlier tutorials:
+Before embarking on this tutorial, you should have obtained the engine, learned some about the structure of a Torque-based game, and created and edited your first script file.  To learn more about those concepts, please see our earlier tutorials:
 
 * [Cloning the repo and working with Git](https://github.com/GarageGames/Torque2D/wiki/Cloning-the-repo-and-working-with-Git)
 * [Getting Started Tutorial](https://github.com/GarageGames/Torque2D/wiki/Getting-Started-Guide)
