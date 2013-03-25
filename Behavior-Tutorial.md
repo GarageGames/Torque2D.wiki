@@ -1,4 +1,4 @@
-* This is a work in progress!  It requires the development branch as of Mar 19, 2013.*
+* This is a work in progress!  It requires the development branch as of Mar 19, 2013.
 
 ## Overview
 
@@ -32,7 +32,7 @@ Finally, you will also need a copy of the engine itself to reside in the top dir
 
 Already, your project should run!  If you copied over the engine, the `TropicalAssets` module, and the `AppCore` module, you should be able to run and see the following scene.
 
- 
+[![Clean Start](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_clean_start_thumb.png)](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_clean_start.png)
 
 There isn't that much going on, but for the effort, we are progressing quite nicely.  We copied a skeleton tutorial, copied two modules into it, and copied the Torque2D engine itself into it.  For this effort, we have a nice unerwater scene with a single seahorse.
 
@@ -251,7 +251,9 @@ Got to you `create` function in the same file and add a call to your new functio
         DeadlyReef.spawnFishFood();
     ...
 
-You can now run it and see the food.  That little bubble will be our food.  (Any image in a pinch!)
+You can now run it and see the food.  That little bubble will be our food.  (Any image asset in a pinch!)
+
+[![Fish Food](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_still fish food_thumb.png)](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_still fish food.png)
 
 Let’s check a few things in that code.  We create a Sprite with an image asset on it.  (We don’t have an animation for this object.)  We place it in a scene layer so that it is drawn between the front and back rocks giving it a nice effect.  (That is, we use layer 15.  You can look at the `buildAquarium` code to see which layers the rocks are in.)  We used the same layer as the fish but this wasn’t strictly necessary.  Then we gave it a `group` setting of 10, which has not been used yet.  This is because we plan to set up collisions between our fish and this food and it seems reasonable to have them in different groups.  The food will need a collision callback as you’ll soon see, so it has been turned on.
 
@@ -343,7 +345,11 @@ Want to see the triggers?  Well they are invisible by design, but let’s do a l
 
     //---------------------------------------------
 
-When you restart, you will see axis-aligned bounding boxes (aka AABBs) around your items.  You don’t care about some of them for now, but you can see the triggers around the aquarium.  The camera also surveys a bigger screen area, as if zoomed out.  This allows you to see “off screen” relative to the game in play.  When you are satisfied, remove or comment out the debug lines.
+When you restart, you will see axis-aligned bounding boxes (aka AABBs) around your items.
+
+[![Debug AABB](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_debug_aabb_thumb.png)](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_debug_aabb.png)
+
+You don’t care about some of them for now, but you can see the triggers around the aquarium.  The camera also surveys a bigger screen area, as if zoomed out.  This allows you to see “off screen” relative to the game in play.  When you are satisfied, remove or comment out the debug lines.
 
 Well, this is getting a bit interesting!  We are designing a game that’s starting to look more fun, and we are integrating code with the rest of the game, all the while organizing bits of our gameplay into coordinated behaviors.  Sweet!
 
@@ -471,7 +477,9 @@ This may be your first self-scheduling method?  After accomplishing our purpose 
 
 If you start up the engine, you will see your fish withering away.  You can try to eat the food, but there is no collision set up between the two yet.  After a little time, our fish dies.
 
- 
+
+[![Dead Seahorse](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_dead_horse_thumb.png)](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_dead_horse.png)
+
 ### Behaviors Can Communicate With Each Other
 
 But you may have noticed a bug in your last run.  After the fish dies, you can still move it around with your keyboard.  As a matter of fact, you can stop the seahorse’s movement toward the top of the screen because any control key will reset the direction of the seahorse.
@@ -681,6 +689,8 @@ And then provide the `spawnEnemyFish` that was just called at the bottom of the 
     }
 
 Note how we have already added the MeanderBehavior to the enemy fish. You should be set to run the game once again, with competition.
+
+[![Clean Start](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_competition_thumb.png)](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_competition.png)
 
 This concludes the behavior tutorial.  As a quick review, we have learned how to 
 
