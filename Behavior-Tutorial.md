@@ -391,7 +391,7 @@ We have an aquarium, built with the `aquarium.cs` script in our `DeadlyReef` mod
 
 We can use these triggers, to know when our fish food has reached the bottom of the tank.  There are three possible ways to do this.
 
-First, the sensors around the tank have been given the class `AquariumBoundary`.  They don't any class methods so this is just to allow other objects to pool for the class.  Our drift behavior could do the following:
+First, the sensors around the tank have been given the class `AquariumBoundary`.  They don't have any class methods so this is just to allow other objects to poll for the class.  Our drift behavior could do the following:
 
 ```cpp
 function DriftBehavior::onCollision(%this, %object, %collisionDetails)
@@ -417,9 +417,15 @@ function DriftBehavior::onCollision(%this, %object, %collisionDetails)
 }
 ```
 
-We could also combine class and side in our case to make sure this is a fish tank and that this is the bottom of the fish tank.  Although, technically, any object with a *side* field will return the empty string *""* as side.  We could use that fact, albeit not a great design, to know this isn't an aquarium boundary.  Probably.
+We could also combine class and side in our case to make sure this is a fish tank and that this is the bottom of the fish tank.
 
-Finally, we come to the choice made in our tutorial.  Because the fish food on collides with objects in group 15, and because only the aquarium bounds are in that group, we know that any callback to the `DriftBehavior` instance attached to our fish food *must* be the wall.  We used collision masks to do the selecting for us.  We can always add specificity later.
+Finally, we come to the choice made in our tutorial.  The aquarium bounds were set to group 15.  We have kept this group dedicated to the bounds.  Then we set the fish food to collide with objects in group 15 only:
+
+```cpp
+        %food.setCollisionGroups( "15" );
+````
+
+Because only the aquarium bounds are in that group, we know that any callback to the `DriftBehavior` instance attached to our fish food *must* be the boundaries.  We used collision masks to do the selecting for us.  We can always add specificity later.
 
 ```cpp
 function DriftBehavior::onCollision(%this, %object, %collisionDetails)
@@ -428,9 +434,11 @@ function DriftBehavior::onCollision(%this, %object, %collisionDetails)
 }
 ```
 
-To recap, when our fish food hits the bottom of the aquarium (the only direction it drifts) it will recycle itself.  Scratch that; it was oversimplified.  Actually the `DriftBehavior` will handle the collision!  If our scene object collides, one or all of our behaviors get a chance to handle it!  That is serious power.
+To recap, when our fish food hits the bottom of the aquarium (the only direction it drifts) it will recycle itself...
 
-Want to see the aquarium triggers?  Well they are invisible by design, but let’s do a little debug session.  If we turn on the debug visualization of bounds around scene objects, we can see the aquarium boudnary sensors.  We haven’t been to your project’s `main.cs` in the top level directory in a while.  Go there now and add the following lines of code in context.  Remember this is the *top level* `main.cs` not the one in `DeadlyReef`:
+Actually that was a little fib but it got the point across.  In actuality, the `DriftBehavior` will handle the collision!  If our scene object collides, one or all of our behaviors get a chance to handle it!  That is serious power.
+
+Want to see the aquarium triggers?  Well they are invisible by design, but let’s do a little debug session.  If we turn on the debug visualization of scene object bounds, we can see the boundary sensors.  We haven’t been to your project’s `main.cs` in the top level directory in a while.  Go there now and add the following lines of code in context.  Remember this is the *top level* `main.cs` not the one in `DeadlyReef`:
 
 ```cpp
     In /main.cs
