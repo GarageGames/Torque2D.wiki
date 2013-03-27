@@ -150,8 +150,6 @@ This page is dedicated to tracking changes that have been made to the official T
 * a9d0fde: - Reduced the verbosiry of a few asset manager methods: > addSingleDeclaredAsset() is now "addDeclaredAsset()" > removeSingleDeclaredAsset() is now "removeDeclaredAsset()".
 * 4e9a65d: Merge remote-tracking branch 'refs/remotes/origin/development'
 * 2176e2f: - Turning-off auto-spawn in the PoitnForceControllerToy now stops the timer that produces the asteriods.
-
-
 * b702ddb: cleaned up various tests
 * 7041c63: Merge branch 'development' of github.com:capnlove/Torque2D into development
 * 6a12bc9: Merge remote-tracking branch 'refs/remotes/origin/development'
