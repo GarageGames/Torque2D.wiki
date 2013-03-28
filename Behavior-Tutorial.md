@@ -157,8 +157,8 @@ That should do it!  You just instantiatd a Behavior and attached it to your fish
         ...
 
         %controls = ShooterControlsBehavior.createInstance();
-        %controls.upKey = "keyboard w";
-        %controls.downKey = "keyboard s";
+        %controls.upKey = "keyboard W";
+        %controls.downKey = "keyboard S";
         %controls.leftKey = "keyboard A";
         %controls.rightKey = "keyboard D";
         %fish.addBehavior(%controls);
@@ -291,7 +291,7 @@ Always going for the quickest visually rewarding test, we’ll put the food scen
     }
 ```
 
-Got to you `create` function in the same file and add a call to your new function by adding to it as follows:
+Go to you `create` function in the same file and add a call to your new function by adding to it as follows:
 
 ```cpp
     In DeadlyReef/main.cs
@@ -404,7 +404,7 @@ function DriftBehavior::onCollision(%this, %object, %collisionDetails)
 
 If we were coming into contact with several classes, we could decide what to do based on the *%object.class*.
 
-Second, the aquarium boundary sensors were laced with a dyamic field named `side`.  You could create any number of dynamic fields of any name.  The different sides of the aquarium are marked "left", "right", "top," or "bottom".  We could poll this value and even know which side we are colliding with:
+Second, the aquarium boundary sensors were laced with a dynamic field named `side`.  You could create any number of dynamic fields of any name.  The different sides of the aquarium are marked "left", "right", "top," or "bottom".  We could poll this value and even know which side we are colliding with:
 
 
 ```cpp
@@ -422,7 +422,7 @@ Finally, we come to the choice made in our tutorial.  The aquarium bounds were s
 
 ```cpp
         %food.setCollisionGroups( "15" );
-````
+```
 
 Because only the aquarium bounds are in that group, we know that any callback to the `DriftBehavior` instance attached to our fish food *must* be the boundaries.  We used collision masks to do the selecting for us.  We can always add specificity later.
 
