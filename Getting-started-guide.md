@@ -33,7 +33,7 @@ If you wish to compare your work with the finished program created from this tut
 
 Click the link below to download
 
-[myT2DProject completed - zip file](http://www.s01l.com/MyT2DProject.zip)
+[myT2DProject completed - zip file](https://raw.github.com/wiki/GarageGames/Torque2D/Getting_Started_images/MyT2DProject.zip)
 
 # Table of Contents
 
@@ -129,7 +129,7 @@ The only module we need to create a T2D program is called **AppCore**; note that
 
 If you did everything correctly, your directory structure should match the following image 		
 
-![directory structure] (http://www.s01l.com/folderview.png "Your directory structure should look like this")
+![directory structure] (https://raw.github.com/wiki/GarageGames/Torque2D/Getting_Started_images/folderview.png "Your directory structure should look like this")
 
 Copy the following files from your T2D repository root directory to */MyT2DProject/*, depending on your OS
 > **All Platforms**
@@ -203,7 +203,7 @@ Every action from now on will occur in your MyT2DProject folder.
 
 Your directory structure should now look like this
 
-![directory structure] (http://www.s01l.com/folderview2.png "Your directory structure should look like this")
+![directory structure] (https://raw.github.com/wiki/GarageGames/Torque2D/Getting_Started_images/folderview2.png "Your directory structure should look like this")
 
 - Open up the module.taml file and type in the following.
 
@@ -256,7 +256,7 @@ Assets allow you, among other things, to package your game content in modules an
 
 Download the following image to your */scripts/assets/* folder
 
-![Spaceship Image] (http://www.s01l.com/ship4.png "Download this image to your /assets/ folder")
+![Spaceship Image] (https://raw.github.com/wiki/GarageGames/Torque2D/Getting_Started_images/ship4.png "Download this image to your /assets/ folder")
 
 - create a new text file called ship4.asset.taml
 
@@ -983,7 +983,7 @@ In */scripts/background.cs*, add in the following line
 
 The invisible walls are now bouncy! This will help our asteroids keep momentum and will also make our spaceship bounce back!
 
-![myT2DProject] (http://www.s01l.com/Screenshot.png "This is what your game should look like!")
+![myT2DProject] (https://raw.github.com/wiki/GarageGames/Torque2D/Getting_Started_images/Screenshot.png "This is what your game should look like!")
 
 # Chapter 12. Controls
 
@@ -1080,7 +1080,7 @@ myScene.pickpoint(%worldposition, %SceneGroupMask, %SceneLayerMask);
 
 By default, the pickpoint function will return results based on a SceneObject's size. You can tell pickpoint to return results based on CollisionShapes instead.
 
-![Collision vs. size] (http://www.s01l.com/Boundaries.png "Collision Shape vs. Sprite size")
+![Collision vs. size] (https://raw.github.com/wiki/GarageGames/Torque2D/Getting_Started_images/Boundaries.png "Collision Shape vs. Sprite size")
 
 Clicking the light blue area in the diagram above would return a valid object if "collision" was selected.
 
