@@ -11,17 +11,19 @@ There are several types of joints you can use :
 
 * [**FrictionJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#frictionjoint)
 
-* [**MotorJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#motorjoint)
-
-* [**PrismaticJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#prismaticjoint)
-
-* [**PulleyJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#pulleyjoint)
+* [**WeldJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#weldjoint)
 
 * [**RopeJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#ropejoint)
 
-* [**WeldJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#weldjoint)
-
 * [**WheelJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#wheeljoint)
+
+* [**PulleyJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#pulleyjoint)
+
+* [**TargetJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#targetjoint)
+
+* [**PrismaticJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#prismaticjoint)
+
+* [**MotorJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#motorjoint)
 
 * **RevoluteJoint** **Coming Soon!!!**
 
@@ -94,12 +96,19 @@ You will find all such additional functions listed under the appropriate joint t
 There are three Scene functions that can be used to query any Joint, regardless of its type.
 
 ```cpp
-Scene.getJointCount(); // Gets the number of joints which exist in the Scene.
-
-Scene.getJointType(%jointID); // This will return the type of joint of the selected %jointID. i.e. RevoluteJoint, DistanceJoint, etc.
-
-Scene.deleteJoint(%jointID); // Deletes the selected joint.
+Scene.getJointCount();
 ```
+* Gets the number of joints which exist in the Scene.
+
+```cpp
+Scene.getJointType(%jointID);
+```
+* This will return the type of joint of the selected %jointID. i.e. RevoluteJoint, DistanceJoint, etc.
+
+```cpp
+Scene.deleteJoint(%jointID);
+```
+* Deletes the selected joint.
 
 > Note that you will not be able to get a joint's jointID through its anchored objects. It is common practice to store the jointID in custom variables on the SceneObjects for later reference.
 
@@ -157,7 +166,7 @@ A distance joint will try to keep a minimal distance between two objects. If you
 ### Creation function
 
 ```cpp
-Scene.createDistanceJoint(%sceneobjectA, %sceneobjectB, %localAnchorA, %localAnchorB, distance, frequency, dampingratio, CollideConnected);
+Scene.createDistanceJoint(%sceneobjectA, %sceneobjectB, %localAnchorA, %localAnchorB, distance, frequency, Dampingratio, CollideConnected);
 ```
 
 > **distance** - The distance between both SceneObjects, defaults to the current distance between the SceneObjects.
@@ -168,7 +177,7 @@ Scene.createDistanceJoint(%sceneobjectA, %sceneobjectB, %localAnchorA, %localAnc
 > * The value is relative to the engine's physics update frequency, which by default is 60 hertz.
 > * A frequency of 1 will produce an effect as if both objects were tied with an elastic band.
 
-> **damping** - The amount of damping to apply to the spring's softness. Between 0 and 1, where 0 means no damping at all and 1 means total stiffness.
+> **Dampingratio** - The amount of damping to apply to the spring's softness. Between 0 and 1, where 0 means no damping at all and 1 means total stiffness.
 
 > **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to true.
 
@@ -256,7 +265,7 @@ The Weld Joint tries to restrict all motion between objects.
 ### Creation function
 
 ```cpp
-Scene.createWeldJoint(%sceneobjectA, %sceneobjectB, localanchorA, localanchorB, frequency, damping, CollideConnected);
+Scene.createWeldJoint(%sceneobjectA, %sceneobjectB, localanchorA, localanchorB, frequency, DampingRatio, CollideConnected);
 ```
 
 > **frequency** - The mass-spring-damper frequency in Hertz(Hz).
@@ -265,7 +274,7 @@ Scene.createWeldJoint(%sceneobjectA, %sceneobjectB, localanchorA, localanchorB, 
 > * The value is relative to the engine's physics update frequency, which by default is 60 hertz.
 > * A frequency of 1 will produce an effect as if both objects were tied with an elastic band.
 
-> **damping** - The amount of damping to apply to the spring's softness. Between 0 and 1, where 0 means no damping at all and 1 means total stiffness.
+> **DampingRatio** - The amount of damping to apply to the spring's softness. Between 0 and 1, where 0 means no damping at all and 1 means total stiffness.
 
 > **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to true.
 
@@ -277,7 +286,7 @@ Scene.setWeldJointFrequency(jointID, frequency);
 * Frequency is in Hertz
 
 ```cpp
-Scene.setWeldJointDampingRatio(jointID, dampingRatio);
+Scene.setWeldJointDampingRatio(jointID, DampingRatio);
 ```
 * DampingRatio is between 0 and 1
 
@@ -379,7 +388,7 @@ A pulley joint simulates an idealized pulley system. Look at the diagram below.
 
 ![A basic pulley joint](https://raw.github.com/wiki/GarageGames/Torque2D/Joints_Guide_images/pulleyjoint1.png)
 
-sceneobjectA is tied to worldGroundAnchorA and sceneObjectB is tied to worldGroundAnchorB.
+`sceneobjectA` is tied to `worldGroundAnchorA` and `sceneObjectB` is tied to `worldGroundAnchorB`.
 Both worldGroundAnchors are simply 'dummy' objects which will not be affected by outside forces : Only their positions matter.
 
 If you add `lengthA` and `lengthB`, you will get the total length of the 'rope'; the distance between worldGroundAnchors does not factor in the equation.
@@ -443,7 +452,7 @@ Scene.createTargetJoint(%sceneobjectA, worldTarget, MaxForce, UseCenterofMass, f
 > * The value is relative to the engine's physics update frequency, which by default is 60 hertz.
 > * A frequency of 1 will produce an effect as if both objects were tied with an elastic band.
 
-> **damping** - The amount of damping to apply to the spring's softness. Between 0 and 1, where 0 means no damping at all and 1 means total stiffness.
+> **DampingRatio** - The amount of damping to apply to the spring's softness. Between 0 and 1, where 0 means no damping at all and 1 means total stiffness.
 
 > **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to true.
 
@@ -460,7 +469,7 @@ Scene.setTargetJointFrequency(jointID, frequency);
 * Frequency is in Hertz
 
 ```cpp
-Scene.setTargetJointDampingRatio(jointID, dampingRatio);
+Scene.setTargetJointDampingRatio(jointID, DampingRatio);
 ```
 * DampingRatio is between 0 and 1
 
