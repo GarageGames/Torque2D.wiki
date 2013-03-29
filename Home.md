@@ -42,6 +42,7 @@ In addition to GitHub we also have our own ZIP package that combines the Torque 
     * [Particle Asset _(TBD)_](wiki/ParticleAsset-Guide)
 * [TAML](wiki/Taml-Guide)
 * [Physics](wiki/Physics-Guide)
+	* [Joints Guide](wiki/Joints-Guide)
 * [Scene _(Coming Soon)_](wiki/Scene-Guide)
     * [Scene Objects _(Coming Soon)_](wiki/Scene-Object-Guide)
 * [Input _(TBD)_](wiki/Input-Guide)
