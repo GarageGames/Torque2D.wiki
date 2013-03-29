@@ -42,7 +42,7 @@ You can create and destroy joints to your heart's content during the course of t
 
 >Bear in mind that trying to anchor a rapidly moving object to a joint might produce some unexpected behavior and even (rarely) crash the engine. It is wise to either slow down or completely stop the linear and angular velocity of an object before anchoring a joint to it.
 
-You can create a joint using the corresponding creation function listed in the section [Types of Joints]((https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#types-oj-joints).
+You can create a joint using the corresponding creation function listed in the section [Types of Joints](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#chapter-3-types-of-joints).
 
 As an example, we will use one of the most common forms of a joint of type `RevoluteJoint`.
 
@@ -189,7 +189,7 @@ Scene.setDistanceJointLength(%jointID, Length);
 ```
 * Length is in World Units
 
--------------------------------
+-
 
 ```cpp
 Scene.getDistanceJointDampingRatio(%jointID);
@@ -236,7 +236,8 @@ Scene.setFrictionJointMaxTorque(jointID, MaxTorque);
 ```
 * MaxTorque is expressed in [Newton-metres](http://en.wikipedia.org/wiki/Newton_metre)
 
------------------------------------
+-
+
 ```cpp
 Scene.getFrictionJointMaxForce(jointID);
 ```
@@ -280,7 +281,7 @@ Scene.setWeldJointDampingRatio(jointID, dampingRatio);
 ```
 * DampingRatio is between 0 and 1
 
-------------------------------------
+-
 
 ```cpp
 Scene.getWeldJointFrequency(jointID);
@@ -354,7 +355,7 @@ Scene.setWheelJointDampingRatio(jointID, dampingRatio);
 ```
 * DampingRatio is between 0 and 1
 
----------------------------
+-
 
 ```cpp
 Scene.getWheelJointMotor();
@@ -463,7 +464,7 @@ Scene.setTargetJointDampingRatio(jointID, dampingRatio);
 ```
 * DampingRatio is between 0 and 1
 
-------------------------------------------------
+-
 
 ```cpp
 Scene.getTargetJointTarget(jointID);
@@ -571,7 +572,7 @@ setMotorJointMaxTorque(jointID, MaxTorque);
 ```
 * MaxTorque determines the maximum rotational force that the motor applies to the joint
 
---------------------------
+-
 
 ```cpp
 getMotorJointLinearOffset(jointID);
