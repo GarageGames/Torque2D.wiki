@@ -7,25 +7,25 @@ It is strongly recommended that you read the [Physics Guide](https://github.com/
 
 There are several types of joints you can use :
 
-[**DistanceJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#distancejoints)
+* [**DistanceJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#distancejoint)
 
-[**FrictionJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#frictionjoints)
+* [**FrictionJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#frictionjoint)
 
-[**MotorJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#motorjoints)
+* [**MotorJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#motorjoint)
 
-[**PrismaticJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#prismaticjoints)
+* [**PrismaticJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#prismaticjoint)
 
-[**PulleyJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#pulleyjoints)
+* [**PulleyJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#pulleyjoint)
 
-[**RopeJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#ropejoints)
+* [**RopeJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#ropejoint)
 
-[**WeldJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#weldjoints)
+* [**WeldJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#weldjoint)
 
-[**WheelJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#wheeljoints)
+* [**WheelJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#wheeljoint)
 
-[**RevoluteJoint**] **Coming Soon!!!**
+* **RevoluteJoint** **Coming Soon!!!**
 
-**GearJoint **(currently unimplemented)**
+* **GearJoint **(currently unimplemented)**
 
 > **Take note that not all joint-related functions were exposed to script. This guide focuses solely on the script side of things.
 If you need any of the unbinded functions in your program, you will have to create the appropriate ConsoleMethod by basing yourself on the contents of file [Scene_Scriptbinding.h](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/scene/Scene_ScriptBinding.h).
@@ -33,10 +33,10 @@ If you need any of the unbinded functions in your program, you will have to crea
 The information contained in Chapters 1 and 2 will apply to every type of joint unless otherwise specified. It is recommended that you read these chapters sequentially before looking at the distinct joint types in Chapter 3.
 
 # Chapter 1. Manipulating joints
-----------------
+
 
 ## Creating a Joint
--------------
+
 
 You can create and destroy joints to your heart's content during the course of the simulation.
 
@@ -65,7 +65,6 @@ While a typical Sceneobject's ID might be something like **1455**, a Joint ID wi
 The first joint created in the scene will have Joint ID 1, the second one Joint ID 2, and so on.
 
 ## Destroying a Joint
-------------------
 
 Destroying a joint only deletes the joint itself; the objects that were linked by the joint will still exist.
 
@@ -76,8 +75,8 @@ As opposed to the joint creation functions, all joints can be destroyed using th
 Scene.deleteJoint(jointID);
 ```
 
+
 ## Manipulating a Joint
---------------------
 
 You will have very little control over the joint's behavior during its existence.
 
@@ -91,7 +90,6 @@ All functions that allow you to modify or query the joint's properties exist in 
 You will find all such additional functions listed under the appropriate joint type in section 3.
 
 ## Common Joint functions
------------
 
 There are three Scene functions that can be used to query any Joint, regardless of its type.
 
@@ -106,10 +104,10 @@ Scene.deleteJoint(%jointID); // Deletes the selected joint.
 > Note that you will not be able to get a joint's jointID through its anchored objects. It is common practice to store the jointID in custom variables on the SceneObjects for later reference.
 
 # Chapter 2. Advanced concepts
-----------------
+
 
 ## Scene Ground Object
--------------------
+
 
 Most of the time you will use joints to connect 2 objects together but you have the option of omitting one of these objects, in which case the defined object will be anchored to the **Scene Ground Object**.
 
@@ -126,7 +124,6 @@ Scene.createRevoluteJoint(sceneobjectA, localAnchorA, "", "0 0", parameter1, %pa
 ```
 
 ## About Anchor Points
-------------
 
 In most situations, you will want to set the joint's anchor points to the center of the sceneobjects linked by the joint.
 
@@ -136,14 +133,15 @@ The anchor points are always specified in **local coordinates**, meaning that 0,
 A local position of "5 0" would be located 5 units to the right of the current sceneobject.
 A local position of "-5 0" would be located 5 units to the left of the current sceneobject.
 
-[Local coordinates vs World coordinates](https://raw.github.com/wiki/GarageGames/Torque2D/Joints_Guide_images/localvsworld.png)
+In comparison, a world point in **world coordinates** of "5 0" would be located 5 units to the right of the center of the scene.
+
+![Local coordinates vs World coordinates](https://raw.github.com/wiki/GarageGames/Torque2D/Joints_Guide_images/localvsworld.png)
 
 Be aware that joint types will sometimes modify the current position of the sceneobjects upon creation, which will lead to unexpected behavior if you are not careful.
 
 For example, a DistanceJoint's main function is to keep a specific distance between 2 sceneobjects. When first created, it will thus move sceneobjectB to be at the specified distance from sceneobjectA.
 
 ## Applying Forces
-------------
 
 When applying linear and angular velocity to sceneobjects which are anchored by a joint, always keep in mind that the joint will constrain the allowed movement of these objects!
 
@@ -378,7 +376,7 @@ Scene.getWheelJointDampingRatio(jointID);
 
 A pulley joint simulates an idealized pulley system. Look at the diagram below.
 
-[A basic pulley joint](https://raw.github.com/wiki/GarageGames/Torque2D/Joints_Guide_images/pulleyjoint1.png)
+![A basic pulley joint](https://raw.github.com/wiki/GarageGames/Torque2D/Joints_Guide_images/pulleyjoint1.png)
 
 sceneobjectA is tied to worldGroundAnchorA and sceneObjectB is tied to worldGroundAnchorB.
 Both worldGroundAnchors are simply 'dummy' objects which will not be affected by outside forces : Only their positions matter.
