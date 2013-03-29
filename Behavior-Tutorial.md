@@ -500,9 +500,9 @@ Congratulations!  You just created your first scene object with more than one be
     {
         %template = new BehaviorTemplate(LifeTimerBehavior);
 
-        %template.friendlyName = "Drift Down";
-        %template.behaviorType = "Movement";
-        %template.description  = "Drift Down.  Provide a Recycle Feature";
+        %template.friendlyName = "Lifetime with Burn";
+        %template.behaviorType = "Life";
+        %template.description  = "Slowly lose hit points.  Allow replinishing of hit points.";
 
         %template.addBehaviorField(burnRate, "milliseconds between timer-based point loss", int, 1000);
         %template.addBehaviorField(burnPoints, "points of life lost per period", float, 5.0);
@@ -532,7 +532,7 @@ Congratulations!  You just created your first scene object with more than one be
 
         if(%this.life <= 30)
         {
-             %this.dead();
+             %this.die();
         }
         else
         {
@@ -541,7 +541,7 @@ Congratulations!  You just created your first scene object with more than one be
     }
 ```
 
-Here we added a new `BehaviorTemplate`, an initialize function (`onBehaviorAdd`) and a method called `modifyLife`. The `%dmg` value will actually represent either damage or life gained. If we want to add life we pass a positive value, and if we want to subtract life we pass a negative value. We don't want hit points to go above 100, so we check to see if this new life value is greater than 100, if so, we set it to 100. If our fish has 30 life or less, then it is dead and we call the `dead` function (this is a function we need to add). If the fish's life isn't zero, then it is still alive and we need to update its size, so we call `updateLifeSize` (this is also a function we need to create). Now, let’s create our `updateLifeSize` function. So add this after `ourmodifyLife` function.
+Here we added a new `BehaviorTemplate`, an initialize function (`onBehaviorAdd`) and a method called `modifyLife`. The `%dmg` value will actually represent either damage or life gained. If we want to add life we pass a positive value, and if we want to subtract life we pass a negative value. We don't want hit points to go above 100, so we check to see if this new life value is greater than 100, if so, we set it to 100. If our fish has 30 life or less, then it is should be dead and we call the `die` function (this is a function we need to add). If the fish's life isn't zero, then it is still alive and we need to update its size, so we call `updateLifeSize` (this is also a function we need to create). Now, let’s create our `updateLifeSize` function. So add this after our `modifyLife` function.
 
 ```cpp
     In lifeTimer.cs
@@ -557,12 +557,12 @@ Here we added a new `BehaviorTemplate`, an initialize function (`onBehaviorAdd`)
     }
 ```
 
-First we create a local variable called `%sizeRatio`. We original saved our size as a base, and kept it in `%this.normalWidth` and `%this.normalHeight`.  What we do here is get a percentage difference fom 100 hit points and then resize to some portion of our original size.  And now the `dead` function:
+First we create a local variable called `%sizeRatio`. We original saved our size as a base, and kept it in `%this.normalWidth` and `%this.normalHeight`.  What we do here is get a percentage difference from 100 hit points and then resize to some portion of our original size.  And now the `die` function:
 
 ```cpp
     In lifeTimer.cs
     
-    function LifeTimerBehavior::dead(%this)
+    function LifeTimerBehavior::die(%this)
     {
         %this.owner.setFlipY(true);
         %this.owner.setLinearVelocityX(0);
@@ -578,7 +578,7 @@ As a visual of our fish's death, we flip its Y direction so it is upside-down. W
     
     function LifeTimerBehavior::lowerLife(%this)
     {
-        %this.modifyLife(%this.burnPoints);
+        %this.modifyLife(-%this.burnPoints);
 
         if(! %this.dead)
         {
@@ -599,12 +599,12 @@ If you start up the engine, you will see your fish withering away.  You can try 
 
 But you may have noticed a bug in your last run.  After the fish dies, you can still move it around with your keyboard.  As a matter of fact, you can stop the seahorse’s movement toward the top of the screen because any control key will reset the direction of the seahorse.
 
-To fix this, you are about to do your first cross-behavior callback.  Movement is controlled by `ShooterControlsBehavior` but death is controlled by `LifeTimerBehavior`.  Not a problem.  First, add the following line to the end of your `LifetimerBehavior::dead` method in context:
+To fix this, you are about to do your first cross-behavior callback.  Movement is controlled by `ShooterControlsBehavior` but death is controlled by `LifeTimerBehavior`.  Not a problem.  First, add the following line to the end of your `LifetimerBehavior::die` method in context:
 
 ```cpp
     In LifetimerBehavior.cs
     
-    function LifeTimerBehavior::dead(%this)
+    function LifeTimerBehavior::die(%this)
     {
         ...
         %this.dead = true;
@@ -619,7 +619,7 @@ Go to your `ShooterControlsBehavior` and add the following method
 ```cpp
     In ShooterControlsBehavior
     
-    function ShooterControlsBehavior::blockConrols(%this)
+    function ShooterControlsBehavior::blockControls(%this)
     {
         %this.override = true;
     }
@@ -641,11 +641,13 @@ Also add the following lines to the beginning of updateMovement in the same file
 
 Run your game again.  This time your fish should be uncontrollable once he has died.  You just sent a function call to the `owner` which in turn allows any or many of the behaviors to respond.  In our case `ShooterControlsBehavior` responded.
 
-Technically, we have seen behaviors run for their owners before.  This is what `onCollision` has been doing.  This time, it was our own user-defined function that we called from one behavior and responded to in another.
+> This is not the first time we have seen a behavior do its magic.  Remember `onCollision`?  Torque sends `onCollision` calls directly to the scene objects that have collided.  But it was the behavior, attached to the scene object, that handled the `onCollision` call.
+
+> There is a subtle difference this time, however.  Whereas `onCollision` is a *built-in*, or *engine*, function, we have just sent our fish a *custom* script function `blockControls`.  It still works!
 
 ### Finally.  Feeding the Fish!
 
-It’s hard to watch that little seahorse die over and over on each test.  Let’s get him fed.  What we need is a way to know when the fish comes in contact with the fish food.  And when it does, to get some sustenance from the food.  This should also gobble away the food and start a new piece, which we know we can do with the `DriftBehavior::recycle` function.
+It’s hard to watch that little seahorse die over and over on each test.  Let’s get him fed.  What we need is a way to know when the fish comes in contact with the fish food.  And when it does, to get some sustenance from the food.  Finally, once the food is "eaten" it should be deleted from the scene.  To keep the game fun, we will create a new piece of food when the current one is eaten, which we know we can do with the `DriftBehavior::recycle` function.
 
 For this experiment, we’ll put the nutritional value of the food directly in the food.  Open your `DeadlyReef/main.cs` file and go to the `DeadlyReef::spawnFishFood` method.  Add the following lines near the end
 
@@ -716,7 +718,7 @@ Now go to `DeadlyReef/behaviors/movement` and add the code below to a new script
     {
         %template = new BehaviorTemplate(MeanderBehavior);
     
-        %template.friendlyName = "Drift Down";
+        %template.friendlyName = "Meander";
         %template.behaviorType = "Movement";
         %template.description  = "Meander from left to right.  Provide a Recycle Feature";
     
@@ -775,7 +777,7 @@ Now go to `DeadlyReef/behaviors/movement` and add the code below to a new script
 
 We wont' go into as much detail studying the code this time.  It has similarities to our other behaviors.  Upon being added to a scene object, this behavior begins its owner wandering left or right.  The onCollision has double duty as well.  If it hits an `AquariumBoundary` it reverses, and if it hits a `FishFoodClass` it gobbles it up.  (It doesn't bother to check the nutrition.)
 
-We just need the new fish.  So go into DeadlyReef/main.cs and add the following code in context:
+We just need the new fish.  So go into DeadlyReef/main.cs and add the following spawnEnemyFish loop after the spawnFishFood loop (the latter will already be there):
 
 ```cpp
     In DeadlyReef/main.cs
