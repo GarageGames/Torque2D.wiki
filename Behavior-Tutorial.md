@@ -28,11 +28,11 @@ Before embarking on this tutorial, you should have obtained the engine, learned 
 
 Our first step is to create a new project. We are going to start with a *template* – a pre-planned structure that follows best practices.  This is merely to save a little time creating and naming directories.  We’ll still need to bring in modules and add our own code to make it all work.
 
-Go to your original Torque2D project directory and then into the folder `templates`.  Within that folder there is a tutorial starter project `fishTutorialBase`.
+Go to your original Torque2D project directory and then into the folder `tutorials`.  Within that folder there is a tutorial starter project `fishTutorialBase`.
 
 ![tutorial base in finder](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/tutorials.png)
 
-Make a copy of this starter template to any place you’d like to keep your project -- somewhere you can start a new project and almost certainly *not* in the `templates` directory itself.  Before any changes, you should have the following setup:
+Make a copy of this starter template to any place you’d like to keep your project -- somewhere you can start a new project and almost certainly *not* in the `tutorials` directory itself.  Before any changes, you should have the following setup:
 
 ![tutorial base in finder](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/fish tutorial raw.png)
 
