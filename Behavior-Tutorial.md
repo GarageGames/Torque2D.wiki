@@ -1,5 +1,3 @@
-* This is a work in progress!  It requires the development branch as of Mar 19, 2013.
-
 ## Overview
 
 This tutorial will take you through the creation of `Behaviors`.  In the process, we will discuss many other bits and pieces of the engine.  We’ll make a basic game of survival, where you will control a fish that needs to be fed to stay alive.
