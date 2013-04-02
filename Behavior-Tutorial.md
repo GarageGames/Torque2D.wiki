@@ -276,8 +276,6 @@ Always going for the quickest visually rewarding test, we’ll put the food scen
             size = "3 3";
             SceneLayer = "15";
             SceneGroup = "10";
-            minSpeed = "5";
-            maxSpeed = "15";
             CollisionCallback = true;
         };
     
