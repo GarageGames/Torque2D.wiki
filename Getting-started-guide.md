@@ -24,7 +24,7 @@ You can find the wiki here : https://github.com/GarageGames/Torque2D/wiki
 - While TorqueScript can be edited with any Text Editor (Notepad++ comes to mind), we strongly suggest checking out Torsion http://www.garagegames.com/products/torsion. If you are serious about developing with T2D or T3D, Torsion is the way to go! Give it a go, the trial version will last you 30 days.
 
 
-### **The Schema File
+### **The Schema File**
 
 As Torque2D does not yet have editors, most of your work will be done by manually typing in code. As we are all humans and prone to make mistakes, Torque2D offers an easy way to ensure that your asset files are valid before runtime.
 
@@ -205,13 +205,8 @@ The last line we will look at loads all modules belonging to the group *gameBase
 
 	ModuleDatabase.loadGroup("gameBase");
 
-> **ModuleDatabase.loadGroup** allows us to load all modules belonging to the group gameBase.
-> To specify a group to be used with **ModuleDatabase.loadGroup("groupName");**, you would simply add the following line to your module.taml file
-```xml
-Group="groupName"
-```
-
-> **ModuleDatabase.loadExplicit** allows us to load one module specifically.
+> * **ModuleDatabase.loadGroup** allows us to load all modules belonging to the group gameBase.
+> * **ModuleDatabase.loadExplicit** allows us to load one module specifically.
 
 As we will only create and use one module besides AppCore, we will change this behavior to load a single module.
 
@@ -1096,7 +1091,7 @@ With our current setup, the SceneWindow object (mySceneWindow) will receive all 
 
 In previous versions of Torque2D, you would have added input logic in a function like this : 
 ```cpp
-**mySceneWindow::onTouchDown(%this, %touchId, %worldposition)
+mySceneWindow::onTouchDown(%this, %touchId, %worldposition)
 ```
 
 Adding functions to deal with input to the SceneWindow's script file can be cumbersome and would make for a bloated and confusing file.
@@ -1136,7 +1131,7 @@ InputManager.delete();
 The advantage of the input listener might not be obvious at first but will get clearer once your program grows more complex.
 
 > You can have several input listeners active at the same time but **each one will receive all input events from the scenewindow**.
-This means that if you had 2 input listener objects active simultaneously, both **InputManager1::onTouchDown** and **InputManager2::onTouchDown** would be called!
+This means that if you had 2 input listener objects active simultaneously, both *InputManager1::onTouchDown* and *InputManager2::onTouchDown* would be called!
 While this **can** be a useful technique, this is definitely a more advanced topic and will not be covered in this guide.
 
 To disable an inputlistener, you simply call removeInputListener :
@@ -1196,6 +1191,7 @@ myScene.pickpoint(%worldposition, %SceneGroupMask, %SceneLayerMask);
 By default, the pickpoint function will return results based on a SceneObject's OOBB. You can tell pickpoint to return results based on AABB or CollisionShapes instead.
 
 > **OOBB** means Object-Oriented Bounding Box -> a box surrounding the object which rotates as the object rotates
+
 > **AABB** means Axis-Aligned Bounding Box -> a box surrounding the object which will not rotate with the object
 > * See the PickingToy example in the Sandbox for an interactive example of different picking modes
 
@@ -1519,6 +1515,8 @@ The first step should be to modify this example project to your tastes.
 How would you like the spaceship to maneuver? Maybe you'd like different behavior for the onTouchDown function? What about enemies? 
 
 With the knowledge you have gained in this guide and the varied toys offered in the Sandbox, you have in your hands the perfect playground to try out your ideas and to learn the ins and outs of Torque 2D and game development.
+
+### What's next?
 
 After this, we strongly suggest reading through the excellent [Behavior Tutorial](Behavior-Tutorial).
 The Behavior Tutorial will show you how to use Behaviors in your game and is the perfect follow-up to the Getting Started guide.
