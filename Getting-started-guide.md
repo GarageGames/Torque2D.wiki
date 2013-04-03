@@ -4,7 +4,7 @@ This guide is meant for beginners. We will cover basic TorqueScript techniques a
 
 By the end of this guide, you will have created a functional but simple game and you should be familiar with all of the important Torque2D systems.
 
-> **Please note that this guide is based on the master branch of the Torque 2D MIT engine. The development branch is updated frequently and might contain new functionality which might make the code of this current guide generate errors.**
+> **Please note that this guide is based on the master branch of the Torque 2D MIT engine as of **27/03/13**. The development branch is updated frequently and might contain new functionality which might make the code of this current guide generate errors.**
 
 - This guide will **NOT** go over the specifics of working with the source code and the different compilers.
 - This guide will **NOT** explain every possible use of each system. 
@@ -23,9 +23,35 @@ You can find the wiki here : https://github.com/GarageGames/Torque2D/wiki
 
 - While TorqueScript can be edited with any Text Editor (Notepad++ comes to mind), we strongly suggest checking out Torsion http://www.garagegames.com/products/torsion. If you are serious about developing with T2D or T3D, Torsion is the way to go! Give it a go, the trial version will last you 30 days.
 
+
+### **The Schema File
+
+As Torque2D does not yet have editors, most of your work will be done by manually typing in code. As we are all humans and prone to make mistakes, Torque2D offers an easy way to ensure that your asset files are valid before runtime.
+
+The goal is to create a schema file which can be used by any .XML editor to validate your input when you are editing and creating .taml files.
+
+In any Torque2D project, type in the following lines in your root *main.cs* file :
+
+```cpp
+$pref::T2D::TAMLSchema = "Torque2d.xsd";
+GenerateTamlSchema();
+quit();
+```
+
+Run the project once. Remove the lines you've just added.
+
+You should find a file called Torque2d.xsd in your project's root directory.
+
+Using your favorite XML editor (Visual studio, Appcode, etc.), you can now use the .xsd schema file to enable Auto-completion, making it incredibly easier to create assets from scratch without having to memorize every last detail of each asset's format.
+
+We strongly suggest watching the following video for a detailed explanation of the process as well as concrete examples 
+* [Asset Tutorial Video - Part One](http://youtu.be/3Q6H0PVR68I)
+
 ### **Completed Project .ZIP**
 
 If you wish to compare your work with the finished program created from this tutorial, you can grab the zipped project folder below.
+
+As an added bonus, we have included an already-generated Schema file for you to use with the XML editor of your choice.
 
 > **Note that you will have to provide the .exe or .app file to run the program, simply place Torque2D.exe/.app in a folder of your choice and extract the contents of the zip archive into the same folder.**
 
@@ -69,16 +95,16 @@ Click the link below to download
 
 There are two ways of working with T2D, the easy way and the **git** way, also known as the right way.
 
-Torque 2d is a collaborative effort; we've given you the opportunity to help make the engine of your dreams a reality. 
+Torque 2d is a collaborative effort; we've given you the opportunity to help us make the engine of your dreams a reality. 
 
 As such, learning git will allow you to keep up to date with the latest changes to the engine as well as provide you with the means of contributing back to the project.
-As an added bonus, git is also a great way to work on code in a non-destructive way.
+As an added bonus, git is also a great way to work on code in a non-destructive and organized way.
 
 ### - The Easy way -
 
 Simply click [here](https://github.com/GarageGames/Torque2D/archive/master.zip) to get the latest master branch in .zip format.
 
-Unzip the repository to the location of your choice and skip to section II of this document.
+Unzip the repository to the location of your choice and skip to [Chapter 2](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-2-compiling-the-engine) of this document.
 
 ### - The git way -
 
@@ -110,6 +136,13 @@ Simply navigate to *T2D\engine\compilers* and load up the solution file for your
 
 * Compile the Debug version if you want the engine to provide some additional information as it runs as well as the possibility to step through code using breakpoints.
 
+> If you want to run the executable in either Release or Debug mode in Visual Studio 2010 or 2012, you will have to manually set  
+the **Working Directory** to where the .exe actually is. You can find this option under
+> - Project
+  - - Properties
+  - Configuration Properties
+  - - Debugging
+  
 Note that the Debug version will run much slower than the Release version, especially when it comes to physics.
 
 Compiling either version will create the appropriate executable file in your T2D directory.
@@ -168,11 +201,15 @@ Navigate to your solution's *T2D/engine/source/graphics/colors.cc*
 
 You will find all the stock color names in this file as well as they RGBA values.
 
-The last line we will look at loads all modules belonging to the group gameBase :
+The last line we will look at loads all modules belonging to the group *gameBase* :
 
 	ModuleDatabase.loadGroup("gameBase");
 
 > **ModuleDatabase.loadGroup** allows us to load all modules belonging to the group gameBase.
+> To specify a group to be used with **ModuleDatabase.loadGroup("groupName");**, you would simply add the following line to your module.taml file
+```xml
+Group="groupName"
+```
 
 > **ModuleDatabase.loadExplicit** allows us to load one module specifically.
 
@@ -247,6 +284,7 @@ If you notice, nothing here is magic; everything is as we have specified in the 
 # Chapter 5. Creating and utilizing Assets
 
 * [Asset Guide](Asset-Manager-Guide)
+* [Asset Tutorial Videos](https://www.youtube.com/user/Torque2D)
 
 Assets are one of the most important aspects of T2D. The Asset system is incredibly powerful yet deceptively simple to use.
 
@@ -328,6 +366,7 @@ A tiny little spaceship might not be enough to build a game, though. Luckily, we
 ```
 
 >*Dependencies* specifies what modules are needed by the current one to work properly. This line states that we need version 1 of the module named ToyAssets.
+Note that this means that the module is automatically loaded when myModule is initially loaded, allowing you to avoid having to call **ModuleDatabase.LoadExplicit("ToyAssets");**
 
 We are now able to use **any** asset contained in ToyAssets by using the following nomenclature :
 ```cpp
@@ -389,7 +428,7 @@ First, a little big of disambiguation is required.
 
 >A *Scenewindow* is the Gui Control that allows you to render a *Scene* to the screen.
 
->It is important to understand that a *SceneWindow* is nothing more than a Gui Control; Resizing a *SceneWindow* will only resize the Gui Control itself, it will not change the game's resolution or window size.
+>It is important to understand that a *SceneWindow* is nothing more than a Gui Control; Resizing a *SceneWindow* will only resize the Gui Control itself, it will not change the game's resolution or window size. Most importantly, whatever happens to the SceneWindow does not affect the Scene in any way.
 
 >You can have multiple *SceneWindows* in a single project, as demonstrated in the Sandbox's MultiWindowToy that ships with T2D.
 
@@ -466,7 +505,7 @@ To do so, open up */myModule/main.cs.*
 	
 This makes the engine load the specified file when we first load the module and allows us to use the functions defined within it.
 
-Since we will want to display the Scenewindow when the game starts, add the following line right after the exec command :
+Since we will want to display the Scenewindow when the game starts, add the following line right after the exec commands :
 
 ```cpp
 	createSceneWindow();
@@ -605,7 +644,7 @@ Here are some of the basic properties shared by all SceneObjects
 By itself, a SceneObject does not have rendering capabilities, i.e. it is invisible!
 You will rarely create SceneObjects directly except if you need an invisible physical object.
 
-Most toys in the Sandbox project create bare-bones SceneObjects to act as barriers delimiting the game world.
+Most toys in the Sandbox project create invisible SceneObjects to act as barriers delimiting the game world.
 Since they have collision capabilities, other objects will bounce off of these 'invisible walls'.
 
 The following classes are all derived from SceneObject; This means that they all share the functionality provided by a SceneObject, while adding their own specialized functionality.
@@ -620,13 +659,27 @@ The following classes are all derived from SceneObject; This means that they all
 
 Remember that Positioning, sizing and collision handling will be the same for every object derived from SceneObject.
 
+> Note that you can choose to toggle debug information on and off for specific objects instead of displaying debug information for the entire Scene at once.
+```cpp
+mySceneobject.setDebugOn("aabb");
+mySceneobject.setDebugOff("aabb");
+```
+
 # Chapter 10. Creating and manipulating Sprites
 
 We will create three main objects in this project.
 
 - A background
+
+![Background](https://raw.github.com/wiki/GarageGames/Torque2D/Getting_Started_images/skyBackground.png)
+
 - A spaceship
+
+![SpaceShip](https://raw.github.com/wiki/GarageGames/Torque2D/Getting_Started_images/ship4.png)
+
 - Some asteroids
+
+![Asteroids](https://raw.github.com/wiki/GarageGames/Torque2D/Getting_Started_images/asteroids.png)
 
 As such, create the files background.cs, spaceship.cs and asteroids.cs in *myModule/scripts/*.
 
@@ -860,6 +913,8 @@ The %spaceship.setCollisionCallback function tells the engine to only call the o
 
 Since we have assigned the name  **PlayerShip** to the spaceship when creating it, we can use that name to have functions that will be specific to PlayerShip and not to other objects.
 
+> Functions starting with **PlayerShip::** exist in PlayerShip's **namespace**. You might come across this term often during your time with T2D.
+
 In */scripts/spaceship.cs*, add the following function at the end of the file
 
 ```cpp
@@ -890,6 +945,9 @@ Let's walk through the logic and write the function accordingly.
 > We can do this by checking if %sceneobject belongs to SceneGroup 20. Look back at the *scripts/asteroids.cs* file; all asteroids are set to be in SceneGroup 20.
 
 - Once we know that we have collided with an Asteroid, we want an explosion!
+
+![KaBoom](https://raw.github.com/wiki/GarageGames/Torque2D/Getting_Started_images/Impact_Explosion.png)
+
 
 > We can create a Particle Effect to play at the location where the collision occurred. We can use the *impactExplosion* Particle effect from ToyAssets for this.
 
@@ -933,6 +991,8 @@ function PlayerShip::onCollision(%this, %sceneobject, %collisiondetails)
 }
 ```
 If you run the game now, you will see how ridiculously easy it was to implement our idea.
+
+> Don't worry about having to delete the explosion object. Its particle Effect mode is set to **KILL**, which automatically deletes the emitter once the effect is done playing.
 
 The asteroids could behave better, though. Let's modify their creation function.
 
@@ -1019,7 +1079,7 @@ all of the above functions take two parameters,
 
 > %touchID will be useful to track multi-touch input, as demonstrated in the Sandbox module's manipulation scripts.
 
-First, our SceneWindow object's profile must be modified to accommodate input.
+First, our SceneWindow object's Gui profile must be modified to accommodate input.
 
 In *myModule/gui/guiprofiles.cs*, change the GuiDefaultProfile declaration to the following
 ```cpp
@@ -1030,6 +1090,61 @@ Modal = true;
 ```
 > The way the GuiSystem is set up, it will only execute input callbacks if a GuiControl has properties **Active** and **Modal** set to **true**.
 
+### Input Listener Objects
+
+With our current setup, the SceneWindow object (mySceneWindow) will receive all input events.
+
+In previous versions of Torque2D, you would have added input logic in a function like this : 
+```cpp
+**mySceneWindow::onTouchDown(%this, %touchId, %worldposition)
+```
+
+Adding functions to deal with input to the SceneWindow's script file can be cumbersome and would make for a bloated and confusing file.
+
+> Note that this functionality is still present in the engine and supported should you desire to use it.
+
+An input listener is an object which will receive all input origianlly received by the SceneWindow.
+This allows us to approach input handling in a clean and modular way.
+
+In order to keep our program clean, we will create a new file under *myModule/scripts/* called *controls.cs*.
+
+In *myModule/main.cs*, don't forget to tell the engine to load our new file by adding the following line after the other *exec's*
+
+```cpp
+exec("./scripts/controls.cs");
+```
+
+Add the following code to the end of the function *myModule::create*
+
+```cpp
+new ScriptObject(InputManager);
+mySceneWindow.addInputListener(InputManager);
+```
+
+This creates a new object type, a *ScriptObject*, named InputManager.
+The second line adds it as an inputListener on mySceneWindow.
+
+> ScriptObjects can be used for just about anything related to game logic. They are **NOT** derived from SceneObjects and thus do not exist in the Scene.
+
+Since these objects do not exist in the scene, it is very important to keep track of them by using Names or by placing them into Simsets for easy reference.
+
+In function *myModule::destroy*, add the following line to make sure the object gets destroyed when we exit the game.
+```cpp
+InputManager.delete();
+```
+
+The advantage of the input listener might not be obvious at first but will get clearer once your program grows more complex.
+
+> You can have several input listeners active at the same time but **each one will receive all input events from the scenewindow**.
+This means that if you had 2 input listener objects active simultaneously, both **InputManager1::onTouchDown** and **InputManager2::onTouchDown** would be called!
+While this **can** be a useful technique, this is definitely a more advanced topic and will not be covered in this guide.
+
+To disable an inputlistener, you simply call removeInputListener :
+
+```cpp
+mySceneWindow.removeInputListener(InputManager);
+```
+
 ### Picking objects from your scene
 
 We will use onTouchDown's %worldposition to determine the coordinates of our click/touch using the function *myScene.pickpoint*.
@@ -1038,12 +1153,12 @@ We will use onTouchDown's %worldposition to determine the coordinates of our cli
 
 If one of the objects in this list belongs to SceneGroup 20, we will delete it. As you may remember from our Collision code, only Asteroids belong to SceneGroup 20.
 
-We will keep this section light and clean but you could easily use the code from **PlayerShip::onCollision** to add an explosion and spawn a new asteroid.
+As you remember, our *InputManager* object will be the one who receives all the input events instead of our SceneWindow.
 
-In *myModule/scripts/scenewindow.cs*, add the callback function
+In *myModule/scripts/controls.cs*, add the callback function
 
 ```cpp
-function mySceneWindow::onTouchDown(%this, %touchId, %worldposition)
+function InputManager::onTouchDown(%this, %touchId, %worldposition)
 {    
 
 //We assign the list of objects that were hit to variable %picked
@@ -1078,27 +1193,17 @@ The myScene.pickpoint() function will return all objects in the *Scene* that wer
 myScene.pickpoint(%worldposition, %SceneGroupMask, %SceneLayerMask);
 ```
 
-By default, the pickpoint function will return results based on a SceneObject's size. You can tell pickpoint to return results based on CollisionShapes instead.
+By default, the pickpoint function will return results based on a SceneObject's OOBB. You can tell pickpoint to return results based on AABB or CollisionShapes instead.
 
-![Collision vs. size] (https://raw.github.com/wiki/GarageGames/Torque2D/Getting_Started_images/Boundaries.png "Collision Shape vs. Sprite size")
+> **OOBB** means Object-Oriented Bounding Box -> a box surrounding the object which rotates as the object rotates
+> **AABB** means Axis-Aligned Bounding Box -> a box surrounding the object which will not rotate with the object
+> * See the PickingToy example in the Sandbox for an interactive example of different picking modes
 
-Clicking the light blue area in the diagram above would return a valid object if "collision" was selected.
-
-```cpp
-myScene.pickpoint(%worldposition, %SceneGroupMask, %SceneLayerMask, "collision");
-```
-
-Clicking anywhere within the square frame would return a valid object if "size" was selected.
-
-```cpp
-myScene.pickpoint(%worldposition, %SceneGroupMask, %SceneLayerMask, "size");
-```
+Since an object's OOBB will rotate at the same time as the object, it will make for a better candidate for picking when a user tries to click the object.
 
 Now that you understand the basic logic of the mouse and touch input system, we suggest looking into the Sandbox module of your T2D repository for more advanced examples.
 
 ## Keyboard Input
-
-In order to keep our program clean, we will create a new file under *myModule/scripts/* called *controls.cs*.
 
 There are two basic concepts to understand about input, binding and Actionmaps.
 
@@ -1112,7 +1217,7 @@ There are three functions to bind a key or button to an action :
 
 ActionMap.bindCmd, ActionMap.bind and ActionMap.bindObj
 
-In our game, we will require an action to be triggered when we press the key and another action when we release the key. As such, we will be using *ActionMap.bindCmd* exclusively, which is the only choice that provides us with this functionality.
+In our game, we will require an action to be triggered when we press the key and another action when we release the key. As such, we will be using *ActionMap.bindCmd*.
 
 The function works like this
 ```cpp
@@ -1135,10 +1240,12 @@ For example, a standard *GlobalActionMap* would allow users to press ~ to bring 
 
 In order to use our own ActionMap, we need to **push** the ActionMap on top of the *GlobalActionMap*. Any ActionMap that was last pushed will be the one that dictates what keybindings to observe.
 
+We will place this function in InputManager's namespace for clarity.
+
 In *myModule/scripts/controls.cs* we will create a function as follows :
 
 ```cpp
-function Init_controls()
+function InputManager::Init_controls(%this)
 {
 //Create our new ActionMap
 new ActionMap(shipcontrols);
@@ -1155,11 +1262,9 @@ shipcontrols.push();
 }
 ```
 
-In *myModule/main.cs* add the following code to initialize our controls when the game starts :
-
+In *myModule/main.cs* add the following code at the end of function *myModule::create* to initialize our controls when the game starts :
 ```cpp
-exec("./scripts/controls.cs");
-Init_controls();
+InputManager.Init_controls();
 ```
 Once the game is over, we want to disable the ActionMap. We will do so by editing the function *myModule::destroy* located in *myModules/main.cs*, by adding the following line **before** *destroyscenewindow()*
 
@@ -1397,6 +1502,7 @@ $Scripts::ignoreDSOs = false;
 - any .cs files EXCEPT your root main.cs file.
 - all .bat files in your root directory.
 - all torsion-related files also located in your root directory.
+- The schema file (if you have generated it), by default "Torque2d.xsd"
 
 If you plan to port your project to another supported platform, you will have to compile the engine on that platform specifically.
 
@@ -1413,6 +1519,9 @@ The first step should be to modify this example project to your tastes.
 How would you like the spaceship to maneuver? Maybe you'd like different behavior for the onTouchDown function? What about enemies? 
 
 With the knowledge you have gained in this guide and the varied toys offered in the Sandbox, you have in your hands the perfect playground to try out your ideas and to learn the ins and outs of Torque 2D and game development.
+
+After this, we strongly suggest reading through the excellent [Behavior Tutorial](Behavior-Tutorial).
+The Behavior Tutorial will show you how to use Behaviors in your game and is the perfect follow-up to the Getting Started guide.
 
 Should you desire to gain more knowledge of a specific aspect of the engine, make sure to visit the Wiki : https://github.com/GarageGames/Torque2D/wiki
 
