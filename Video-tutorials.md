@@ -12,23 +12,30 @@ Link to video
 
 A very basic introduction to acquiring, compiling, using, and modifying Torque 2D. Specifically, this focuses on creating a new toy for the sandbox project.
 
-[Part 1: Intro, Cloning, Compiling](http://www.youtube.com/watch?v=JCHQ1LCn4dk)
+[Part 1: Intro, Cloning, Compiling](http://www.youtube.com/watch?v=fZKRkVTC0WI)
 
-[Part 2: Sandbox Tour](http://www.youtube.com/watch?v=mmbD39q2iMU)
+[Part 2: Sandbox Tour](http://www.youtube.com/watch?v=1FBiUcqvBPs)
 
-[Part 3: Creating a Module](http://www.youtube.com/watch?v=aqi--YNR4v8)
+[Part 3: Creating a Module](http://www.youtube.com/watch?v=58rDrXHxVXQ)
 
-[Part 4: Module Script](http://www.youtube.com/watch?v=Dr7K2Ah2WLM)
+[Part 4: Module Script](http://www.youtube.com/watch?v=zuKQqTvg6DE)
 
-[Part 5: Basic Functions](http://www.youtube.com/watch?v=IPzprf6DG0c)
+[Part 5: Basic Functions](http://www.youtube.com/watch?v=2p__CG_IefQ)
 
-[Part 6: Creating a Sprite](http://www.youtube.com/watch?v=nSa10rJZYis)
+[Part 6: Creating a Sprite](http://www.youtube.com/watch?v=gzsT7yUlyLM)
 
-[Part 7: Conclusion](http://www.youtube.com/watch?v=-FCYlTSGGWo)
+[Part 7: Conclusion](http://www.youtube.com/watch?v=GuhL98G-KiY)
+
+## Asset Tutorial Series
+*by Michael Perry*
+
+A seven part series, which covers creating assets, editing their properties, adding them to a project, and showing them in a simple demo. All of our stock asset types are explained (Image, Animation, Audio, and Particle).
+
+[Full Playlist](http://www.youtube.com/playlist?list=PL2qcFH6DaIoeVS8PH8ouXcOKULMRvVzoW)
 
 ## Deathball Scene Loading
 *by Michael Perry*
 
 This video shows how to modify the DeathBallToy to load a saved scene, rather than creating one dynamically through TorqueScript.
 
-[DeathBallToy Level Loading](http://www.youtube.com/watch?v=PLne_9HgGSc)
+[DeathBallToy Level Loading](http://www.youtube.com/watch?v=STDyuUa7UB4)
