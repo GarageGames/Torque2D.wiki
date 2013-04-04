@@ -7,6 +7,11 @@ Description of video(s)
 
 Link to video
 
+## Official Torque 2D YouTube Channel
+*by GarageGames*
+
+Subscribe to the official YouTube channel for Torque 2D by visiting [this link](http://www.youtube.com/user/Torque2D). GarageGames will upload videos to this channel regularly, but they are open to adding outside videos to their own playlists.
+
 ## Getting Started Series
 *by Michael Perry*
 
