@@ -664,8 +664,8 @@ Scene.getRevoluteJointSpeed(jointID);
 * returns the current Angular Velocity of the joint
 
 ### Scenarios & Typical uses
-			
-> * two objects, no anchors
+	
+#### Two objects, no anchors
 
 Both objects will be centered at the same exact location. The pivot point for the joint will also be at the same position.
 
@@ -675,7 +675,9 @@ Scene.createRevoluteJoint( SceneobjectA, SceneobjectB );
 
 ![Expected result](https://raw.github.com/wiki/GarageGames/Torque2D/Joints_Guide_images/revJ_case1.png)
 
-> * two object, one anchor
+-
+
+#### Two object, one anchor
 
 The first joint anchor will be at the center of object1, the second joint anchor will be at the center of object2. SceneObject2 will revolve around SceneObject1. However, the localAnchor will determine the distance between the two objects.
 
@@ -687,23 +689,23 @@ In the following screenshot, the LocalAnchorA is set to "5 5".
 										
 ![Expected result](https://raw.github.com/wiki/GarageGames/Torque2D/Joints_Guide_images/revJ_case2.png)
 					
-Note that the LocalAnchor value will be relative to the current position of the sceneobjects.
-					
-> * two objects, two anchors					
+> Note that the LocalAnchor value will be relative to the current position of the sceneobjects.
+
+-
+			
+#### Two objects, two anchors					
 					
 **Scenario 1 - Hinged Revolute joint (evenly divided)**
 					
 ```cpp
 Scene.createRevoluteJoint( SceneobjectA, SceneobjectB, SceneobjectA.getLocalPoint("-5 0"), SceneobjectB.getLocalPoint("5 0"));
 ```
-					
-* **Result**
 
-	Both objects will be positioned at the World Positions specified ("-5 0" and "5 0" respectively) and separated by a joint of length 10.
+> Both objects will be positioned at the World Positions specified ("-5 0" and "5 0" respectively) and separated by a joint of length 10.
 					
-	The joint's hinge will be positioned at the exact half-way point between both object.
+> The joint's hinge will be positioned at the exact half-way point between both object.
 
-	![Expected result](https://raw.github.com/wiki/GarageGames/Torque2D/Joints_Guide_images/revJ_case3.png)
+![Expected result](https://raw.github.com/wiki/GarageGames/Torque2D/Joints_Guide_images/revJ_case3.png)
 					
 **Scenario 2 - Hinged Revolute joint (unevenly divided)**
 
@@ -711,11 +713,10 @@ Scene.createRevoluteJoint( SceneobjectA, SceneobjectB, SceneobjectA.getLocalPoin
 Scene.createRevoluteJoint( SceneobjectA, SceneobjectB, SceneobjectA.getLocalPoint("-5 0"), SceneobjectB.getLocalPoint("2 0"));
 ```			
 
-* **Result**
 					
-	Both objects will be positioned at the World Positions specified with a joint of length 7 but the joint's hinge will placed 2 world units away from one object and 5 world units the other.
+> Both objects will be positioned at the World Positions specified with a joint of length 7 but the joint's hinge will placed 2 world units away from one object and 5 world units the other.
 					
-	![Expected result](https://raw.github.com/wiki/GarageGames/Torque2D/Joints_Guide_images/revJ_case4.png)
+![Expected result](https://raw.github.com/wiki/GarageGames/Torque2D/Joints_Guide_images/revJ_case4.png)
 					
 **Scenario 3 - Using current object positions**
 
@@ -723,8 +724,7 @@ Scene.createRevoluteJoint( SceneobjectA, SceneobjectB, SceneobjectA.getLocalPoin
 Scene.createRevoluteJoint(SceneobjectA, SceneobjectB, SceneobjectA.getPosition(), SceneobjectB.getPosition() );
 ```	
 					
-* **Result**
 					
-	This leaves the objects exactly where they were in the scene before joint creation, with the joint hinge at the half-way point between both objects. 
+> This leaves the objects exactly where they were in the scene before joint creation, with the joint hinge at the half-way point between both objects. 
 					
-	Note that LocalAnchorA corresponds to the position of SceneobjectB and LocalAnchorB corresponds to the position of SceneObjectA.
+> Note that LocalAnchorA corresponds to the position of SceneobjectB and LocalAnchorB corresponds to the position of SceneObjectA.
