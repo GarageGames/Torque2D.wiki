@@ -778,6 +778,8 @@ The contact string returned is almost identical to the "onCollision()" collision
 
 # Joints
 
+For an in-depth explanation of specific joint types and their use, take a look at the [Joints Guide](https://github.com/GarageGames/Torque2D/wiki/Joints-guide)
+
 Torque 2D supports nearly all the joints provided by Box2D.  I say nearly because only a single joint is not supported (the gear joint).  The reason this joint is not supported is simply because it's fairly complex to configure making the arguments needed to configure it pretty overwhelming and it's rarely used so it was omitted.  If it becomes important in the future to use it, it can be added relatively easily without affecting anything else.  The same obviously goes for your own custom joints.
 
 The complete joint list is therefore:
