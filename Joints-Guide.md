@@ -25,7 +25,7 @@ There are several types of joints you can use :
 
 * [**MotorJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#motorjoint)
 
-* **RevoluteJoint** **Coming Soon!!!**
+* [**RevoluteJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#revolutejoint)
 
 * **GearJoint **(currently unimplemented)**
 
@@ -179,7 +179,7 @@ Scene.createDistanceJoint(%sceneobjectA, %sceneobjectB, %localAnchorA, %localAnc
 
 > **Dampingratio** - The amount of damping to apply to the spring's softness. Between 0 and 1, where 0 means no damping at all and 1 means total stiffness.
 
-> **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to true.
+> **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to false.
 
 ### Additional functions
 
@@ -231,7 +231,7 @@ Scene.createFrictionJoint(%sceneobjectA, %sceneobjectB, %localAnchorA, %localAnc
 
 > **MaximumTorque** - Maximum Torque in [Newton-metres](http://en.wikipedia.org/wiki/Newton_metre). When the motion of one object exerts a rotational force superior to MaximumTorque on the second object, the second object will not be influenced by the motion.
 
-> **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to true.
+> **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to false.
 
 ### Additional functions
 
@@ -276,7 +276,7 @@ Scene.createWeldJoint(%sceneobjectA, %sceneobjectB, localanchorA, localanchorB, 
 
 > **DampingRatio** - The amount of damping to apply to the spring's softness. Between 0 and 1, where 0 means no damping at all and 1 means total stiffness.
 
-> **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to true.
+> **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to false.
 
 ### Additional functions
 
@@ -313,7 +313,7 @@ Scene.createRopeJoint(%sceneobjectA, %sceneobjectB, localanchorA, localanchorB, 
 ```
 
 > **MaxLength** - The maximum length of the rope.
-> **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to true.
+> **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to false.
 
 ### Additional functions
 
@@ -340,7 +340,7 @@ Scene.createWheelJoint(%sceneobjectA, %sceneobjectB, localanchorA, localanchorB,
 ```
 
 > **WorldAxis** - The joint will draw a line from localanchorA to localanchorB along this axis. You will find that "0 1" is used in most cases.
-> **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to true.
+> **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to false.
 
 ### Additional functions
 
@@ -426,7 +426,7 @@ Scene.createPulleyJoint(%sceneobjectA, %sceneobjectB, localanchorA, localanchorB
 
 > **lengthB** - The initial distance between sceneobjectB and worldGroundAnchorB. Defaults to the actual physical distance between sceneObjectA and worldGroundAnchorA.
 
-> **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to true.
+> **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to false.
 
 There are no additional functions at the moment for the pulley joint.
 
@@ -454,7 +454,7 @@ Scene.createTargetJoint(%sceneobjectA, worldTarget, MaxForce, UseCenterofMass, f
 
 > **DampingRatio** - The amount of damping to apply to the spring's softness. Between 0 and 1, where 0 means no damping at all and 1 means total stiffness.
 
-> **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to true.
+> **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to false.
 
 ### Additional functions
 
@@ -505,7 +505,7 @@ Scene.createPrismaticJoint(%sceneobjectA, %sceneobjectB, localanchorA, localanch
 > **worldAxis** - The world axis defining the translational degree of freedom.
 > * example : "1 0" would mean that the joint's movement would be limited to the X axis, regardless of y-axis forces.
 		
-> **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to true.
+> **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to false.
 
 ### Additional functions
 
@@ -557,7 +557,7 @@ Scene.createMotorJoint(%sceneobjectA, %sceneobjectB, LinearOffset, angularOffset
 
 > **correctionFactor** - Also known as tolerance, determines how 'imprecise' the calculations are allowed to be. Defaults to 0.3.
 
-> **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to true.
+> **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to false.
 
 ### Additional functions
 
@@ -602,3 +602,129 @@ getMotorJointMaxForce(jointID);
 getMotorJointMaxTorque(jointID);
 ```
 * Returns the maximum rotational force or Torque in [Newton-metres](http://en.wikipedia.org/wiki/Newton_metre)
+
+## RevoluteJoint
+
+A Revolute joint will make both Sceneobjects revolve around a common anchor point.
+
+> Note that the implementation of Revolute Joints in Torque2D is different from what you'd expect in a straight Box2D implementation. This was done to maintain a level of consistency between Joint Types. It allows us to pull some really intricate behaviors with RevoluteJoints but as a downside, it forces users to be **EXTREMELY** careful in their handling of Revolute Joints.
+
+> Playing with these **WILL** yield unpredictable results at times.
+
+To fully appreciate the expected behavior of revolute joints, It is best practice to set one of the sceneobjects involved to be static. Nothing stops you from using dynamic objects, however.
+
+Look to the end of the section on Revolute Joints for possible scenarios.
+
+### Creation function
+
+```cpp
+Scene.createRevoluteJoint(%sceneobjectA, %sceneobjectB, localanchorA, localanchorB, CollideConnected);
+```
+
+> **CollideConnected** - If set to true, allows both anchored objects to collide with one another. Defaults to false.
+
+### Additional functions
+
+```cpp
+Scene.setRevoluteJointLimit(jointID, enableLimit, lowerAngle, upperAngle);
+```
+
+> **enableLimit** : Enables the Limit, when the joint's angle reaches lowerAngle or upperAngle, the moving object will stop moving.
+> **LowerLimit** (optional) : the smallest angle allowed between sceneobjectA and sceneobjectB, expressed in degrees
+> **upperAngle** (optional) : the largestsmallest angle allowed between sceneobjectA and sceneobjectB, expressed in degrees
+
+```cpp
+Scene.setRevoluteJointMotor()(jointID, enableMotor, MotorSpeed, MotorMaxTorque);
+```
+
+* Activates the joint motor, which will apply the value of MotorSpeed as a constant force. The motor's Torque will be limited to MotorMaxTorque and never exceed its value.
+	
+* enableMotor : Starts the motor if true
+* MotorSpeed : force that will be applied in degrees per second
+* MotorMaxTorque : Used to limit the top speed of the motor joint.
+
+```cpp
+Scene.getRevoluteJointLimit(jointID);
+```
+* returns the respective values of 'enableLimit lowerAngle upperAngle' as a space-separated string
+
+```cpp
+Scene.getRevoluteJointMotor(jointID);
+```
+* returns the respective values of 'enableMotor MotorSpeed MotorMaxTorque' as a space-separated string
+
+```cpp
+Scene.getRevoluteJointAngle(jointID);
+```
+* returns the current Joint Angle in degrees
+
+```cpp
+Scene.getRevoluteJointSpeed(jointID);
+```
+* returns the current Angular Velocity of the joint
+
+### Scenarios & Typical uses
+			
+> * two objects, no anchors
+
+Both objects will be centered at the same exact location. The pivot point for the joint will also be at the same position.
+
+```cpp
+Scene.createRevoluteJoint( SceneobjectA, SceneobjectB );
+```
+
+![Expected result](https://raw.github.com/wiki/GarageGames/Torque2D/Joints_Guide_images/revJ_case1.png)
+
+> * two object, one anchor
+
+The first joint anchor will be at the center of object1, the second joint anchor will be at the center of object2. SceneObject2 will revolve around SceneObject1. However, the localAnchor will determine the distance between the two objects.
+
+```cpp
+Scene.createRevoluteJoint( SceneobjectA, SceneobjectB, "5 5" );
+```
+
+In the following screenshot, the LocalAnchorA is set to "5 5".
+										
+![Expected result](https://raw.github.com/wiki/GarageGames/Torque2D/Joints_Guide_images/revJ_case2.png)
+					
+Note that the LocalAnchor value will be relative to the current position of the sceneobjects.
+					
+> * two objects, two anchors					
+					
+**Scenario 1 - Hinged Revolute joint (evenly divided)**
+					
+```cpp
+Scene.createRevoluteJoint( SceneobjectA, SceneobjectB, SceneobjectA.getLocalPoint("-5 0"), SceneobjectB.getLocalPoint("5 0"));
+```
+					
+* **Result**
+
+	Both objects will be positioned at the World Positions specified ("-5 0" and "5 0" respectively) and separated by a joint of length 10.
+					
+	The joint's hinge will be positioned at the exact half-way point between both object.
+
+	![Expected result](https://raw.github.com/wiki/GarageGames/Torque2D/Joints_Guide_images/revJ_case3.png)
+					
+**Scenario 2 - Hinged Revolute joint (unevenly divided)**
+
+```cpp				
+Scene.createRevoluteJoint( SceneobjectA, SceneobjectB, SceneobjectA.getLocalPoint("-5 0"), SceneobjectB.getLocalPoint("2 0"));
+```			
+
+* **Result**
+					
+	Both objects will be positioned at the World Positions specified with a joint of length 7 but the joint's hinge will placed 2 world units away from one object and 5 world units the other.
+					
+	![Expected result](https://raw.github.com/wiki/GarageGames/Torque2D/Joints_Guide_images/revJ_case4.png)
+					
+**Scenario 3 - Using current object positions**
+
+```cpp
+Scene.createRevoluteJoint(SceneobjectA, SceneobjectB, SceneobjectA.getPosition(), SceneobjectB.getPosition() );
+```	
+					
+* **Result**
+					
+	This leaves the objects exactly where they were in the scene before joint creation, with the joint hinge at the half-way point between both objects. 
+					
+	Note that LocalAnchorA corresponds to the position of SceneobjectB and LocalAnchorB corresponds to the position of SceneObjectA.
