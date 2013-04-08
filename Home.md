@@ -53,9 +53,9 @@ In addition to GitHub we also have our own ZIP package that combines the Torque 
 
 ### Reference Documentation
 
-* [Types A-Z](http://garagegames.github.com/Torque2D/classes.html)
-* [Types Hierarchy](http://garagegames.github.com/Torque2D/hierarchy.html)
-* [Global Functions](http://garagegames.github.com/Torque2D/namespaceGlobal.html)
+* [Types A-Z](http://doodaddy64.github.io/Torque2D/classes.html)
+* [Types Hierarchy](http://doodaddy64.github.io/Torque2D/hierarchy.html)
+* [Global Functions](http://doodaddy64.github.io/Torque2D/namespaceGlobal.html)
 
 ### Tutorials
 * [Video Tutorials](wiki/Video-tutorials)
