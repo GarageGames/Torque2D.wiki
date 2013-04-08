@@ -51,10 +51,9 @@
 * [TorqueScript Overview](wiki/TorqueScript-Overview)
 * [TorqueScript Syntax](wiki/TorqueScript-Syntax)
 * Engine Functions and Classes
-    * [Types A-Z](http://doodaddy64.github.io/Torque2D/TorqueScriptDocs/html/classes.html)
-    * [Types Hierarchy](http://doodaddy64.github.io/Torque2D/TorqueScriptDocs/html/hierarchy.html)
-    * [Global Functions](http://doodaddy64.github.io/Torque2D/TorqueScriptDocs/html/modules.html)
-
+    * [Engine Functions](http://doodaddy64.github.io/Torque2D/TorqueScriptDocs/html/modules.html)
+    * [Classes A-Z](http://doodaddy64.github.io/Torque2D/TorqueScriptDocs/html/classes.html)
+    * [Class Hierarchy](http://doodaddy64.github.io/Torque2D/TorqueScriptDocs/html/hierarchy.html)
 
 ### More
 * [Contributing](wiki/Contributing)
