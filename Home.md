@@ -1,6 +1,6 @@
 ![Torque Logo](http://static.garagegames.com/static/pg/logokits/Torque-Logo_H.png)
 
-<iframe frameborder="0" height="380" src="http://www.kickstarter.com/projects/162475234/torque-2d-mit-game-engine-for-android-based-device/widget/card.html" width="220">hello</iframe>
+<iframe frameborder="0" height="380" src="http://www.kickstarter.com/projects/162475234/torque-2d-mit-game-engine-for-android-based-device/widget/card.html" width="220"></iframe>
 
 # Welcome to the Torque 2D wiki!
 
