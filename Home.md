@@ -2,10 +2,16 @@
 
 <iframe frameborder="0" height="380" src="http://www.kickstarter.com/projects/162475234/torque-2d-mit-game-engine-for-android-based-device/widget/card.html" width="220"></iframe>
 
-![https://raw.github.com/wiki/GarageGames/Torque2D/Home_images/truckVideo.png](http://www.youtube.com/watch?v=iuMj3ZISc44#!)
-![https://raw.github.com/wiki/GarageGames/Torque2D/Home_images/liveEdit.png](http://www.youtube.com/watch?v=f7tEsMThYx8#!)
-
 **Torque 2D** is a professional 2D game engine.  It runs cross platform on iOS, Windows and Mac OSX, include an OpenGL batched rendering system, Box2D physics, the TorqueScript scripting language, audio, animation, asset management, team-oriented modular project structure...  [read more...](wiki/Introduction)
+
+<table><tr>
+<td>
+<a href="http://www.youtube.com/watch?v=iuMj3ZISc44#!"><img src="https://raw.github.com/wiki/doodaddy64/Torque2D/Home_images/truckVideo.png"></a>
+</td>
+<td>
+<a href="http://www.youtube.com/watch?v=f7tEsMThYx8#!"><img src="https://raw.github.com/wiki/doodaddy64/Torque2D/Home_images/liveEdit.png"></a>
+</td>
+</tr></table>
 
 ### Downloads
 * [Source](https://github.com/GarageGames/Torque2D)
