@@ -1,7 +1,5 @@
 ![Torque Logo](http://static.garagegames.com/static/pg/logokits/Torque-Logo_H.png)
 
-<iframe frameborder="0" height="380" src="http://www.kickstarter.com/projects/162475234/torque-2d-mit-game-engine-for-android-based-device/widget/card.html" width="220"></iframe>
-
 **Torque 2D** is an extremely powerful, flexible, and fast open-source engine dedicated to 2D game development.  Used in hundreds of professional games, Torque 2D was developed with OS X, Windows, and iOS devices in mind and works equally well on all the platforms.   It includes an OpenGL batched rendering system, Box2D physics, the TorqueScript scripting language, audio, animation, asset management, a team-oriented modular project structure, and much more...  [read more...](http://www.garagegames.com/products/torque-2d)
 
 <table><tr>
@@ -30,9 +28,11 @@
 * [Scripting Tutorial](wiki/Scripting-Tutorial)
 * [Behavior Tutorial](wiki/Behavior-Tutorial)
 
-### Forums
+### Community
 * [Beginner Forum](http://www.garagegames.com/community/forums/84)
 * [Professional Forum](http://www.garagegames.com/community/forums/85)
+* IRC: irc.maxgaming.net#garagegame
+* [Feature Requests](https://garagegames.uservoice.com/forums/194449-torque-2d-mit) at UserVoice
 
 ### Torque2D Engine References
 * [Project Directory Structure](wiki/Directory-Structure)
@@ -66,4 +66,3 @@
 * [Steering Committee Charter](wiki/Steering-Committee-Charter)
 * [GarageGames Homepage](http://www.garagegames.com/)
 * [GarageGames Professional Services](http://services.garagegames.com/)
-* [Feature Requests](https://garagegames.uservoice.com/forums/194449-torque-2d-mit) at UserVoice
