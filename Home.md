@@ -6,10 +6,16 @@
 
 <table><tr>
 <td>
-<a href="http://www.youtube.com/watch?v=iuMj3ZISc44#!"><img src="https://raw.github.com/wiki/doodaddy64/Torque2D/Home_images/truckVideo.png"></a>
+<a href="http://www.youtube.com/watch?v=iuMj3ZISc44"><img src="https://raw.github.com/wiki/doodaddy64/Torque2D/Home_images/truckVideo.png"></a>
 </td>
 <td>
-<a href="http://www.youtube.com/watch?v=f7tEsMThYx8#!"><img src="https://raw.github.com/wiki/doodaddy64/Torque2D/Home_images/liveEdit.png"></a>
+<a href="http://www.youtube.com/watch?v=f7tEsMThYx8"><img src="https://raw.github.com/wiki/doodaddy64/Torque2D/Home_images/liveEdit.png"></a>
+</td>
+<td>
+<a href="http://www.youtube.com/watch?v=aJ7PDygUbyM"><img src="https://raw.github.com/wiki/doodaddy64/Torque2D/Home_images/particles.png"></a>
+</td>
+<td>
+<a href="http://www.youtube.com/watch?v=yOMqokOGGs8"><img src="https://raw.github.com/wiki/doodaddy64/Torque2D/Home_images/bouyancy.png"></a>
 </td>
 </tr></table>
 
