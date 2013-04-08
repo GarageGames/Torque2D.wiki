@@ -2,7 +2,7 @@
 
 <iframe frameborder="0" height="380" src="http://www.kickstarter.com/projects/162475234/torque-2d-mit-game-engine-for-android-based-device/widget/card.html" width="220"></iframe>
 
-**Torque 2D** is a professional 2D game engine.  It runs cross platform on iOS, Windows and Mac OSX, include an OpenGL batched rendering system, Box2D physics, the TorqueScript scripting language, audio, animation, asset management, team-oriented modular project structure...  [read more...](wiki/Introduction)
+**Torque 2D** is professional and extremely powerful, flexible, and fast open source engine dedicated to 2D game development.  Torque 2D was developed with OS X, Windows, and iOS devices in mind and works equally well on all the platforms.   It includes an OpenGL batched rendering system, Box2D physics, the TorqueScript scripting language, audio, animation, asset management, team-oriented modular project structure...  [read more...](http://www.garagegames.com/products/torque-2d)
 
 <table><tr>
 <td>
