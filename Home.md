@@ -17,6 +17,16 @@
 </td>
 </tr></table>
 
+### Kickstarter Campaign!
+<table><tr>
+<td>
+   <a href="http://www.kickstarter.com/projects/162475234/torque-2d-mit-game-engine-for-android-based-device?ref=t2dwiki"><img src="https://raw.github.com/wiki/doodaddy64/Torque2D/Home_images/androidKickstarter.png"></a>
+</td>
+<td>
+   Torque2D already runs on iOS, PC, and Mac.  Help us <a href="http://www.kickstarter.com/projects/162475234/torque-2d-mit-game-engine-for-android-based-device?ref=t2dwiki">KickStart</a> a port for Android AND Linux.  This is a community member project!
+</td>
+</tr></table>
+
 ### Downloads
 * [Source](https://github.com/GarageGames/Torque2D)
 * [Binaries](http://mit.garagegames.com/Torque2D-2.0.zip) for Windows and Mac OSX
