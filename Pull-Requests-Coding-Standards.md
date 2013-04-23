@@ -12,13 +12,13 @@ This guide focuses mostly on C++ source code changes. For a complete guide to To
 
 ## Table of Contents
 
-[**Chapter 1.** How to place a pull request](https://github.com/GarageGames/Torque2D/wiki/Pull-Requests-Coding-Standards#1-How-to-place-a-pull-request)
+[**Chapter 1.** How to place a pull request](https://github.com/GarageGames/Torque2D/wiki/Pull-Requests-Coding-Standards#1-how-to-place-a-pull-request)
 
-[**Chapter 2.** Coding Standards and best practices](https://github.com/GarageGames/Torque2D/wiki/Pull-Requests-Coding-Standards#2-Coding-Standards-and-best-practices)
+[**Chapter 2.** Coding Standards and best practices](https://github.com/GarageGames/Torque2D/wiki/Pull-Requests-Coding-Standards#2-coding-standards-and-best-practices)
 
-[**Chapter 3.** Portability](https://github.com/GarageGames/Torque2D/wiki/Pull-Requests-Coding-Standards#3-Portability)
+[**Chapter 3.** Portability]https://github.com/GarageGames/Torque2D/wiki/Pull-Requests-Coding-Standards#3-portability)
 
-[**Chapter 4.** Be Consistent](https://github.com/GarageGames/Torque2D/wiki/Pull-Requests-Coding-Standards#4-Be-Consistent)
+[**Chapter 4.** Be Consistent](https://github.com/GarageGames/Torque2D/wiki/Pull-Requests-Coding-Standards#4-be-consistent)
 
 
 # 1. How to place a pull request
