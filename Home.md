@@ -73,6 +73,7 @@
 
 ### More
 * [Contributing](wiki/Contributing)
+* [Pull Requests and Coding Standards](wiki/Pull-Requests-Coding-Standards)
 * [Steering Committee Charter](wiki/Steering-Committee-Charter)
 * [GarageGames Homepage](http://www.garagegames.com/)
 * [GarageGames Professional Services](http://services.garagegames.com/)
