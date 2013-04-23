@@ -10,12 +10,16 @@ Not only will this make the merging process easier, it will also give a clear, c
 
 This guide focuses mostly on C++ source code changes. For a complete guide to TorqueScript standards and best practices, click [here](TorqueScript-Syntax)
 
-# Table of Contents
+## Table of Contents
 
 [**Chapter 1.** How to place a pull request](https://github.com/GarageGames/Torque2D/wiki/Pull-Requests-Coding-Standards#1-How-to-place-a-pull-request)
+
 [**Chapter 2.** Coding Standards and best practices](https://github.com/GarageGames/Torque2D/wiki/Pull-Requests-Coding-Standards#2-Coding-Standards-and-best-practices)
+
 [**Chapter 3.** Portability](https://github.com/GarageGames/Torque2D/wiki/Pull-Requests-Coding-Standards#3-Portability)
+
 [**Chapter 4.** Be Consistent](https://github.com/GarageGames/Torque2D/wiki/Pull-Requests-Coding-Standards#4-Be-Consistent)
+
 
 # 1. How to place a pull request
 
@@ -32,13 +36,13 @@ Make sure you are familiar with the basic git concepts and terms before continui
 	- From https://github.com/GarageGames/Torque2D, click 'Pull request' at the top of the screen.
 		- Select the official repository development branch on the left-hand side
 			
-	![Creating a pull request](https://raw.github.com/wiki/GarageGames/Torque2D/PullRequest_Images/Pullrequest.png)
+![Creating a pull request](https://raw.github.com/wiki/GarageGames/Torque2D/PullRequest_Images/Pullrequest.png)
 	
-	If additional information is required, feel free to add it in the comments section of the pull request on github.
+If additional information is required, feel free to add it in the comments section of the pull request on github.
 		
-	After the pull request has been placed, the steering committee will try merging the changes and make tests to make sure that your modifications are fully compatible with the engine. Should any question or problem arise, the Steering committee will contact you via the Pull request's comments system.
+After the pull request has been placed, the steering committee will try merging the changes and make tests to make sure that your modifications are fully compatible with the engine. Should any question or problem arise, the Steering committee will contact you via the Pull request's comments system.
 
-** Pull request requirements
+## Pull request requirements
 
 Before submitting pull requests, you will have to fill out the 'Open Source Software Agreement' in your GarageGames account.
 You may find the option in the 'My Settings' section of garagegames.com.
@@ -187,14 +191,21 @@ To prevent recursive inclusion, all header files (filename.h) have an #ifndef di
 All of the variable types have been replaced to allow for cross-platform compiling.
 Always use these instead of the intrinsic ones found in C++.
 
-S8 -> signed char
-U8 -> unsigned char 
-S16 -> signed short
-U16 -> unsigned short
-S32 -> signed int
-U32 -> unsigned int
-F32 -> 32-bit float
-F64 -> 64-bit float (double)
+* S8 -> signed char
+
+* U8 -> unsigned char 
+
+* S16 -> signed short
+
+* U16 -> unsigned short
+
+* S32 -> signed int
+
+* U32 -> unsigned int
+
+* F32 -> 32-bit float
+
+* F64 -> 64-bit float (double)
 
 You will find the complete list of supported types in [/engine/source/platform/types.h](https://github.com/GarageGames/Torque2D/blob/master/engine/source/platform/types.h)
 
@@ -222,8 +233,9 @@ To get the current local time in a T2D application, you would call Platform::get
 
 The function is defined in different locations, depending on your current platform :
 
-Under /platformWin32/WinTime.cc for Windows
-Under /platformOSX/osxTime.mm for OSX
+>Under /platformWin32/WinTime.cc for Windows
+
+>Under /platformOSX/osxTime.mm for OSX
 
 Keeping the functions isolated in their own platform-specific folders makes it much easier to read the code that is related to your platform.
 
