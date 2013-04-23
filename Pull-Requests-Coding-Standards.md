@@ -16,7 +16,7 @@ This guide focuses mostly on C++ source code changes. For a complete guide to To
 
 [**Chapter 2.** Coding Standards and best practices](https://github.com/GarageGames/Torque2D/wiki/Pull-Requests-Coding-Standards#2-coding-standards-and-best-practices)
 
-[**Chapter 3.** Portability]https://github.com/GarageGames/Torque2D/wiki/Pull-Requests-Coding-Standards#3-portability)
+[**Chapter 3.** Portability](https://github.com/GarageGames/Torque2D/wiki/Pull-Requests-Coding-Standards#3-portability)
 
 [**Chapter 4.** Be Consistent](https://github.com/GarageGames/Torque2D/wiki/Pull-Requests-Coding-Standards#4-be-consistent)
 
