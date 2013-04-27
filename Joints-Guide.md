@@ -539,7 +539,7 @@ Scene.getPrismaticJointMotor(jointID);
 
 ## Motor Joints
 
-A Motor joint will apply 
+A Motor joint will place both sceneobjects relative to a LinearOffset and an angularOffset. Moving either sceneobject will exert the appropriate force on the other object, allowing users to create complex mechanical behaviors.
 
 > Note that the creation function does not feature localAnchorA and localAnchorB.
 
@@ -551,7 +551,7 @@ Scene.createMotorJoint(%sceneobjectA, %sceneobjectB, LinearOffset, angularOffset
 
 > **AngularOffset** - The angular Offset between the two objects
 
-> **MaximumForce** - Maximum Force in Newtons. When the motion of one object exerts a force superior to MaximumForce on the second object, the second object will not be influenced by the motion.
+> **MaximumForce** - Maximum Force in [Newtons](http://en.wikipedia.org/wiki/Newton_(unit)). When the motion of one object exerts a force superior to MaximumForce on the second object, the second object will not be influenced by the motion.
 
 > **MaximumTorque** - Maximum Torque in [Newton-metres](http://en.wikipedia.org/wiki/Newton_metre). When the motion of one object exerts a rotational force superior to MaximumTorque on the second object, the second object will not be influenced by the motion.
 
@@ -567,39 +567,39 @@ Scene.setMotorJointLinearOffset(jointID, LinearOffset);
 * LinearOffset of SceneObjectB in SceneObjectA's local space
 
 ```cpp
-setMotorJointAngularOffset(jointID, AngularOffset);
+Scene.setMotorJointAngularOffset(jointID, AngularOffset);
 ```
 * AngularOffset is the angle difference between sceneobjectA and sceneobjectB
 
 ```cpp
-setMotorJointMaxForce(jointID, MaxForce);
+Scene.setMotorJointMaxForce(jointID, MaxForce);
 ```
 * MaxForce determines the maximum force that the motor applies to the joint.
 
 ```cpp
-setMotorJointMaxTorque(jointID, MaxTorque);
+Scene.setMotorJointMaxTorque(jointID, MaxTorque);
 ```
 * MaxTorque determines the maximum rotational force that the motor applies to the joint
 
 -
 
 ```cpp
-getMotorJointLinearOffset(jointID);
+Scene.getMotorJointLinearOffset(jointID);
 ```
 * Returns the linear offset between both sceneobjects "X/Y" format
 
 ```cpp
-getMotorJointAngularOffset(jointID);
+Scene.getMotorJointAngularOffset(jointID);
 ```
 * Returns the angular offset between both objects in degrees
 
 ```cpp
-getMotorJointMaxForce(jointID);
+Scene.getMotorJointMaxForce(jointID);
 ```
 * Returns the maximum Force, expressed in [Newtons](http://en.wikipedia.org/wiki/Newton_(unit))
 
 ```cpp
-getMotorJointMaxTorque(jointID);
+Scene.getMotorJointMaxTorque(jointID);
 ```
 * Returns the maximum rotational force or Torque in [Newton-metres](http://en.wikipedia.org/wiki/Newton_metre)
 
