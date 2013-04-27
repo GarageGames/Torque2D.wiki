@@ -23,7 +23,7 @@ There are several types of joints you can use :
 
 * [**PrismaticJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#prismaticjoint)
 
-* [**MotorJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#motorjoint)
+* [**MotorJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#motor-joints)
 
 * [**RevoluteJoint**](https://github.com/GarageGames/Torque2D/wiki/Joints-Guide#revolutejoint)
 
