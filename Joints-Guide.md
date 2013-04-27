@@ -545,7 +545,9 @@ A Motor joint will place both sceneobjects relative to a LinearOffset and an ang
 
 ### Creation function
 
+```cpp
 Scene.createMotorJoint(%sceneobjectA, %sceneobjectB, LinearOffset, angularOffset, maxForce, maxTorque, correctionFactor, CollideConnected);
+```
 
 > **LinearOffset** - The Linear Offset in SceneObjectA local space
 
