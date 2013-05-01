@@ -2,9 +2,9 @@
 
 Torque 2D features some very easy and expansive ways to interpret input interaction. They can be categorized into the following:
 
-* [Input Event Callbacks](https://github.com/lilligreen/Torque2D/wiki/Input-Guide#input-event-callbacks)
-* [ActionMaps](https://github.com/lilligreen/Torque2D/wiki/Input-Guide#actionmaps)
-* [Motion Control](https://github.com/lilligreen/Torque2D/wiki/Input-Guide#motion-controls) (iOS only)
+* [Input Event Callbacks](https://github.com/GarageGames/Torque2D/wiki/Input-Guide#input-event-callbacks)
+* [ActionMaps](https://github.com/GarageGames/Torque2D/wiki/Input-Guide#actionmaps)
+* [Motion Control](https://github.com/GarageGames/Torque2D/wiki/Input-Guide#motion-controls) (iOS only)
 
 These methods handle input interaction from keyboards, mice, joysticks, and touch-based devices. This reference covers and explains these types of interactions and includes basic examples in utilizing them.
 
