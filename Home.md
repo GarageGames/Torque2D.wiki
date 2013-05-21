@@ -49,6 +49,7 @@
     * [Scene Objects _(Coming Soon)_](wiki/Scene-Object-Guide)
 * [Input](wiki/Input-Guide)
 * [GUI _(TBD)_](wiki/GUI-Guide)
+* [Blending Modes](wiki/Blending-Guide)
 * [Audio _(TBD)_](wiki/Audio-Guide)
 * [Math _(TBD)_](wiki/Math-Guide)
 * [Console _(TBD)_](wiki/Console-Guide)
