@@ -206,7 +206,9 @@ JSON
 }
 ```
 
-In both examples, the object has a behavior collection (SceneObject.Behaviors). Each behavior has its own entry in the collection (OutBehavior, InBehavior). 
+In both examples, the object has a behavior collection (SceneObject.Behaviors). Each behavior has its own entry in the collection (OutBehavior, InBehavior). The important fields to focus on are the behavior ID and Connection. Each behavior has its own ID within the Behaviors collection, which is then referenced in the Connection field. 
+
+In the above example, the Connection is defining something very simple. When the "Ping" function of the behavior with ID 1 (OutBehavior) is raised, the "Pong" function on the behavior with ID 2 (InBehavior) should be called.
 
 
 # Chapter. 10 Miscellaneous Info.
