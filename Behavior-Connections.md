@@ -5,7 +5,7 @@ The following guide(s) are recommended before you begin this tutorial:
 * [Behaviors Tutorial](https://github.com/GarageGames/Torque2D/wiki/Behavior-Tutorial)
 
 **What you need**
-* A local checkout of of Torque 2D
+* A local checkout of Torque 2D
 * A text editor. Generally, any text editor will work fine as long as it does not introduce whitespace symbols. Avoid any advanced word processor, such as Microsoft Word. Recommended editors include, but are not limited to:
   * **Windows**: Torsion, Notepad++, Visual Studio
   * **OS X**: Xcode, TextWrangler, TextEdit (in "no formatting" mode)
@@ -91,7 +91,7 @@ You can connect any number of inputs to an output. Given a behavior, an input is
 %template.addBehaviorInput( Pong, "Test Input Signal", "Just a test" );       
 ```
 
-You cannot directly raise an input i.e. performing ".Raise( Pong )" will emit an error saying it cannot find the output "Pong". An input is raise by the fact that it is connected to an output that is raised.
+You cannot directly raise an input i.e. performing ".Raise( Pong )" will emit an error saying it cannot find the output "Pong". An input is raised by the fact that it is connected to an output that is raised.
 
 # Chapter. 4 Connecting Outputs and Inputs.
 
