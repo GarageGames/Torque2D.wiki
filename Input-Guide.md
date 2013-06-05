@@ -4,7 +4,9 @@ Torque 2D features some very easy and expansive ways to interpret input interact
 
 * [Input Event Callbacks](https://github.com/GarageGames/Torque2D/wiki/Input-Guide#input-event-callbacks)
 * [ActionMaps](https://github.com/GarageGames/Torque2D/wiki/Input-Guide#actionmaps)
+* [Gamepads](https://github.com/GarageGames/Torque2D/wiki/Input-Guide#gamepads)
 * [Motion Control](https://github.com/GarageGames/Torque2D/wiki/Input-Guide#motion-controls) (iOS only)
+
 
 These methods handle input interaction from keyboards, mice, joysticks, and touch-based devices. This reference covers and explains these types of interactions and includes basic examples in utilizing them.
 
@@ -332,6 +334,30 @@ Similar to .bind() is the toggle function that is required. Again, we must pass 
 
 [ActionMap](https://github.com/GarageGames/Torque2D/blob/master/engine/source/input/actionMap.cc)
 
+## Gamepads
+
+You can use Joysticks and gamepads in your game by applying the same concepts as described above, while keeping in mind a few small differences.
+
+Note that the Windows implementation of gamepad support works correctly as it uses DirectInput. Unfortunately, OSX support for gamepads is not fully implemented at this time.
+
+###Activate Directinput
+
+During the initialization of your game code, make sure to add the following lines to your script files
+
+	$enableDirectInput=true;
+	activateDirectInput();
+	enableJoystick();
+
+### Notable differences to keyboard and mouse input
+
+* When mapping axes (xaxis, yaxis, zaxis, sliders) to either a bind or bindObj function, the corresponding functions' **%val** will return a value between -x and +x, where x represents the maximum range of the control in either direction. a %val of 0 means the stick is centered.
+
+* Triggers on an Xbox360 controller (or on other controllers which have "analog" triggers) are a special case. 
+* * A %val of 0 means that both triggers are untouched.
+* * A %val of -x means the Left trigger is completely pressed down
+* * A %val of x means the Right trigger is completely pressed down
+
+* You can find all valid controllers in [ActionMap](https://github.com/GarageGames/Torque2D/blob/master/engine/source/input/actionMap.cc)
 
 ## Motion Controls
 
