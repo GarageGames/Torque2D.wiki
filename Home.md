@@ -26,7 +26,7 @@
 * [Cloning the repository & working with Git](wiki/Cloning-the-repo-and-working-with-Git)
 * [Getting Started Guide](wiki/Getting-Started-Guide)
 * [Scripting Tutorial](wiki/Scripting-Tutorial)
-* [Behavior Tutorial](wiki/Behavior-Tutorial)
+* [Behavior Tutorial](wiki/Behavior-Tutorial) | [Behavior Connections](wiki/Behavior-Connections)
 
 ### Community
 * [Beginner Forum](http://www.garagegames.com/community/forums/84)
