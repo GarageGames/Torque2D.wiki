@@ -49,6 +49,7 @@
 * [Scene _(Coming Soon)_](wiki/Scene-Guide)
 * Scene Objects
     * [ParticlePlayer](wiki/ParticlePlayer-Guide)
+    * [Trigger](wiki/Trigger-Guide)
 * [Input](wiki/Input-Guide)
 * [Blending Modes](wiki/Blending-Guide)
 
