@@ -35,23 +35,24 @@
 * [Feature Requests](https://garagegames.uservoice.com/forums/194449-torque-2d-mit) at UserVoice
 
 ### Torque2D Engine References
-* [Project Directory Structure](wiki/Directory-Structure)
-* [TAML](wiki/Taml-Guide)
+* [Asset Manager](wiki/Asset-Manager-Guide)
+    * [All Assets](wiki/AssetBase-Guide)
+    * [Animation Asset](wiki/AnimationAsset-Guide)
+    * [Audio Asset](wiki/AudioAsset-Guide)
+    * [Image Asset](wiki/ImageAsset-Guide)
+    * [Particle Asset](wiki/ParticleAsset-Guide)
+* [Blending Modes](wiki/Blending-Guide)
+* [Input](wiki/Input-Guide)
 * [Module Manager](wiki/Module-Manager-Guide)
 * [Physics](wiki/Physics-Guide)
     * [Joints](wiki/Joints-Guide)
-* [Asset Manager](wiki/Asset-Manager-Guide)
-    * [All Assets](wiki/AssetBase-Guide)
-    * [Image Asset](wiki/ImageAsset-Guide)
-    * [Animation Asset](wiki/AnimationAsset-Guide)
-    * [Audio Asset](wiki/AudioAsset-Guide)
-    * [Particle Asset](wiki/ParticleAsset-Guide)
+* [Project Directory Structure](wiki/Directory-Structure)
 * [Scene _(Coming Soon)_](wiki/Scene-Guide)
 * Scene Objects
+    * [ImageFont](wiki/ImageFont-Guide)
     * [ParticlePlayer](wiki/ParticlePlayer-Guide)
     * [Trigger](wiki/Trigger-Guide)
-* [Input](wiki/Input-Guide)
-* [Blending Modes](wiki/Blending-Guide)
+* [TAML](wiki/Taml-Guide)
 
 ### TorqueScript
 * [TorqueScript Overview](wiki/TorqueScript-Overview)
