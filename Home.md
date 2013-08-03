@@ -51,6 +51,7 @@
 * Scene Objects
     * [ImageFont](wiki/ImageFont-Guide)
     * [ParticlePlayer](wiki/ParticlePlayer-Guide)
+    * [Sprite](wiki/Sprite-Guide)
     * [Trigger](wiki/Trigger-Guide)
 * [TAML](wiki/Taml-Guide)
 
