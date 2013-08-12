@@ -48,7 +48,7 @@
     * [Joints](wiki/Joints-Guide)
 * [Project Directory Structure](wiki/Directory-Structure)
 * Rendering
-    * [SpriteBatch](wiki/SpriteBatch-Guide)
+    * [SpriteBase](wiki/SpriteBase-Guide)
 * [Scene _(Coming Soon)_](wiki/Scene-Guide)
 * Scene Objects
     * [ImageFont](wiki/ImageFont-Guide)
