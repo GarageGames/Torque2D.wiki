@@ -47,10 +47,14 @@
 * [Physics](wiki/Physics-Guide)
     * [Joints](wiki/Joints-Guide)
 * [Project Directory Structure](wiki/Directory-Structure)
+* Rendering
+    * [SpriteBatch](wiki/SpriteBatch-Guide)
 * [Scene _(Coming Soon)_](wiki/Scene-Guide)
 * Scene Objects
     * [ImageFont](wiki/ImageFont-Guide)
     * [ParticlePlayer](wiki/ParticlePlayer-Guide)
+    * [Scroller](wiki/Scroller-Guide)
+    * [ShapeVector](wiki/ShapeVector-Guide)
     * [Sprite](wiki/Sprite-Guide)
     * [Trigger](wiki/Trigger-Guide)
 * [TAML](wiki/Taml-Guide)
