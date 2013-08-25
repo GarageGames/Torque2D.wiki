@@ -34,20 +34,21 @@
 * [IRC](http://www.wsirc.com/?username=gg_newb_***&server=irc.maxgaming.net%3A6667&channel=%23garagegames&autojoin=false&color=%23FFFFFF&dark=false): irc.maxgaming.net#garagegames
 * [Feature Requests](https://garagegames.uservoice.com/forums/194449-torque-2d-mit) at UserVoice
 
-### Torque2D Engine References
+### Torque 2D Engine References
 * [Asset Manager](wiki/Asset-Manager-Guide)
     * [All Assets](wiki/AssetBase-Guide)
     * [Animation Asset](wiki/AnimationAsset-Guide)
     * [Audio Asset](wiki/AudioAsset-Guide)
     * [Image Asset](wiki/ImageAsset-Guide)
     * [Particle Asset](wiki/ParticleAsset-Guide)
+* [Batch Rendering](wiki/Batch-Rendering-Guide)
 * [Blending Modes](wiki/Blending-Guide)
 * [Input](wiki/Input-Guide)
 * [Module Manager](wiki/Module-Manager-Guide)
 * [Physics](wiki/Physics-Guide)
     * [Joints](wiki/Joints-Guide)
 * [Project Directory Structure](wiki/Directory-Structure)
-* Rendering
+* Render Objects
     * [SpriteBase](wiki/SpriteBase-Guide)
 * [Scene _(Coming Soon)_](wiki/Scene-Guide)
 * Scene Objects
