@@ -19,7 +19,7 @@
 
 ### Downloads
 * [Source](https://github.com/GarageGames/Torque2D)
-* [Binaries](http://mit.garagegames.com/Torque2D-2.0.zip) for Windows and Mac OSX
+* [Binaries](https://github.com/GarageGames/Torque2D/releases) for Windows and Mac OSX
 
 ### Tutorials
 * [Video Tutorials](wiki/Video-tutorials)
