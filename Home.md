@@ -26,7 +26,8 @@
 * [Cloning the repository & working with Git](wiki/Cloning-the-repo-and-working-with-Git)
 * [Getting Started Guide](wiki/Getting-Started-Guide)
 * [Scripting Tutorial](wiki/Scripting-Tutorial)
-* [Behavior Tutorial](wiki/Behavior-Tutorial) | [Behavior Connections](wiki/Behavior-Connections)
+* [Behavior Tutorial](wiki/Behavior-Tutorial)
+* [Android Development Guide](wiki/Android-Development-Guide)
 
 ### Community
 * [Beginner Forum](http://www.garagegames.com/community/forums/84)
@@ -44,6 +45,8 @@
     * [Image Asset](wiki/ImageAsset-Guide)
     * [Particle Asset](wiki/ParticleAsset-Guide)
 * [Batch Rendering](wiki/Batch-Rendering-Guide)
+* Behaviors
+    * [Behavior Connections](wiki/Behavior-Connections)
 * [Blending Modes](wiki/Blending-Guide)
 * [Input](wiki/Input-Guide)
 * [Module Manager](wiki/Module-Manager-Guide)
