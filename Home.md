@@ -57,6 +57,7 @@
     * [SpriteBase](wiki/SpriteBase-Guide)
 * [Scene _(Coming Soon)_](wiki/Scene-Guide)
 * Scene Objects
+    * [CompositeSprite](wiki/CompositeSprite-Guide)
     * [ImageFont](wiki/ImageFont-Guide)
     * [ParticlePlayer](wiki/ParticlePlayer-Guide)
     * [Scroller](wiki/Scroller-Guide)
