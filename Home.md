@@ -22,12 +22,17 @@
 * [Binaries](https://github.com/GarageGames/Torque2D/releases) for Windows and Mac OSX
 
 ### Tutorials
+* Getting Started with T2D
+ * [Cloning the repository & working with Git](wiki/Cloning-the-repo-and-working-with-Git)
+ * [Getting Started Guide](wiki/Getting-Started-Guide)
+* GUI
+ * [Intro to the GUI: Part 1](wiki/Intro-to-the-GUI:-Part-1)
+* Basic Game Scripting
+ * [Scripting Tutorial](wiki/Scripting-Tutorial)
+ * [Behavior Tutorial](wiki/Behavior-Tutorial)
+* Platform Development
+ * [Android Development Guide](wiki/Android-Development-Guide)
 * [Video Tutorials](wiki/Video-tutorials)
-* [Cloning the repository & working with Git](wiki/Cloning-the-repo-and-working-with-Git)
-* [Getting Started Guide](wiki/Getting-Started-Guide)
-* [Scripting Tutorial](wiki/Scripting-Tutorial)
-* [Behavior Tutorial](wiki/Behavior-Tutorial)
-* [Android Development Guide](wiki/Android-Development-Guide)
 
 ### Community
 * [Beginner Forum](http://www.garagegames.com/community/forums/84)
