@@ -70,14 +70,15 @@
     * [Sprite](wiki/Sprite-Guide)
     * [Trigger](wiki/Trigger-Guide)
 * [TAML](wiki/Taml-Guide)
+* [Torque2D Reference](http://garagegames.github.com/Torque2D/Torque2DDocs/html/index.html) (Doxygen)
 
 ### TorqueScript
 * [TorqueScript Overview](wiki/TorqueScript-Overview)
-* [TorqueScript Syntax](wiki/TorqueScript-Syntax)
-* Engine Functions and Classes
-    * [Engine Functions](http://garagegames.github.com/Torque2D/namespaceGlobal.html)
-    * [Classes A-Z](http://garagegames.github.com/Torque2D/classes.html)
-    * [Class Hierarchy](http://garagegames.github.com/Torque2D/hierarchy.html)
+* [TorqueScript Reference](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/index.html) (Doxygen)
+    * [TorqueScript Syntax](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/md_syntax_ScriptPage.html)
+    * [Engine Functions](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/modules.html)
+    * [Engine Classes](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/classes.html)
+
 
 ### More
 * [Contributing](wiki/Contributing)
