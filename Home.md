@@ -54,7 +54,6 @@
     * [Behavior Connections](wiki/Behavior-Connections)
 * [Blending Modes](wiki/Blending-Guide)
 * [Input](wiki/Input-Guide)
-* [Module Manager](wiki/Module-Manager-Guide)
 * [Physics](wiki/Physics-Guide)
     * [Joints](wiki/Joints-Guide)
 * [Project Directory Structure](wiki/Directory-Structure)
@@ -69,8 +68,9 @@
     * [ShapeVector](wiki/ShapeVector-Guide)
     * [Sprite](wiki/Sprite-Guide)
     * [Trigger](wiki/Trigger-Guide)
-* [TAML](wiki/Taml-Guide)
 * [Torque2D Reference](http://garagegames.github.com/Torque2D/Torque2DDocs/html/index.html) (Doxygen)
+    * [TAML](http://garagegames.github.com/Torque2D/Torque2DDocs/html/group__taml_group.html)
+    * [Module Manager](http://garagegames.github.com/Torque2D/Torque2DDocs/html/group__module_group.html)
 
 ### TorqueScript
 * [TorqueScript Overview](wiki/TorqueScript-Overview)
