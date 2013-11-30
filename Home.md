@@ -27,6 +27,7 @@
  * [Getting Started Guide](wiki/Getting-Started-Guide)
 * GUI
  * [Intro to the GUI: Part 1](wiki/Intro-to-the-GUI:-Part-1)
+ * [Intro to the GUI: Part 2](wiki/Intro-to-the-GUI:-Part-2)
 * Basic Game Scripting
  * [Scripting Tutorial](wiki/Scripting-Tutorial)
  * [Behavior Tutorial](wiki/Behavior-Tutorial)
