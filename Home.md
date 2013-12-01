@@ -22,7 +22,11 @@
 * [Binaries](https://github.com/GarageGames/Torque2D/releases) for Windows and Mac OSX
 
 ### Tutorials
-Many prefer to immerse themselves in a new framework with examples.  Here you'll find a great tutorial video series, and a few tutorials you can follow as you edit code and run the results.  Note that GIT is a blocking point for many brave souls.  If you would like to jump right in, perhaps you could download a release for your operating system from above?  When you are convinced there is something here for you, checkout out the references in a later section!
+If you prefer to immerse yourself in a new framework with examples, here you'll find a great tutorial video series, and a few tutorials you can follow as you edit code and run the results.
+
+If you would like to jump right in, perhaps you could download a release for your operating system from above?  (Note that GIT is a blocking point for many brave souls so avoiding it up front is up to you.)  
+
+When you are convinced there is something here for you, checkout out the references in a later section!
 
 * [Video Tutorials](http://www.youtube.com/playlist?list=PL2qcFH6DaIoeVS8PH8ouXcOKULMRvVzoW)
 * Basic Game Scripting
@@ -38,7 +42,7 @@ Many prefer to immerse themselves in a new framework with examples.  Here you'll
  * [Android Development Guide](wiki/Android-Development-Guide)
 
 ### Community
-Find your fellow travelers!  The forums are a good place to ask newbie questions.  The Google+ community keeps up with news and general interest.  Feel free to post indie, marketing and other news there.
+Find your fellow travelers!  The forums are a good place to ask newbie questions.  The Google+ community keeps up with news and general interest.  Feel free to post indie, marketing and other news there.  But mostly post your progress and screenshots!
 
 * [Beginner Forum](http://www.garagegames.com/community/forums/84)
 * [Professional Forum](http://www.garagegames.com/community/forums/85)
@@ -48,9 +52,9 @@ Find your fellow travelers!  The forums are a good place to ask newbie questions
 * [Trello Boards](https://trello.com/torque2dmit)
 
 ### TorqueScript
-You may want to start by modifying the scripts of a Torque2D demo or even writing a simple game in the scripting language.  When you are doing advanced work, feel free to add C++ code (and share it hint hint).  But for now, you can get very far with TorqueScript.  This is a *very* powerful system!  Using just scripts you can render sprites, draw moving backgrounds, play sounds, show scores, make sophisticated GUIs, and control your game's behaviors.
+Torque2D was designed so that many games can be written using only the scripting language.  And we're talking powerful features here!  Using just scripts you can render sprites, draw moving backgrounds, play sounds, show scores, handle input, make sophisticated GUIs, and control your game's behaviors.  You can efficiently organize your game into replaceable modules, and load/unload graphical assets using an asset manager.
 
-As you progress, Torque has many components that you will want to become familiar with while writing your game. 
+When you are doing advanced work, feel free to add C++ code (and share it hint hint).  But for now, you can get very far with TorqueScript.  As you progress, Torque has many components that you will want to become familiar with while writing your game. 
 
 * [TorqueScript Overview](wiki/TorqueScript-Overview)
 * [TorqueScript Reference](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/index.html) (Doxygen)
@@ -60,7 +64,6 @@ As you progress, Torque has many components that you will want to become familia
 
 
 ### Torque 2D Engine References
-Torque has many components that you will want to become familiar with while writing your game.  The following talks about the directory structure of a game, the breakdown of your game into modules, the loading and unloading of assets, physics, scripting, behaviors...
 
 * [Asset Manager](wiki/Asset-Manager-Guide)
     * [All Assets](wiki/AssetBase-Guide)
