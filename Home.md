@@ -62,8 +62,8 @@ When you are doing advanced work, feel free to add C++ code (and share it hint h
     * [Engine Functions](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/modules.html)
     * [Engine Classes](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/classes.html)
 
-
 ### Torque 2D Engine References
+Now that you are more familiar with a few concepts like the asset manager, the module manager, scripting, behaviors, etc, this section will provide very specific documentation for these features.  Note that these documents will talk of using TorqueScript of C++ interchangeably.  In most cases, you can call functions from either.
 
 * [Asset Manager](wiki/Asset-Manager-Guide)
     * [All Assets](wiki/AssetBase-Guide)
