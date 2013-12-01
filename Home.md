@@ -22,6 +22,8 @@
 * [Binaries](https://github.com/GarageGames/Torque2D/releases) for Windows and Mac OSX
 
 ### Tutorials
+Many prefer to immerse themselves in a new framework with examples.  Here you'll find a great tutorial video series, and a few tutorials you can follow as you edit code and run the results.  Note that GIT is a blocking point for many brave souls.  If you would like to jump right in, perhaps you could download a release for your operating system from above?  When you are convinced there is something here for you, checkout out the references in a later section!
+
 * [Video Tutorials](http://www.youtube.com/playlist?list=PL2qcFH6DaIoeVS8PH8ouXcOKULMRvVzoW)
 * Basic Game Scripting
  * [Scripting Tutorial](wiki/Scripting-Tutorial)
@@ -36,14 +38,30 @@
  * [Android Development Guide](wiki/Android-Development-Guide)
 
 ### Community
+Find your fellow travelers!  The forums are a good place to ask newbie questions.  The Google+ community keeps up with news and general interest.  Feel free to post indie, marketing and other news there.
+
 * [Beginner Forum](http://www.garagegames.com/community/forums/84)
 * [Professional Forum](http://www.garagegames.com/community/forums/85)
+* [Google+ Community Page](https://plus.google.com/u/0/communities/118124517940659501789)
 * [IRC](http://www.wsirc.com/?username=gg_newb_***&server=irc.maxgaming.net%3A6667&channel=%23garagegames&autojoin=false&color=%23FFFFFF&dark=false): irc.maxgaming.net#garagegames
 * [Feature Requests](https://garagegames.uservoice.com/forums/194449-torque-2d-mit) at UserVoice
 * [Trello Boards](https://trello.com/torque2dmit)
-* [Google+ Community Page](https://plus.google.com/u/0/communities/118124517940659501789)
+
+### TorqueScript
+You may want to start by modifying the scripts of a Torque2D demo or even writing a simple game in the scripting language.  When you are doing advanced work, feel free to add C++ code (and share it hint hint).  But for now, you can get very far with TorqueScript.  This is a *very* powerful system!  Using just scripts you can render sprites, draw moving backgrounds, play sounds, show scores, make sophisticated GUIs, and control your game's behaviors.
+
+As you progress, Torque has many components that you will want to become familiar with while writing your game. 
+
+* [TorqueScript Overview](wiki/TorqueScript-Overview)
+* [TorqueScript Reference](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/index.html) (Doxygen)
+    * [TorqueScript Syntax](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/md_syntax_ScriptPage.html)
+    * [Engine Functions](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/modules.html)
+    * [Engine Classes](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/classes.html)
+
 
 ### Torque 2D Engine References
+Torque has many components that you will want to become familiar with while writing your game.  The following talks about the directory structure of a game, the breakdown of your game into modules, the loading and unloading of assets, physics, scripting, behaviors...
+
 * [Asset Manager](wiki/Asset-Manager-Guide)
     * [All Assets](wiki/AssetBase-Guide)
     * [Animation Asset](wiki/AnimationAsset-Guide)
@@ -72,14 +90,6 @@
 * [Torque2D Reference](http://garagegames.github.com/Torque2D/Torque2DDocs/html/index.html) (Doxygen)
     * [TAML](http://garagegames.github.com/Torque2D/Torque2DDocs/html/group__taml_group.html)
     * [Module Manager](http://garagegames.github.com/Torque2D/Torque2DDocs/html/group__module_group.html)
-
-### TorqueScript
-* [TorqueScript Overview](wiki/TorqueScript-Overview)
-* [TorqueScript Reference](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/index.html) (Doxygen)
-    * [TorqueScript Syntax](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/md_syntax_ScriptPage.html)
-    * [Engine Functions](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/modules.html)
-    * [Engine Classes](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/classes.html)
-
 
 ### More
 * [Contributing](wiki/Contributing)
