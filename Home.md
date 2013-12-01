@@ -34,7 +34,6 @@
  * [Intro to the GUI: Part 2](wiki/Intro-to-the-GUI:-Part-2)
 * Platform Development
  * [Android Development Guide](wiki/Android-Development-Guide)
-* [Video Tutorials](wiki/Video-tutorials)
 
 ### Community
 * [Beginner Forum](http://www.garagegames.com/community/forums/84)
