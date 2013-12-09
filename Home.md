@@ -33,6 +33,8 @@
  * [Scripting Tutorial](wiki/Scripting-Tutorial)
  * [Behavior Tutorial](wiki/Behavior-Tutorial)
  * [Fill Battle Tutorial](wiki/Fill-Battle-Tutorial)
+* Networking
+ * [Checkers Tutorial](wiki/Network-Tutorial)
 * Platform Development
  * [Android Development Guide](wiki/Android-Development-Guide)
 * [Video Tutorials](http://www.youtube.com/playlist?list=PL2qcFH6DaIoeVS8PH8ouXcOKULMRvVzoW)
