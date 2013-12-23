@@ -85,7 +85,8 @@ As mentioned in the module.taml section, this is the entry script for this modul
     CellCountX = "4"
     CellCountY = "2"
     CellWidth = "64"
-    CellHeight = "64" />
+    CellHeight = "64"
+    FilterMode = "NEAREST" />
 ```
 
 > Save the file as SixColors.asset.taml
@@ -99,7 +100,8 @@ As mentioned in the module.taml section, this is the entry script for this modul
     CellCountX = "4"
     CellCountY = "4"
     CellWidth = "64"
-    CellHeight = "64" />
+    CellHeight = "64"
+    FilterMode = "NEAREST" />
 ```
 
 > Save the file as SquareBorders.asset.taml
@@ -108,7 +110,7 @@ As mentioned in the module.taml section, this is the entry script for this modul
 
 **Step 2, 3: ImageAsset Files**
 
-In order for T2D to recgonize images that are to be used in game, an asset definition file needs to be created. We simply assign a name and point to the image file name within the TAML format. Since both PNG files contain multiple frames, it is also necessary to define the number of frames in X and Y and their respective width/height.
+In order for T2D to recgonize images that are to be used in game, an asset definition file needs to be created. We simply assign a name and point to the image file name within the TAML format. Since both PNG files contain multiple frames, it is also necessary to define the number of frames in X and Y and their respective width/height. Changing the filter mode is also necessary because the default bilinear filtering will pull in neighboring frame colors along the border - nearest filter mode fixes this. 
 
 **Module File Review**
 
