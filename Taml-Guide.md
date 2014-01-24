@@ -1,16 +1,16 @@
-# Introduction
+## Introduction
 
 TAML is an acronym of Torque Application Mark-up Language.  It decribes a method of persisting type instances in various output formats.  TAML is designed to be extremely easy to use and provides a nice consistent method of persisting information.
 
-# Prerequisite Knowledge
+## Prerequisite Knowledge
 
 This document assumes knowledge of the [TorqueScript Syntax](TorqueScript-Syntax) only.
 
-# TorqueScript Bindings
+## TorqueScript Bindings
 
 * [Taml](https://github.com/GarageGames/Torque2D/blob/master/engine/source/persistence/taml/taml_ScriptBinding.h)
 
-# Starting Out
+## Starting Out
 
 TAML was designed to be easy to use and in that sense, the following code should be easy to understand:
 
@@ -40,7 +40,7 @@ Again, pretty simple.  Given the two global functions shown you have nearly ever
 
 This document however breaks down TAML into more detail beyond what you may need on a day-to-day basis but also includes information on the structure of its XML format which is an easily editable format to work with.
 
-# TAML instance
+## TAML instance
 
 The global functions shown above are simplified ways of writing and reading objects.  They are simplified because they hide the fact that TAML is actually a type you can create.
 
@@ -67,18 +67,21 @@ The "TamlWrite()" and "TamlRead()" essentially remove the need to generate a TAM
 
 There is an exception to this, both the "TamlWrite()" and "TamlRead()" support additional arguments to specify the formats to use however that will be covered below.
 
-# Multiple formats
+## Multiple formats
 
-TAML currently supports two named formats of:
+TAML currently supports three named formats of:
 
 * XML
+* JSON
 * Binary
 
 The XML format offers an easily edited format which is useful during game construction to edit outside of any editor.  XML however is more verbose and typically produces larger file sizes however this disadvantage is greatly outweighed by the fact that it is easily editable.
 
+The JSON format is a similar alternative to XML in that it offers a verbose, easily readable and edited format. The major difference is obviously in the syntax and formatting for the serialized data objects.
+
 The Binary format is not easily edited but produces smaller file sizes, especially when compression is used.
 
-TAML can easily be extended to support more format types as long as the the format can encapsulate the state that TAML compiles when it analyses an object.  Also, all formats must obviously be lossless and produce identical results in that if you were to read from one format and save to another then read that back and save back to the original format, the output should be identical.  Currently both the XML and Binary formats strictly adhere to this principle.
+TAML can easily be extended to support more format types as long as the the format can encapsulate the state that TAML compiles when it analyses an object.  Also, all formats must obviously be lossless and produce identical results in that if you were to read from one format and save to another then read that back and save back to the original format, the output should be identical.  Currently the XML, JSON and Binary formats strictly adhere to this principle.
 
 There are two ways to select which format to use for writing and reading, one explicit and the other implicit.
 
@@ -124,7 +127,7 @@ Here's a couple of explicit method examples:
 %taml.delete();
 ```
 
-As you can see, the format was set using the field "Format" but an alternate is using the method "setFormat()".  You can currently specify either "xml" or "binary" for the format.  The TAML instance will then use that format for all subsequent write and read operations.
+As you can see, the format was set using the field "Format" but an alternate is using the method "setFormat()".  You can currently specify either "xml" or "json" or "binary" for the format.  The TAML instance will then use that format for all subsequent write and read operations.
 
 In the examples the extensions ".taml" and ".baml" were used to denote an XML file and a Binary file respectively however these extensions and filenames can be whatever you choose.
 
@@ -132,7 +135,7 @@ Explicit formatting provides very fine control over write and read operations ho
 
 Implicit formatting also known as "auto format" works without you having to select the format mode.  Auto format does this by looking at the specified filename in the write or read operation and uses its extension to determine which format to use.
 
-Taml comes with defaults for the filename extensions for both XML and Binary, these being "taml" and "baml" respectively but you are free to change those easily.
+Taml comes with defaults for the filename extensions for XML, JSON and Binary, these being "taml", "json" and "baml" respectively but you are free to change those easily.
 
 Here's an example auto-format:
 
@@ -146,18 +149,22 @@ Here's an example auto-format:
 // Write it out in XML.
 %taml.write( %obj, "stuff.taml" );
 
+// Write it out in JSON.
+%taml.write( %obj, "stuff.json" );
+
 // Write it out in Binary.
 %taml.write( %obj, "stuff.baml" );
 
 // Read it in.
 %readObj1 = %taml.read( "stuff.taml" );
-%readObj2 = %taml.read( "stuff.baml" );
+%readObj2 = %taml.read( "stuff.json" );
+%readObj3 = %taml.read( "stuff.baml" );
 
 // Delete the instance of Taml.
 %taml.delete();
 ```
 
-As you can see, there's no format specification anywhere.  Again, this is because TAML determined that the "taml" extension is associated with XML and the "baml" extension with Binary.
+As you can see, there's no format specification anywhere.  Again, this is because TAML determined that the "taml" extension is associated with XML, "json" extension with JSON, and the "baml" extension with Binary.
 
 You can change these meanings and reuse a TAML instance if you so desire like so:
 
@@ -193,9 +200,17 @@ It is controlled with the following:
 
 * setBinaryCompression(true/false)
 * getBinaryCompression()
-* "BinaryCompression" field.
+* "BinaryCompression" field
 
-# TamlRead and TamlWrite
+The JSON format has the option to write JSON that is strictly compatible with RFC4627 or not. The default is true.
+
+This can be toggled with the following:
+
+* setJSONStrict(true/false)
+* getJSONStrict()
+* "JSONStrict" field
+
+## TamlRead and TamlWrite
 
 Given the various methods for explicit and implicit format control, it's worth knowing that the simplified "TamlWrite()" and "TamlRead()" expose the ability to specify an explicit format like so:
 
@@ -213,7 +228,7 @@ TamlWrite( %obj, "stuff.dat1", binary );
 TamlWrite( %obj, "stuff.dat2", binary, false );
 ```
 
-# Writing Defaults
+## Writing Defaults
 
 When TAML determines that it needs to write out an object it checks each field to see if it should be written or not.  It does this internally using a mechanism that allows a type to say whether it currently wants to write the field or not.  In nearly all cases this decision is simply based upon whether the field is at its default or not.
 
@@ -229,7 +244,7 @@ If you do wish to write all fields that are at defaults, you can control it usin
 
 By default, writing defaults is off.
 
-# Progenitor Update
+## Progenitor Update
 
 When you generate an instance of any type in TorqueScript, the instance is flagged with the filename of the script that created it.  
 
@@ -258,11 +273,11 @@ By default TAML will do this however you can control whether it does so or not u
 
 If you turn-off progenitor updates then the progenitor file will be the last executing script that caused the TAML file to be read.
 
-# Advanced TAML
+## Advanced TAML
 
 The remainder of the document is more advanced and covers how TAML writes and reads state for objects.  This is useful when designing types as you must always take persistence into account as part of the design.  It's no good designing a type or a full system only to have to then figure out how to write and read its states afterwards.
 
-# TAML compilation
+### TAML compilation
 
 When you specify an object to write, this doesn't necessarily mean that it's the only object that will get written.  This is due to the fact that various objects "own" or "contain" other objects, otherwise known as "children" objects.
 
@@ -325,9 +340,7 @@ TamlWrite( %list, "list.taml" );
 
 When designing types you can simply expose state using Torques field system as long as the order at which fields are set is not critical.  If that serves your purposes then you do not need to perform any special work.
 
-_WIP_
-
-# XML Format
+### XML Format
 
 Whilst the Binary format is difficult to describe and is not intended for editing anyway, the XML format is easy to describe and is intended for editing.
 
@@ -440,7 +453,7 @@ When this is first read it produces a "ScriptObject" with the name "Fred" howeve
 Whilst this global namespace for Torque objects is very useful, especially for GUI files, careful consideration to persisting such objects should be taken.
 
 
-# TAML Callbacks
+## TAML Callbacks
 
 TAML provides a [TamlCallbacks](https://github.com/GarageGames/Torque2D/blob/master/engine/source/persistence/taml/tamlCallbacks.h) type which defines all the callbacks that TAML will perform on any object being written or read.  This type is implemented by [SimObject](https://github.com/GarageGames/Torque2D/blob/master/engine/source/sim/simObject.h) so is available to every object that TAML can process.
 
