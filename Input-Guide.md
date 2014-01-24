@@ -4,8 +4,8 @@ Torque 2D features some very easy and expansive ways to interpret input interact
 
 * [Input Event Callbacks](https://github.com/GarageGames/Torque2D/wiki/Input-Guide#input-event-callbacks)
 * [ActionMaps](https://github.com/GarageGames/Torque2D/wiki/Input-Guide#actionmaps)
-* [Gamepads](https://github.com/GarageGames/Torque2D/wiki/Input-Guide#gamepads)
-* [Motion Control](https://github.com/GarageGames/Torque2D/wiki/Input-Guide#motion-controls) (iOS only)
+* [Peripherals](https://github.com/GarageGames/Torque2D/wiki/Input-Guide#peripherals)
+* [Motion Controls](https://github.com/GarageGames/Torque2D/wiki/Input-Guide#motion-controls) (iOS/Android only)
 
 
 These methods handle input interaction from keyboards, mice, joysticks, and touch-based devices. This reference covers and explains these types of interactions and includes basic examples in utilizing them.
@@ -334,19 +334,33 @@ Similar to .bind() is the toggle function that is required. Again, we must pass 
 
 [ActionMap](https://github.com/GarageGames/Torque2D/blob/master/engine/source/input/actionMap.cc)
 
-## Gamepads
+## Peripherals
 
-You can use Joysticks and gamepads in your game by applying the same concepts as described above, while keeping in mind a few small differences.
+You can use joysticks, gamepads, Xbox360 controllers, or the Leap Motion in your game by applying the same concepts as described above, while keeping in mind a few small differences.
 
 Note that the Windows implementation of gamepad support works correctly as it uses DirectInput. Unfortunately, OSX support for gamepads is not fully implemented at this time.
 
-###Activate Directinput
+### Activate Directinput
 
 During the initialization of your game code, make sure to add the following lines to your script files
 
-	$enableDirectInput=true;
-	activateDirectInput();
-	enableJoystick();
+```cpp
+$enableDirectInput=true;
+activateDirectInput();
+enableJoystick();
+```
+
+### Activate Xinput
+
+For the Xbox360 controller, add the following lines of script to the startup methods of your game code:
+
+```cpp
+enableXinput();
+$enableDirectInput=true;
+activateDirectInput();
+```
+
+* All 4 Xinput controllers/devices are referred to in script as gamepad0, gamepad1, etc.
 
 ### Notable differences to keyboard and mouse input
 
@@ -357,11 +371,14 @@ During the initialization of your game code, make sure to add the following line
 * * A %val of -x means the Left trigger is completely pressed down
 * * A %val of x means the Right trigger is completely pressed down
 
-* You can find all valid controllers in [ActionMap](https://github.com/GarageGames/Torque2D/blob/master/engine/source/input/actionMap.cc)
+### TorqueScript Bindings
+
+* You can find all valid controllers and binding strings in [ActionMap](https://github.com/GarageGames/Torque2D/blob/master/engine/source/input/actionMap.cc)
+
 
 ## Motion Controls
 
-### Motion Concepts
+### iOS Motion Concepts
 
 Before proceeding with the Torque 2D way of using the accelerometer, it might be very useful to read through Apple's documentation on accessing and using motion data. Specifically, Torque 2D uses the Core Motion system, which was introduced in iOS 4.0.
 
