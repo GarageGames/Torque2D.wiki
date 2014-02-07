@@ -1,17 +1,17 @@
-# Introduction
+## Introduction
 
 All assets are known engine types that allow instances to be created at runtime.  The "ImageAsset", like all assets, is derived from a base type of "[AssetBase](AssetBase-Guide)".  That means it includes all the fields from that type as well as adding its own fields specific to itself.
 
-The ImageAsset provides a way to refer to a single image file and produce logical frames that represent areas within the image itself.  It can represent a single frame or an unlimited number of frames.  Each frame is referenced using a zero-based index.
+The ImageAsset provides a way to refer to a single image file and produce logical frames that represent areas within the image itself.  It can represent a single frame or an unlimited number of frames.  Each frame is referenced in one of two ways: either using a zero-based index (implicit mode) or by giving each frame a unique name (explicit mode).
 
 For an ImageAsset to be valid, it must contain at least a single frame i.e. frame #0.
 
-# TorqueScript Bindings
+## TorqueScript Bindings
 
 * [ImageAsset](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/assets/ImageAsset_ScriptBinding.h)
 * [AssetBase](https://github.com/GarageGames/Torque2D/blob/master/engine/source/assets/assetBase_ScriptBinding.h)
 
-# Exposed Fields
+## Exposed Fields
 
 The ImageAsset type exposes the following fields in addition to those it inherits.  Shown are the equivalent methods available that perform the same action in setting and getting the respective field:
 
@@ -90,7 +90,7 @@ For the image to be uploaded as a texture however it must be a power-of-two in s
 
 If you turn-on the "metrics" on your SceneWindow i.e. something like 'SandboxScene.setDebugOn("metrics")' and look at the category "Textures", you'll see several entries that show you metrics like how many textures are resident on the graphics card, their total estimated size in bytes, how much main memory is used with images loaded into (ImageAsset releases its bitmaps so no need to worry about that) and finally how much waste their is on textures resident on the graphics card.  Texture waste is the "space" that was created to resize the original image into a texture that was is a power-of-two in size.  If your image was already a power-of-two in size then it will produce no waste so that's the optimal case.
 
-Torque 2D does not perform any packing of textures like legacy Torque 2D.  This was a major cause of performance and memory issues in that produce, especially on lower-end devices.  All those problems have been removed.  Texture packing and ensuring that the images loaded are now in the hands of artists and other content pipeline products.
+Torque 2D does not perform any packing of textures like legacy Torque 2D.  This was a major cause of performance and memory issues in that product, especially on lower-end devices.  All those problems have been removed.  Texture packing and ensuring that the images loaded are now in the hands of artists and other content pipeline products.
 
 ### CellCountX & CellCountY (integer)
 
@@ -229,7 +229,7 @@ By default, explicit mode is "false".  Setting it to "true" however is only an i
 
 There are two ways to discuss how this is one and both are covered now.
 
-### ImageAsset API
+## ImageAsset API
 
 The following methods are available to configure the explicit cells:
 
@@ -239,6 +239,8 @@ The following methods are available to configure the explicit cells:
 * removeExplicitCell()
 * setExplicitCell()
 * getExplicitCellCount()
+* getExplicitCellWidth()
+* getExplicitCellHeight()
 
 Without going into detail on each of these calls as the relevant information can be found in the script-binding referenced at the top of this document (also in the automatically produced reference documentation), an overview of this process can be shown.
 
@@ -256,9 +258,9 @@ The ImageAsset has an internal list of frames.  It's this internal list that you
 %asset.ExplicitMode = true;
 
 // Configure the explicit cells i.e. frames.
-%asset.addExplicitCell( 0, 0, 10, 20 );
-%asset.addExplicitCell( 10, 0, 30, 15 );
-%asset.addExplicitCell( 40, 60, 23, 10 );
+%asset.addExplicitCell( 0, 0, 10, 20, "square" );
+%asset.addExplicitCell( 10, 0, 30, 15, "circle" );
+%asset.addExplicitCell( 40, 60, 23, 10, "triangle" );
 
 // Save it as an asset definition to be used by the asset system. 
 TamlWrite( %asset, "stuff.asset.taml" );
@@ -269,10 +271,11 @@ The "addExplicitCell" call (as can be seen in the documentation) takes the follo
 * cellOffsetY
 * cellWidth
 * cellHeight
+* regionName
 
-These are the vital parameters of any cell.  The "cellOffsetX" and "cellOffsetY" specify the position of the cell top-left relative to the image top-left i.e. the X/Y offset from the top-left of the image.  The "cellWidth" and "cellHeight" obviously specify the width and height of that cell.
+These are the vital parameters of any cell.  The "cellOffsetX" and "cellOffsetY" specify the position of the cell top-left relative to the image top-left i.e. the X/Y offset from the top-left of the image.  The "cellWidth" and "cellHeight" obviously specify the width and height of that cell. The "regionName" defines the name of the frame, which can then be used when assigning an image frame to an object like a Sprite.
 
-The order of these cells in the list is the order in which frame numbers will be allocated i.e the first cell will be frame#0, the second frame#1 etc.
+If no "regionName" is specified, it will automatically be assigned a frame number as its name. If all cells are unnamed, the order of these cells in the list is the order in which frame numbers will be allocated i.e the first unnamed cell will be frame#0, the second frame#1 etc. If you have a mix of named and unnamed cells, the unnamed cells are given a "frame number" name which correspondes to its position in the index list. It is highly recommended if you start naming cells, that all cells in the asset are given a name.
 
 You can have as many cells as you wish, they can overlap, the same cell regions can be specified more than once without issue if it helps.  In other words, you are free to do what you like.
 
@@ -280,7 +283,7 @@ You can use the "insertExplicitCell()" to insert a cell into an existing list an
 
 You **must** remember to set explicit mode to "true" prior to saving the asset otherwise the explicit cell details won't be saved.
 
-### TAML format.
+### TAML Format
 
 As you saw in the previous section, you can set explicit cells using the API provided by the ImageAsset type itself.  When you save the ImageAsset, it will save those explicit cells in its own custom format and that format is what is detailed here.
 
@@ -297,9 +300,9 @@ Here's an example of the ImageAsset TAML XML format using the same example above
     AssetName="Stuff"
     ImageFile="things.png">
     <ImageAsset.Cells>
-        <Cell Offset="0 0" Width="10" Height="20"/>
-        <Cell Offset="10 0" Width="30" Height="15"/>
-        <Cell Offset="40 60" Width="23" Height="10"/>
+        <Cell Offset="0 0" Width="10" Height="20" RegionName="square"/>
+        <Cell Offset="10 0" Width="30" Height="15" RegionName="circle"/>
+        <Cell Offset="40 60" Width="23" Height="10" RegionName="triangle"/>
     </ImageAsset.Cells>
 />
 ```
@@ -310,7 +313,13 @@ The order that the "Cell" XML elements appear here are the order which the frame
 
 If these were generated via writing out an ImageAsset then the order here is the order of cells in the ImageAsset as discussed previously.
 
-# Additional API
+When reading in a TAML file, the "Offset" field can be specified as shown in the example above (a 2 value string). Alternatively, you can split the offset field into its X and Y component.
+
+```xml
+<Cell OffsetX="0" OffsetY="0" Width="10" Height="20" RegionName="square"/>
+```
+
+## Additional API
 
 The ImageAsset exposes a few additional methods that can be useful under certain circumstances.
 
