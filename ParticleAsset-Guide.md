@@ -371,6 +371,9 @@ The ParticleAssetEmitter type exposes the following fields. Shown are the equiva
 * **Frame**
  * setImageFrame(integer)
  * getImageFrame()
+* **FrameName**
+ * setImageFrameName(string)
+ * getImageFrameName()
 * **RandomImageFrame**
  * setRandomImageFrame(bool)
  * getRandomImageFrame()
@@ -510,7 +513,11 @@ Specifies the ImageAsset to be used for the emitter. This must be given as a val
 
 ### Frame (integer)
 
-Sets the emitter to use the specified image frame.
+Sets the emitter to use the specified image frame. Make sure your specified ImageAsset is setup for numerical frames when using this field.
+
+### FrameName (string)
+
+Sets the emitter to use the specified image frame name. Make sure your specified ImageAsset is setup for named frames when using this field.
 
 ### RandomImageFrame (bool)
 
