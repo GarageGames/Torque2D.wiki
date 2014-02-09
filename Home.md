@@ -58,6 +58,7 @@
 
 ### Torque 2D Engine References
 
+* [Animation](wiki/Animation-Guide)
 * [Asset Manager](wiki/Asset-Manager-Guide)
     * [All Assets](wiki/AssetBase-Guide)
     * [Animation Asset](wiki/AnimationAsset-Guide)
@@ -75,11 +76,12 @@
 * Render Objects
     * [SpriteBase](wiki/SpriteBase-Guide)
 * [Module Manager](wiki/Module-Manager-Guide)
-* [Scene _(Coming Soon)_](wiki/Scene-Guide)
+* [Scene](wiki/Scene-Guide)
 * Scene Objects
     * [CompositeSprite](wiki/CompositeSprite-Guide)
     * [ImageFont](wiki/ImageFont-Guide)
     * [ParticlePlayer](wiki/ParticlePlayer-Guide)
+    * [SceneObject](wiki/SceneObject-Guide)
     * [Scroller](wiki/Scroller-Guide)
     * [ShapeVector](wiki/ShapeVector-Guide)
     * [Sprite](wiki/Sprite-Guide)
