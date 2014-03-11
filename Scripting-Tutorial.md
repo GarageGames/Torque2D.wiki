@@ -126,7 +126,7 @@ Now, all the code you write in your script will be loaded in Torque. Let's add s
 
 # Chapter 4. Global functions
 
-Much of your TorqueScript experience will come down to calling existing functions and writing your own. Functions are a blocks of code that only execute when you call them by name.
+Much of your TorqueScript experience will come down to calling existing functions and writing your own. Functions are blocks of code that only execute when you call them by name.
 
 There are essentially two types of functions: global and object method. The simplest `function` is a stand-alone global. Add the following to your script (myScript.cs in this example):
 
