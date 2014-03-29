@@ -72,7 +72,7 @@ There are 3 files needed, the PNG image you used, the atlas file for the image (
 
 **2. Create a SkeletonAsset file.**
 
-The SkeletonAsset acts as a pointer for the engine so it knows which Spine files to reference and load. There are only a couple manditory fields that need to be configured: AssetName, AtlasFile and SkeletonFile.
+The SkeletonAsset acts as a pointer for the engine so it knows which Spine files to reference and load. There are only a couple manditory fields that need to be configured: AssetName, AtlasFile and SkeletonFile. It is recommended to save the asset file in the same folder as the Spine files you just copied into your module.
 
 ```xml
 <SkeletonAsset
@@ -81,12 +81,12 @@ The SkeletonAsset acts as a pointer for the engine so it knows which Spine files
     SkeletonFile="goblins.json"/>
 ```
 
-**3. Using a Skeleton in your Scene.**
+**3. Using a SkeletonObject in your Scene.**
 
-Using TorqueScript, you can add a Skeleton to your Scene like this:
+Object instances that use 2D skeletal animation have a separate class defined for them called SkeletonObject. Using TorqueScript, you can add a SkeletonObject to your Scene like this:
 
 ```cpp
-%spineObject = new Skeleton();
+%spineObject = new SkeletonObject();
 
 %spineObject.Asset = "MyModule:Goblins";
 %spineObject.Skin = "GoblinGirl";
@@ -97,4 +97,4 @@ Using TorqueScript, you can add a Skeleton to your Scene like this:
 MyScene.add(%spineObject);
 ```
 
-A Skeleton also inherits all of the properties typical to a SceneObject. For more information on the fields and methods available to Skeleton objects, see the [Skeleton Guide](Skeleton-Guide) and the [SceneObject Guide](SceneObject-Guide).
+A SkeletonObject also inherits all of the properties typical to a SceneObject. For more information on the fields and methods available to SkeletonObjects, see the [SkeletonObject Guide](SkeletonObject-Guide) and the [SceneObject Guide](SceneObject-Guide).
