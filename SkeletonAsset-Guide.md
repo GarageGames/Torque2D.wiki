@@ -4,7 +4,7 @@ All assets are known engine types that allow instances to be created at runtime.
 
 The SkeletonAsset directs the engine to specific files that are exported from skeletal animation programs. Currently the only program supported is Spine. For a SkeletonAsset to be valid, it must reference two exported files from Spine.
 
-A SkeletonAsset is used in the engine through a "[SkeletonObject](SkeletonObject-Guide)" object.
+A SkeletonAsset is used in the engine through a "[SkeletonObject](SkeletonObject-Guide)".
 
 
 ## TorqueScript Bindings
