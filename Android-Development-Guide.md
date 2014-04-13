@@ -75,3 +75,10 @@ In Eclipse expand the JNI folder and open Application.mk. Here you can change th
 3. The splash screen is a Java dialog that has to be hidden from TorqueScript when the game loads. It is currently in the toys code but if you start with a new script setup you will need to add hideSplashScreen() into your scripts when you want to hide it.
 
 4. Fonts work both from cache generated from the desktop as well as fonts on device (which vary by device and android version) and custom TTF fonts that you can drop into assets/fonts. If you would like to print a list of fonts on your device you can call dumpFontList() and it will print them to LogCat. The font searching on device works by partial name as well. For instance the script use the font Droid so it will pick the first font from your device that has the word Droid in it (which quite a few android device fonts do since its all custom fonts). You can also specify the full font name to make sure it only uses that one. But remember you may have some devices where that font does not exist.
+
+5. Android applications have 4 callbacks specific to the platform. Note #2 covered androidBackButton. The other 3 callbacks are:
+ * onAndroidResignActive - called when the game is no longer the active foreground application
+ * onAndroidBecomeActive - called when the game regains focus and is no longer a background app
+ * onAndroidWillTerminate - called before the general "onExit" callback and before the game is shutdown
+
+ Keep these callbacks in mind when developing your game - the engine does not automatically handle things like pausing any music or other sounds when the app is pushed into the background. You will need to script that functionality yourself.
