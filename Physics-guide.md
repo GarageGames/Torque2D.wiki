@@ -12,7 +12,7 @@ Box2D is a software-only physics engine that provides specialized 2D rigid-body 
 
 [Scene and the "world"](https://github.com/GarageGames/Torque2D/wiki/Physics-guide#scene-and-the-world)
 
-[Bodies, Fixtures, Joints and the SceneObject](https://github.com/GarageGames/Torque2D/wiki/Physics-guide#bodies-fixtures-joints-and-the-sceneobject
+[Bodies, Fixtures, Joints and the SceneObject](https://github.com/GarageGames/Torque2D/wiki/Physics-guide#bodies-fixtures-joints-and-the-sceneobject)
 
 [Position, Angle & Velocities](https://github.com/GarageGames/Torque2D/wiki/Physics-guide#position-angle--velocities)
 
