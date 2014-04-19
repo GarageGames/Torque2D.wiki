@@ -37,6 +37,7 @@
  * [Checkers Tutorial](wiki/Network-Tutorial)
 * Platform Development
  * [Android Development Guide](wiki/Android-Development-Guide)
+ * [Linux Development Guide](wiki/Linux-Development-Guide)
  * [Web Deployment Guide](wiki/Web-Deployment-Guide)
 * [Video Tutorials](http://www.youtube.com/playlist?list=PL2qcFH6DaIoeVS8PH8ouXcOKULMRvVzoW)
 
