@@ -4,7 +4,7 @@ This guide is meant for beginners. We will cover basic TorqueScript techniques a
 
 By the end of this guide, you will have created a functional but simple game and you should be familiar with all of the important Torque2D systems.
 
-> **Please note that this guide is based on the master branch of the Torque 2D MIT engine as of **27/03/13**. The development branch is updated frequently and might contain new functionality which might make the code of this current guide generate errors.**
+> **Please note that this guide is based on the master branch of the Torque 2D MIT engine as of **01/05/14**. The development branch is updated frequently and might contain new functionality which might make the code of this current guide generate errors.**
 
 - This guide will **NOT** go over the specifics of working with the source code and the different compilers.
 - This guide will **NOT** explain every possible use of each system. 
@@ -172,6 +172,8 @@ Copy the following files from your T2D repository root directory to */MyT2DProje
 - Torque2D.exe
 - OpenAL32.dll
 - unicows.dll
+- leap.dll
+- leapd.dll
 
 > **OSX**
 - Torque2D.app
@@ -390,7 +392,7 @@ If we do not define a GuiDefaultProfile, the engine will refuse to create GuiCon
 
 First, let's create a GuiDefaultProfile.
 
-- In the *scripts/gui/* folder, create a new file called guiprofiles.cs.
+- In the *myModule/gui/* folder, create a new file called guiprofiles.cs.
 
 - Type in the following text into guiprofiles.cs :
 
@@ -1296,49 +1298,45 @@ Let's start with the most complicated function, PlayerShip::accelerate.
 Scroll to the bottom of your spaceship.cs file and add the following function :
 
 ```cpp
-function PlayerShip::accelerate(%this)
-{
-   //Get the angle of our spaceship. When the ship is pointing upwards, its Angle is 0.
-   %adjustedAngle = %this.Angle;
-
-//Make sure that the angle is always between 0 and 360 degrees
-if(%adjustedAngle < 0) %adjustedAngle *= -1;
-else if(%adjustedAngle > 0) %adjustedAngle = 360-%adjustedAngle;
-
-//When used as a math operand, % refers to modulo (or modulus) operator
-//This function can be read as %adjusted angle = %adjustedAngle % 360;
-%adjustedAngle %= 360;
-
-//If we are thrusting, shorten our vector
-if(%this.isThrusting)
+function PlayerShip::accelerate(%this)  
 {  
-//Calculate a direction from an Angle and Magnitude
-%ThrustVector= Vector2Direction(%adjustedAngle,35);
-}
-else
-{
-%ThrustVector = Vector2Direction(%adjustedAngle,95);
-
-//We temporarily remove the Damping of Linear Velocity to allow full power!
-%this.setLinearDamping(0.0);
-
-//We temporarily increase the Damping of Angular velocity so that the ship turns slower when at full thrust
-%this.setAngularDamping(2.0);
-}
-
-//Adding our position to the ThrustVector determines the strength of our thrust
-   %MywordX = %this.Position.x + %ThrustVector.x;
-   %MywordY = %this.Position.y + %ThrustVector.y;  
-
-//applyLinearImpulse pushes on our spaceship, using %ThrustVector as the impulse vector.
-//The second parameter is the point in the ship's collision shape used to apply the thrust
-%this.applyLinearImpulse(%ThrustVector, "0 0");
-
-//We are now thrusting, we will set this to false when we release the 'w' key
-%this.isThrusting = true;
-   
-//We create a schedule to repeat this thrust every 100 milliseconds
-%this.thrustschedule = %this.schedule(100,accelerate);   
+    //Get the angle of our spaceship. When the ship is pointing upwards, its Angle is 90.  
+    %adjustedAngle = %this.Angle + 90;  
+  
+    //When used as a math operand, % refers to modulo (or modulus) operator  
+    //This function can be read as %adjusted angle = %adjustedAngle % 360;  
+    %adjustedAngle %= 360;  
+  
+    //If we are thrusting, shorten our vector  
+    if(%this.isThrusting)  
+    {    
+        //Calculate a direction from an Angle and Magnitude  
+        %ThrustVector= Vector2Direction(%adjustedAngle,35);  
+    }  
+    else  
+    {  
+        %ThrustVector = Vector2Direction(%adjustedAngle,95);  
+  
+        //We temporarily remove the Damping of Linear Velocity to allow full power!  
+        %this.setLinearDamping(0.0);  
+  
+        //We temporarily increase the Damping of Angular velocity so that the ship turns slower when at full thrust  
+        %this.setAngularDamping(2.0);  
+    }  
+  
+    //Adding our position to the ThrustVector determines the strength of our thrust  
+    %MywordX = %this.Position.x + %ThrustVector.x;  
+    %MywordY = %this.Position.y + %ThrustVector.y;    
+  
+    //applyLinearImpulse pushes on our spaceship, using %ThrustVector as the impulse vector.  
+    //The second parameter is the point in the ship's collision shape used to apply the thrust  
+    %this.applyLinearImpulse(%ThrustVector, "0 0");  
+  
+    //We are now thrusting, we will set this to false when we release the 'w' key  
+    %this.isThrusting = true;  
+     
+    //We create a schedule to repeat this thrust every 100 milliseconds  
+    %this.thrustschedule = %this.schedule(100,accelerate);     
 }
 ```
 
