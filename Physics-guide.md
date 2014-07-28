@@ -518,13 +518,13 @@ How you organize your Scene, which Scene layers and Scene groups your objects ar
 
 It's worth planning out your Scene groups (and possibly Scene layers if you intend to use them for collisions) before you start the game construction or at least have a place where you note what each group means.  For simply games you can get away with a few groups so their meaning is easy to remember however for more complex games it's worth planning ahead.
 
-Here's a quick example that uses Scene groups.  In this example, Scene group 10 means player and Scene group 20 means enemy:
+Here's a quick example that uses Scene groups.
 
 ```cpp
 // Configure the projectile to collide with anything in collision group 10.
 %projectile = new SceneObject();
 %projectile.createCircleCollisionShape( 1 );
-%projectile.setCollisionGroup( 10 );
+%projectile.setCollisionGroups( 10 );
 
 // Configure the enemy to be in scene group 10.
 %enemy = new SceneObject();
@@ -536,6 +536,15 @@ Here's a quick example that uses Scene groups.  In this example, Scene group 10 
 In this example, the "projectile" collides with the "enemy" object in Scene group 10.  It doesn't matter what Scene layers they are in as the default is to collide with all Scene layers.  In this case we're restricting collision by group.
 
 What is particularly interesting here is that we only had to allow the projectile to collide with the enemy for a collision to occur, we didn't have to configure the enemy to collide with the projectile.
+
+It is important to note the bi-directional nature of collision filtering though. If you want to prevent collisions from occurring, careful planning of groups and/or layers is needed. Using the projectile/enemy example above, consider this change:
+ 
+```cpp
+%projectile.setCollisionGroups(none);
+%projectile.setCollisionLayers(none);
+```
+ 
+The projectile is now set to collide with nothing, regardless of scene group or layer. The enemy is still set at default, which is to collide with everything. In this case, you would filter out the collision of the projectile with the enemy – however, the collision of the enemy with the projectile still takes place! If you want to prevent a collision from happening in both directions, then you need to set the CollisionGroups field on the enemy to not include the scene group of the projectile or one of the objects needs to have their collisions suppressed. Continue reading a few paragraphs down for more information on collision suppression.
 
 To determine if two objects should collide, Torque 2D uses this a specific contact algorithm however, you are free to change this as it is located with in a single method located [here](https://github.com/GarageGames/Torque2D/blob/master/engine/source/2d/scene/ContactFilter.cc)
 
