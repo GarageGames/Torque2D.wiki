@@ -227,6 +227,14 @@ Sets the sprite animation.
 
 Gets the sprite animation.
 
+### setSpriteAnimationFrame (int)
+
+Sets the sprite animation frame.
+
+### getSpriteAnimationFrame ()
+
+Gets the sprite animation frame.
+
 ### clearSpriteAsset ()
 
 Clears any image or animation asset from the sprite.
