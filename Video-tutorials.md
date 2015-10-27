@@ -1,12 +1,3 @@
-Please separate video tutorials using the following format:
-
-## Title
-*by Author Name*
-
-Description of video(s)
-
-Link to video
-
 ## Official Torque 2D YouTube Channel
 *by GarageGames*
 
