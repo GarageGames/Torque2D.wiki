@@ -4,7 +4,7 @@ All assets are known engine types that allow instances to be created at runtime.
 
 The AudioAsset provides a way to refer to a single audio file and deliver background music or sound effects for use within the engine.
 
-For an AudioAsset to be valid, it must contain an audio file in the WAV format with a sample rate of 44100 Hz or lower, 16 bits, and in either stereo or mono.
+For an AudioAsset to be valid, it must contain an audio file in the WAV format with a sample rate of 44100 Hz or lower, 16 bits, and in either stereo or mono. Windows and MacOSX also support OGG format.
 
 # TorqueScript Bindings
 
