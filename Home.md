@@ -47,8 +47,6 @@
 * [Professional Forum](http://www.garagegames.com/community/forums/85)
 * [Google+ Community Page](https://plus.google.com/u/0/communities/118124517940659501789)
 * [IRC](http://www.wsirc.com/?username=gg_newb_***&server=irc.maxgaming.net%3A6667&channel=%23garagegames&autojoin=false&color=%23FFFFFF&dark=false): irc.maxgaming.net#garagegames
-* [Feature Requests](https://garagegames.uservoice.com/forums/194449-torque-2d-mit) at UserVoice
-* [Trello Boards](https://trello.com/torque2dmit)
 
 ### TorqueScript 
 
