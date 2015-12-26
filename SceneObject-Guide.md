@@ -217,6 +217,78 @@ See the [Blending Guide](Blending-Guide) for more information on this field.
 
 ### Scene
 
+## Chronological Target Functions
+
+Besides sounding cool, chronological target functions are functions that gradually change some value of the object until it arrives at a target value. There are currently four categories of these functions to change the object's position, rotation, blend color, and size.
+
+### moveTo (worldPoint X/Y, speed, [autoStop], [snapToTarget], [margin])
+
+Moves an object in the direction of the point at a certain speed. If autoStop is true then object will stop when it is within a certain distance of the point.  If snapToTarget is true then the object will be placed at the point when it is within a certain distance of the point.  And finally you can set that distance with the margin.  Finally, a callback is issued when the object reaches the point.
+
+You should note that the object can be stopped from reaching the point by other forces such as a collision for example. The object will continue to check to see if it has reach the point unless it starts moving away from the point.  If it starts to move away then it will give up and no longer check to see if it has reached the point.
+
+### cancelMoveTo ([autoStop])
+
+Cancels a previous MoveTo command. MoveTo commands are automatically cancelled if the object starts to move away from the target position. If the autoStop is true then the object will stop.
+
+### isMoveToComplete ()
+
+Returns true if the object is not currently seeking a target position.
+
+### rotateTo (angle, speed, [autoStop], [warpToTarget])
+
+Rotates an object toward a certain angle given in degrees at a given rotational velocity. If autoStop is true then the object will stop rotating when it reaches the desired angle.  When first called the object will calculate the amount of time it should take to finish the rotation. If warpToTarget is true then it will automatically set the object's angle to the desired angle after the correct amount of time has passed. A callback is issued when the object reaches the target angle.
+
+It is possible for other forces to slow or otherwise affect the rotation of the object.  In these cases, warpToTarget could cause the object to "jump" to a certain angle.
+
+### cancelRotateTo ([autoStop])
+
+Cancels a previous RotateTo command. If autoStop is true then the object will stop rotating.
+
+### isRotateToComplete ()
+
+Returns true if the object is not currently waiting for a rotateTo command to complete.
+
+### fadeTo (targetColor red/green/blue/alpha, rate)
+
+Sets the rate at which the blend color values will change per second until they reach the target color. Color values will continue to change until the fade is canceled or they arrive at the target color. A callback is produced when the target color is reached.
+
+This function will set the rate of each color value to the same rate so some values might arrive at the target color value before the others. This might cause the blend color of the object not to smoothly adjust from one color to another. 
+
+### fadeToTime (targetColor red/green/blue/alpha, time)
+
+Sets the amount of time in milliseconds that each color value will take to reach the target color. Color values will continue to change until the fade is canceled or they arrive at the target color. A callback is produced when the target color is reached.
+
+Since all color values arrive at the target color at the same time, this might lead to a smoother fade from one color to another.
+
+### cancelFadeTo ()
+
+Stops an object from fading any further to reach the target color.
+
+### isFadeToComplete ()
+
+Returns true if an object is not currently fading towards a target color.
+
+### growTo (targetSize width/height, rate x/y)
+
+Sets the rate at which the size of an object will change in the x and y directions until it reaches a target size. The size will continue to change by the rate until both values have reached the correct size even if the size is changed directly again. A callback will be produced when both values reach the target size. 
+
+This will not affect the size of collision shapes attached to the object. Collision shapes will need to be removed and recreated to change their size so use with caution.
+
+### growToTime (targetSize width/height, time)
+
+Sets the amount of time in milliseconds that both size values will take to reach the target size. This sets the rates for each value so that they both arrive at the target at approximately the same time, however, it is possible to change the size directly again, which will change the amount of time it takes to reach the target size. When both values reach the target size a callback will be produced.
+
+This will not affect the size of collision shapes attached to the object. Collision shapes will need to be removed and recreated to change their size so use with caution.
+
+### cancelGrowTo ()
+
+Stops an object from growing any further to reach the target size.
+
+### isGrowToComplete ()
+
+Returns true if an object is not currently growing towards a target size.
+
 ## TAML Format
 
 Using TorqueScript and the exposed fields or methods described in the previous section, you can programmatically create and configure a SceneObject. You can then export this type to a TAML file or even create a TAML file manually and read it into your game at an appropriate time.
@@ -235,7 +307,7 @@ The same example in JSON format:
 
 ## Additional API
 
-There are 182 script methods available to configure and control a SceneObject. Many of them are set/get methods to exposed fields as detailed above, along with variants that alter those fields in one way or another. For example, let's take the **LinearVelocity** field:
+There are nearly 200 script methods available to configure and control a SceneObject. Many of them are set/get methods to exposed fields as detailed above, along with variants that alter those fields in one way or another. For example, let's take the **LinearVelocity** field:
 
 * setLinearVelocity / getLinearVelocity - sets/gets the linear velocity for both the X and Y axis
 * setLinearVelocityX / getLinearVelocityX - sets/gets the linear velocity for the X axis only
@@ -245,7 +317,7 @@ There are 182 script methods available to configure and control a SceneObject. M
 
 1 field has 10 different methods associated with it. Not all fields have this many variants though.
 
-Another catagory of methods that fall under the SceneObject domain have to do with collision shapes and their properties. See the [Physics Guide](Physics-Guide) for more details on how to setup collision shapes and use them.
+Another category of methods that fall under the SceneObject domain have to do with collision shapes and their properties. See the [Physics Guide](Physics-Guide) for more details on how to setup collision shapes and use them.
 
 The following is a non-exhaustive list of methods that are available to use that don't fall into the above catagories:
 
@@ -261,21 +333,13 @@ Detaches any GuiControl from the object.
 
 Copies one scene object from another scene object. The object being copied needs to be of the same class as the object being copied from.
 
-### moveTo (worldPoint X/Y, speed, [autoStop], [warpToTarget])
-
-### rotateTo (angle, speed, [autoStop], [warpToTarget])
-
-### cancelMoveTo ([autoStop])
-
-### cancelRotateTo ([autoStop])
-
-### isMoveToComplete ()
-
-### isRotateToComplete ()
-
 ### setDebugOn (enum)
 
+Sets debug flags for the object to on as determined by the enum.
+
 ### setDebugOff (enum)
+
+Sets debug flags for the object to off as determined by the enum.
 
 ### safeDelete ()
 
