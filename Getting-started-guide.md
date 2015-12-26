@@ -128,7 +128,7 @@ https://github.com/GarageGames/Torque2D/wiki/Cloning-the-repo-and-working-with-G
 
 # Chapter 2. Compiling the engine
 
-Here are the good news : The engine compiles out of the box, without requiring any additional libraries or setup.
+Here are the good news : In most cases, the engine compiles out of the box, without requiring any additional libraries or setup.
 
 Simply navigate to *T2D\engine\compilers* and load up the solution file for your preferred compiler.
 
@@ -136,12 +136,11 @@ Simply navigate to *T2D\engine\compilers* and load up the solution file for your
 
 * Compile the Debug version if you want the engine to provide some additional information as it runs as well as the possibility to step through code using breakpoints.
 
-> If you want to run the executable in either Release or Debug mode in Visual Studio 2010 or 2012, you will have to manually set  
-the **Working Directory** to where the .exe actually is. You can find this option under
-> - Project
-  - - Properties
-  - Configuration Properties
-  - - Debugging
+> MacOSX will require the Vorbis libraries to compile. You can install them manually or using [HomeBrew](http://brew.sh/) which is easier.  I you have HomeBrew then just run this command in the terminal and you'll be set to go!
+
+    brew install libogg libvorbis --universal
+
+> Installing HomeBrew can also be done with a single command and is definitely the fastest way to get around this speed bump.
   
 Note that the Debug version will run much slower than the Release version, especially when it comes to physics.
 
