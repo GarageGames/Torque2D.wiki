@@ -90,6 +90,8 @@ The SceneObject type exposes the following fields in addition to those it inheri
  * setSleepingCallback (bool) / getSleepingCallback
 * **Scene**
  * addToScene (scene) / removeFromScene (scene) / getScene
+* **CollisionOneWay**
+ * setCollisionOneWay (bool) / getCollisionOneWay
 
 
 The following is a complete description of each of these fields.
@@ -216,6 +218,10 @@ See the [Blending Guide](Blending-Guide) for more information on this field.
 ### SleepingCallback
 
 ### Scene
+
+### CollisionOneWay
+
+Get or sets if one way collisions will be used for edge or chain shapes connected to this object.
 
 ## Chronological Target Functions
 
