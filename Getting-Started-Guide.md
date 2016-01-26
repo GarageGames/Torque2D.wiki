@@ -140,7 +140,7 @@ Note that the Debug version will run much slower than the Release version, espec
 
 Compiling either version will create the appropriate executable file in your T2D directory.
 
-> MacOSX will require the Vorbis libraries to compile. You can install them manually or using [HomeBrew](http://brew.sh/) which is easier.  I you have HomeBrew then just run this command in the terminal and you'll be set to go!
+> MacOSX will require the Vorbis libraries to compile. You can install them manually or using [HomeBrew](http://brew.sh/) which is easier.  If you have HomeBrew then just run this command in the terminal and you'll be set to go!
 
     brew install libogg libvorbis --universal
 
