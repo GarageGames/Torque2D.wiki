@@ -85,3 +85,63 @@ These additional functions give more control over the audio environment, allowin
 * alxSource3f(handle, ALEnum, x, y, z)
 * alxSourcef(handle, ALEnum, value)
 * alxSourcei(handle, ALEnum, value)
+
+# Positional Audio
+Positional Audio allows the engine to change the sound based on the position of the object making the sound relative to the camera. As you might expect, this allows for some very cool effects and can add a deeper level of immersion into a game.
+
+## The Audio Listener
+The first step to using Positional Audio is to set one of your scene windows as the listener.
+
+    MySceneWindow.setAudioListener(true);
+
+You'll have to manually enable this functionality in script.  Having more than one scene window be the active listener in script will cause unpredictable behavior as they both try to update the position of the listener.  Ensure that only one window is the listener.  Zooming is also ignored by Positional Audio.
+
+## Playing a Sound
+To play a sound directly at the position of any object, simply call playSound on that object and pass in the name of the AudioAsset.
+
+    MySceneObject.playSound("ToyAssets:SuperCoolSoundAssetID");
+
+This will play the sound and dispose of it when complete. To create a looping sound, an AudioDescription will need to be passed in as a second parameter.  An AudioDescription is a special object that gives various additional information about a sound.  Here is an example AudioDescription:
+
+    new AudioDescription(MY_ADESC) {
+        is3D = true;
+        isLooping = true;
+        ReferenceDistance = 25.0;
+        MaxDistance = 100.0;
+    };
+
+## Audio Debug Mode
+You can see a simple visualization mode for audio sources played using Positional Audio:
+
+    MyScene.setDebugOn("audio");
+
+The debug only illustrates the MaxDistance and ReferenceDistance as circles and might help determine why a sound is not working as expected.
+
+## Additional Notes on Usage
+### Off Screen Sounds
+OpenAL automatically performs automatic culling of sounds which should not be heard.  If a non-looping sound is started outside of the listener's range, it will not be created. You can easily circumvent this by having an AudioDescription with a larger MaxDistance.
+
+### Multiple Sounds
+By default, the OpenAL implementation will detect how many audio sources can be played at the same time.  The default is 16 but this depends on the audio hardware.
+
+Also, loading all sounds at once will cause framerate stutters, even if they are preloaded. One way to solve this is by spreading out the creation code for your objects by 20-50 milliseconds by using scheduling functions.  You might also consider using a non-animated loading screen.
+
+Having multiple sounds at maximum volume (1.0) directly in front of the listener will cause distortion.
+
+### Stereo and Mono
+Positional Audio sounds should by monophonic. Never try to pan stereo sounds as doing so can cause glitches and may damage audio equipment.  Sounds that are played with the regular Audio API are free to be Stereo sounds.  Plan ahead.
+
+# Positional Audio API
+These functions are members of the SceneObject class that are used with Positional Audio.
+
+## PlaySound(AudioAssetID, AudioDescription)
+Plays a sound at the sceneObject's position.  The AudioDescription is optional.  A default AudioDescription will be used if one is not supplied. The new sound will change it's position with the object.
+
+## StopSound(SoundIndex)
+Takes the zero-based sound index of a sound playing at this object's position and stops the sound.
+
+## GetSoundCount()
+Returns the number of sounds playing at this object's position.
+
+## GetSoundatIndex(SoundIndex)
+Returns a handle to the sound specified by the SoundIndex. The handle can then be used to perferom any OpenAL operation on it.
