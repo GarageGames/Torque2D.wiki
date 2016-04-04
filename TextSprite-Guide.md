@@ -1,5 +1,3 @@
-**NOTE:** The TextSprite class will not be available until version 3.3, which is currently in the development branch. You are welcome (encouraged even) to try it out and report any problems before it goes live. Like the TextSprite, this Guide is also in development. Until this goes live you can use the ImageFont class for text.
-
 # Introduction
 
 All scene objects are known engine types that allow instances to be created at runtime. The "TextSprite", like all other objects, is derived from a base type of "SceneObject". That means it includes all the fields from that type as well as adding its own fields specific to itself.
