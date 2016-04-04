@@ -1,5 +1,3 @@
-**Note:** The FontAsset will be introduced in version 3.3 of the engine which is currently available in the development branch.
-
 # Introduction
 
 All assets are known engine types that allow instances to be created at runtime. The "FontAsset", like all assets, is derived from a base type of "[AssetBase](AssetBase-Guide)". That means it includes all the fields from that type as well as adding its own fields specific to itself.
