@@ -1,4 +1,4 @@
-**NOTE:** As of version 3.3, which is currently in the development branch, ImageFont has been replaced by TextSprite and FontAsset. TextSprite supports variable width characters and text wrapping, along with a host of other useful features.
+**NOTE:** As of version 3.3, ImageFont has been replaced by TextSprite and FontAsset. TextSprite supports variable width characters and text wrapping, along with a host of other useful features.
 
 # Introduction
 
