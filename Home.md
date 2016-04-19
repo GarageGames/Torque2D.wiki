@@ -52,7 +52,7 @@
 
 * [TorqueScript Overview](wiki/TorqueScript-Overview)
 * [TorqueScript Reference](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/index.html) (Doxygen)
-    * [TorqueScript Syntax](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/md_syntax_ScriptPage.html)
+    * [TorqueScript Syntax](https://github.com/GarageGames/Torque2D/wiki/TorqueScript-Syntax)
     * [Engine Functions](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/modules.html)
     * [Engine Classes](http://garagegames.github.com/Torque2D/TorqueScriptDocs/html/classes.html)
 
