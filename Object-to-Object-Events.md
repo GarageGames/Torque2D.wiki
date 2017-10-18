@@ -87,4 +87,4 @@ Removes all listeners from the object.
 
 ### PostEvent(eventName, data)
 
-Calls the script function on<eventName> on all listening objects.  So an event like Jump will call onJump for all listeners if such a function exists.  Optional data can be included that will be passed to the listener.  If a listener does not have a matching function for an event, then it will be safely skipped.
+Calls the script function onEventName for all listening objects.  So an event like Jump will call onJump for all listeners if such a function exists.  Optional data can be included that will be passed to the listener.  If a listener does not have a matching function for an event, then it will be safely skipped.
