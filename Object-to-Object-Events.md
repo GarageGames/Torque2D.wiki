@@ -2,7 +2,7 @@
 
 # Introduction
 
-Object to Object Events (oto events) allows any object listen to events raised by any other object.  This functionality is built into the SimObject class in the engine from which all classes derive so it works equally well with ScriptObjects, Scenes, and GuiControls.  There's very little setup and it's extremely simple to use.
+Object to Object Events (oto events) allows any object to listen to events raised by any other object.  This functionality is built into the SimObject class in the engine from which all classes derive so it works equally well with ScriptObjects, Scenes, and GuiControls.  There's very little setup and it's extremely simple to use.
 
 # Basic Example
 
