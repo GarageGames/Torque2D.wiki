@@ -1,5 +1,3 @@
-> Object to Object Events is a new feature in Torque2D and is currently only available in the development branch.
-
 # Introduction
 
 Object to Object Events (oto events) allows any object to listen to events raised by any other object.  This functionality is built into the SimObject class in the engine from which all classes derive so it works equally well with ScriptObjects, Scenes, and GuiControls.  There's very little setup and it's extremely simple to use.
