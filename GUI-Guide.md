@@ -74,4 +74,3 @@ This list is also a work in progress. These are grouped with similar controls to
 ## GuiTextListCtrl
 ## GuiTickCtrl
 ## GuiTreeViewCtrl
-## GuiTypes
