@@ -34,15 +34,15 @@ Go to your original Torque2D project directory and then into the folder `tutoria
 
 Make a copy of this starter template to any place you’d like to keep your project -- somewhere you can start a new project and almost certainly *not* in the `tutorials` directory itself.  Before any changes, you should have the following setup:
 
-![tutorial base in finder](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/fish tutorial raw.png)
+![tutorial base in finder](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/fish_tutorial_raw.png)
 
 Inside of this project, there is a starter module named `DeadlyReef`.  This will not be enough, however.  We’ll need a copy of the `AppCore` and a copy of the `TropicalAssets` from the main Torque2D project directory.  Go back to your Torque2D/modules directory and copy these to your project.  Here is a list of all the modules in your main Torque2D module directory.  The two we want are highlighted:
 
-![tutorial base in finder](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/modules to copy.png)
+![tutorial base in finder](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/modules_to_copy.png)
 
 You should now have the following layout in your copy of the fishTutorialBase:
 
-![tutorial base in finder](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/copied modules.png)
+![tutorial base in finder](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/copied_modules.png)
 
 Finally, you will also need a copy of the engine itself to reside in the top directory of your project.  Assuming you have obtained or built the Torque2D engine, copy it to this starter directory.  That is, copy the following files to your top-level directory, depending on your operating system:
 
@@ -56,7 +56,7 @@ Finally, you will also need a copy of the engine itself to reside in the top dir
 
 Your final setup should look as follows (on Mac in the picture):
 
-![tutorial base in finder](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/ready tutorial.png)
+![tutorial base in finder](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/ready_tutorial.png)
 
 Already, your project should run!  If all was copied correctly, you should be able to run and see the following scene.
 
@@ -114,7 +114,7 @@ First, let’s just try it and see what happens.  Edit your `DeadlyReef/main.cs`
 
 ```cpp
     In DeadlyReef/main.cs:
-    
+
     function DeadlyReef::create( %this )
     {
        // … not showing some of the code to save space
@@ -141,7 +141,7 @@ Go to the `DeadlyReef::spawnPlayerFish` function and add the following two lines
         %controls = ShooterControlsBehavior.createInstance();
         %fish.addBehavior(%controls);       
 
-        mainScene.add( %fish ); 
+        mainScene.add( %fish );
     }
 ```
 
@@ -178,7 +178,7 @@ Go into the `movement` directory and open the `ShooterControls.cs` file.  A comm
 
 ```cpp
     In ShooterControls.cs
-    
+
     if (!isObject(ShooterControlsBehavior))
     {
         %template = new BehaviorTemplate(ShooterControlsBehavior);
@@ -233,7 +233,7 @@ Let’s tweak our behavior and discover a new field `owner`.  You may have notic
 
 ```cpp
     In ShooterControls.cs
-    
+
     function ShooterControlsBehavior::updateMovement(%this)
     {
         %flip = %this.right - %this.left < 0;
@@ -265,7 +265,7 @@ Always going for the quickest visually rewarding test, we’ll put the food scen
 
 ```cpp
     In DeadlyReef/main.cs
-    
+
     function DeadlyReef::spawnFishFood()
     {
         %food = new Sprite()
@@ -278,12 +278,12 @@ Always going for the quickest visually rewarding test, we’ll put the food scen
             SceneGroup = "10";
             CollisionCallback = true;
         };
-    
+
         %food.createPolygonBoxCollisionShape(5, 5);
         %food.setCollisionShapeIsSensor(0, true);
         // fish food need only collide with walls
         %food.setCollisionGroups( 15 );
-        mainScene.add( %food ); 
+        mainScene.add( %food );
     }
 ```
 
@@ -291,7 +291,7 @@ Go to you `create` function in the same file and add a call to your new function
 
 ```cpp
     In DeadlyReef/main.cs
-    
+
     ...
     DeadlyReef.spawnPlayerFish();
 
@@ -302,11 +302,11 @@ Go to you `create` function in the same file and add a call to your new function
 
 You can now run it and see the food.  That little bubble will be our food.  (Any image asset in a pinch!)
 
-[![Fish Food](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_still fish food_thumb.png)](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_still fish food.png)
+[![Fish Food](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_still_fish_food_thumb.png)](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_still_fish_food.png)
 
 Let’s check a few things in that code.  We create a Sprite with an image asset on it.  (We don’t have an animation for this object.)  We place it in a scene layer so that it is drawn between the front and back rocks giving it a nice effect.  (That is, we use layer 15.  You can look at the `buildAquarium` code to see which layers the rocks are in.)  We used the same layer as the fish but this wasn’t strictly necessary.  Then we gave it a `group` setting of 10, which has not been used yet.  This is because we plan to set up collisions between our fish and this food and it seems reasonable to have them in different groups.  The food will need a collision callback as you’ll soon see, so it has been turned on.
 
- 
+
 So far, so good.  We have two equally important things to do:  Make the food drift so it will be fun to chase; and make the seahorse capable of eating the food.
 
 ### Making the Fish Food Drift
@@ -317,7 +317,7 @@ Now that we have created the script file, we need to make sure it gets included 
 
 ```cpp
     In DeadlyReef/main.cs
-    
+
     exec("./scripts/behaviors/movement/shooterControls.cs");
     exec("./scripts/behaviors/movement/drift.cs");
 ```
@@ -326,7 +326,7 @@ You could run it now and make sure your log does not have any new errors in it. 
 
 ```cpp
     In drift.cs
-    
+
     if (!isObject(DriftBehavior))
     {
         %template = new BehaviorTemplate(DriftBehavior);
@@ -361,14 +361,14 @@ That wasn't *too* many lines for a new BehaviorTemplate that provides a new inde
 
 ```cpp
     In DeadlyReef/main.cs
-    
+
     ...
     %food.setCollisionGroups( "15" );
 
     %move = DriftBehavior.createInstance();
     %food.addBehavior(%move);
 
-    mainScene.add( %food ); 
+    mainScene.add( %food );
     ...
 ```
 
@@ -491,7 +491,7 @@ Congratulations!  You just created your first scene object with more than one be
 
 ```cpp
     In lifeTimer.cs
-    
+
     if (!isObject(LifeTimerBehavior))
     {
         %template = new BehaviorTemplate(LifeTimerBehavior);
@@ -541,7 +541,7 @@ Here we added a new `BehaviorTemplate`, an initialize function (`onBehaviorAdd`)
 
 ```cpp
     In lifeTimer.cs
-    
+
     function LifeTimerBehavior::updateLifeSize(%this)
     {
         %sizeRatio = %this.life / 100;
@@ -557,7 +557,7 @@ First we create a local variable called `%sizeRatio`. We original saved our size
 
 ```cpp
     In lifeTimer.cs
-    
+
     function LifeTimerBehavior::die(%this)
     {
         %this.owner.setFlipY(true);
@@ -571,7 +571,7 @@ As a visual of our fish's death, we flip its Y direction so it is upside-down. W
 
 ```cpp
     In lifeTimer.cs
-    
+
     function LifeTimerBehavior::lowerLife(%this)
     {
         %this.modifyLife(-%this.burnPoints);
@@ -599,7 +599,7 @@ To fix this, you are about to do your first cross-behavior callback.  Movement i
 
 ```cpp
     In LifetimerBehavior.cs
-    
+
     function LifeTimerBehavior::die(%this)
     {
         ...
@@ -614,7 +614,7 @@ Go to your `ShooterControlsBehavior` and add the following method
 
 ```cpp
     In ShooterControlsBehavior
-    
+
     function ShooterControlsBehavior::blockControls(%this)
     {
         %this.override = true;
@@ -625,7 +625,7 @@ Also add the following lines to the beginning of updateMovement in the same file
 
 ```cpp
     In ShooterControlsBehavior
-    
+
     function ShooterControlsBehavior::updateMovement(%this)
     {
         if (%this.override)
@@ -649,11 +649,11 @@ For this experiment, we’ll put the nutritional value of the food directly in t
 
 ```cpp
     In DeadlyReef/main.cs
-    
+
     function DeadlyReef::spawnFishFood(%this, %count)
     {
         ....
-    
+
         %food.nutrition = 10;
     }
 ```
@@ -698,7 +698,7 @@ Let's make the behavior first.  Go into `DeadlyReef/main.cs` and add `exec` the 
 
 ```cpp
     In DeadlyReef/main.cs
-    
+
     exec("./scripts/behaviors/movement/shooterControls.cs");
     exec("./scripts/behaviors/movement/drift.cs");
     exec("./scripts/behaviors/movement/meander.cs");
@@ -713,11 +713,11 @@ Now go to `DeadlyReef/behaviors/movement` and add the code below to a new script
     if (!isObject(MeanderBehavior))
     {
         %template = new BehaviorTemplate(MeanderBehavior);
-    
+
         %template.friendlyName = "Meander";
         %template.behaviorType = "Movement";
         %template.description  = "Meander from left to right.  Provide a Recycle Feature";
-    
+
         %template.addBehaviorField(minSpeed, "Minimum speed to meander", float, 5.0);
         %template.addBehaviorField(maxSpeed, "Maximum speed to meander", float, 15.0);
     }
@@ -737,7 +737,7 @@ Now go to `DeadlyReef/behaviors/movement` and add the code below to a new script
     function MeanderBehavior::onBehaviorAdd(%this)
     {
         %speed = getRandom(%this.minSpeed, %this.maxSpeed);
-    
+
         if (getRandom(0, 10) > 5)
         {
             %this.owner.setLinearVelocityX(%speed);
@@ -749,15 +749,15 @@ Now go to `DeadlyReef/behaviors/movement` and add the code below to a new script
             %this.owner.setFlipX(true);
         }
     }
-        
+
     function MeanderBehavior::recycle(%this, %side)
     {
         // Fish has turned around, so set a new random speed
         %speed = getRandom(%this.minSpeed, %this.maxSpeed);
-    
+
         %this.owner.setLinearVelocityY(getRandom(-3, 3));
         %this.owner.setPositionY(getRandom(-15, 15));
-    
+
         if (%side $= "left")
         {
             %this.owner.setLinearVelocityX(%speed);
@@ -777,7 +777,7 @@ We just need the new fish.  So go into DeadlyReef/main.cs and add the following 
 
 ```cpp
     In DeadlyReef/main.cs
-    
+
     for (%i = 0; %i < 2; %i++)
         DeadlyReef.spawnFishFood();
 
@@ -795,9 +795,9 @@ And then provide the `spawnEnemyFish` that was just called at the bottom of the 
         %position = getRandom(-55, 55) SPC getRandom(-20, 20);
         %index = getRandom(0, 5);
         %anim = getUnit(getFishAnimationList(), %index, ",");
-    
+
         %fishSize = getFishSize(%anim);
-    
+
         %fish = new Sprite()
         {
             Animation = %anim;
@@ -808,15 +808,15 @@ And then provide the `spawnEnemyFish` that was just called at the bottom of the 
             SceneGroup = "14";
             CollisionCallback = true;
         };
-    
+
         %fish.createPolygonBoxCollisionShape( %fishSize );
         %fish.setCollisionShapeIsSensor(0, true);
         %fish.setCollisionGroups( "10 15" );
         %fish.fixedAngle = true;
-        
+
         %move = MeanderBehavior.createInstance();
         %fish.addBehavior(%move);
-    
+
         mainScene.add( %fish );
     }
 ```
@@ -825,7 +825,7 @@ We have already added the MeanderBehavior to the enemy fish. You should be set t
 
 [![Clean Start](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_competition_thumb.png)](https://raw.github.com/wiki/GarageGames/Torque2D/Behavior_Tutorial_Images/figure_competition.png)
 
-This concludes the behavior tutorial.  As a quick review, we have learned how to 
+This concludes the behavior tutorial.  As a quick review, we have learned how to
 
 * Borrow modules to get a quick asset boost
 * Create and understand a `BehaviorTemplate`
