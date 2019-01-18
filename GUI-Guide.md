@@ -76,8 +76,8 @@ This class is not actually a GuiControl. Instead it holds a handful of common va
 * **fillColorHL** - The HL stands for HighLight. This color is typically used when a control is selected.
 * **fillColorNA** - The NA means "not available". This color is used for disabled controls.
 
-* **border** - An integer value. Zero typically means no border. Higher values can mean different things to different controls such as different types of borders.
-* **borderThickness** - The number of pixels thick that border should be.
+* **border** - An integer value. Zero means no border. Other values can mean different things to different controls such as different types of borders. See details about each control below.
+* **borderSize** - The number of pixels thick that border should be. Before version 4.0, this was called borderThickness and was generally ignored by the engine.
 * **borderColor, borderColorHL, and borderColorNA** - The color of the border with selected and disabled variants.
 
 * **bevelColorHL** - Used by some controls that show a bevel. This is the HighLight color.
@@ -110,6 +110,33 @@ Up to this point, we've covered in a general way how the Gui system works. This 
 _This section is still under construction. Although incomplete, we hope you will find some of this useful._
 
 ## GuiControl
+All controls inherit from the GuiControl. In most cases, the only reason to use the GuiControl directly is as a container to hold other controls. The GuiControl renders with a background based on the fillColor and can optionally include a border. Things get a bit complicated with the border. There are 7 options to create the border which use the "border" value in the profile. They are documented here with pictures. This profile is used in the pictures:
+
+    GuiControlProfile(DemoProfile)
+    {
+	    opaque = true;
+	    fillColor = "40 44 52 255";
+
+	    border = 1; //This value determines the type of border. A value of 0 mean no border.
+	    borderColorHL = "244 184 0 255";
+	    borderColor = "0 0 0 60";
+	    borderColorNA = "187 0 0 255";
+	    borderSize = 4;
+
+	    bevelColorHL = "255 255 255 60";
+	    bevelColorLL = "0 0 0 90";
+    };
+
+### Border 1: Standard
+This is a standard border that works as you would expect. The fillColor appears under the border. The borderSize determines the thickness of the border and borderColor is used for its color.
+
+![Border1 Example](https://raw.github.com/wiki/GarageGames/Torque2D/border1.png)
+
+### Border 2: Pillow Emboss
+This border uses bevelColorHL and bevelColorLL to create a "pillow" effect. It makes it appear as if the control is sinking into the background and sticking up a little. The lines take two pixels on each side and cannot be changed with borderSize. They are drawn over the fillColor. Prior to version 4.0, this used borderColorNA instead of bevelColorLL.
+
+![Border2 Example](https://raw.github.com/wiki/GarageGames/Torque2D/border2.png)
+
 ## GuiCanvas
 ## SceneWindow
 ## GuiButtonCtrl
