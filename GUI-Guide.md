@@ -130,12 +130,12 @@ All controls inherit from the GuiControl. In most cases, the only reason to use 
 ### Border 1: Standard
 This is a standard border that works as you would expect. The fillColor appears under the border. The borderSize determines the thickness of the border and borderColor is used for its color.
 
-![Border1 Example](https://raw.github.com/wiki/GarageGames/Torque2D/border1.png)
+![Border1 Example](https://raw.github.com/wiki/GarageGames/Torque2D/GUI_Images/border1.png)
 
 ### Border 2: Pillow Emboss
 This border uses bevelColorHL and bevelColorLL to create a "pillow" effect. It makes it appear as if the control is sinking into the background and sticking up a little. The lines take two pixels on each side and cannot be changed with borderSize. They are drawn over the fillColor. Prior to version 4.0, this used borderColorNA instead of bevelColorLL.
 
-![Border2 Example](https://raw.github.com/wiki/GarageGames/Torque2D/border2.png)
+![Border2 Example](https://raw.github.com/wiki/GarageGames/Torque2D/GUI_Images/border2.png)
 
 ## GuiCanvas
 ## SceneWindow
