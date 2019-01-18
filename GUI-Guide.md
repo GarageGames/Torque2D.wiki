@@ -110,7 +110,7 @@ Up to this point, we've covered in a general way how the Gui system works. This 
 _This section is still under construction. Although incomplete, we hope you will find some of this useful._
 
 ## GuiControl
-All controls inherit from the GuiControl. In most cases, the only reason to use the GuiControl directly is as a container to hold other controls. The GuiControl renders with a background based on the fillColor and can optionally include a border. Things get a bit complicated with the border. There are 7 options to create the border which use the "border" value in the profile. They are documented here with pictures. This profile is used in the pictures:
+All controls inherit from the GuiControl. In most cases, the only reason to use the GuiControl directly is as a container to hold other controls. The GuiControl renders with a background based on the fillColor and can optionally include a border. Things get a bit complicated with the border. There are 7 options to create the border which use the "border" value in the profile. They are documented here with pictures. This profile is used in the examples:
 
     GuiControlProfile(DemoProfile)
     {
@@ -136,6 +136,31 @@ This is a standard border that works as you would expect. The fillColor appears 
 This border uses bevelColorHL and bevelColorLL to create a "pillow" effect. It makes it appear as if the control is sinking into the background and sticking up a little. The lines take two pixels on each side and cannot be changed with borderSize. They are drawn over the fillColor. Prior to version 4.0, this used borderColorNA instead of bevelColorLL.
 
 ![Border2 Example](https://raw.github.com/wiki/GarageGames/Torque2D/GUI_Images/border2.png)
+
+### Border 3: Inner Disabled bevel
+This color is an inner bevel with the borderColorNA color used on one of the borders. The other borders use bevelColorHL, bevelColorLL, and borderColor. The value of borderSize is ignored. The borders are drawn over the fill color.
+
+![Border3 Example](https://raw.github.com/wiki/GarageGames/Torque2D/GUI_Images/border3.png)
+
+### Border 4: Outer Bevel
+This is a simple outer bevel that users bevelColorHL, bevelColorLL, and borderColor to make a thin border. BorderSize is ignored and the borders are drawn over the fillColor.
+
+![Border4 Example](https://raw.github.com/wiki/GarageGames/Torque2D/GUI_Images/border4.png)
+
+### Border 5: Unfilled
+This border is exactly like the standard border except that the fill color does not appear behind the border. The border uses borderColor and borderSize. This border ignored borderSize before version 4.0.
+
+![Border5 Example](https://raw.github.com/wiki/GarageGames/Torque2D/GUI_Images/border5.png)
+
+### Border 6: Top Left
+This draws a single line using the borderColor on the left and top of the control. The border is drawn over the fillColor. BorderSize is ignored.
+
+![Border6 Example](https://raw.github.com/wiki/GarageGames/Torque2D/GUI_Images/border6.png)
+
+### Border 7: Bottom Right
+This draws a single line using the borderColor on the right and bottom of the control. The border is drawn over the fillColor. BorderSize is ignored.
+
+![Border7 Example](https://raw.github.com/wiki/GarageGames/Torque2D/GUI_Images/border7.png)
 
 ## GuiCanvas
 ## SceneWindow
