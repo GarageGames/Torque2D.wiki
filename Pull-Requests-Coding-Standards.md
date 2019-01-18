@@ -216,8 +216,9 @@ Torque2D currently supports several platforms
 - PC
 - OSX
 - iOS
-
-As time goes on, even more platforms will be supported, which is why it is extremely important that code modifications make use of the platform layer.
+- Android
+- Linux
+- Web through Emscripten
 
 Whenever possible, we should strive to keep the same functionality across all platforms.
 
