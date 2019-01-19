@@ -137,7 +137,7 @@ This border uses bevelColorHL and bevelColorLL to create a "pillow" effect. It m
 
 ![Border2 Example](https://raw.github.com/wiki/GarageGames/Torque2D/GUI_Images/border2.png)
 
-### Border 3: Inner Disabled bevel
+### Border 3: Inner Disabled Bevel
 This color is an inner bevel with the borderColorNA color used on one of the borders. The other borders use bevelColorHL, bevelColorLL, and borderColor. The value of borderSize is ignored. The borders are drawn over the fill color.
 
 ![Border3 Example](https://raw.github.com/wiki/GarageGames/Torque2D/GUI_Images/border3.png)
@@ -162,8 +162,22 @@ This draws a single line using the borderColor on the right and bottom of the co
 
 ![Border7 Example](https://raw.github.com/wiki/GarageGames/Torque2D/GUI_Images/border7.png)
 
+Keep in mind that child controls can choose to render their borders differently.
+
 ## GuiCanvas
+The GuiCanvas is a very special control that sits at the root of the GuiControl tree. Normally, there is only one canvas - named variable aptly called "Canvas". This is initiated through createCanvas(). The canvas can then set a GuiControl as its content and show additional GuiControls as dialogs. Details of all the functions available to the canvas can be found in the Doxygen documentation. A simple review of the code shows that the canvas does not use a GuiControlProfile at all. Like other controls, it uses position and extent.
+
 ## SceneWindow
+This is the only GuiControl that doesn't start with "Gui" so you know it's special! As it turns out, the concept of the SceneWindow is extremely important to developing with T2D which is why is already covered in the [Getting Started Guide](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-7-creating-and-using-a-scenewindow). To summarize, the SceneWindow is a GuiControl that renders a Scene to the screen. The various functions of the SceneWindow are covered by the Doxygen documentation.
+
+The SceneWindow uses its profile's font and fontColor to render metrics. The background of the metrics banner uses the fillColor.
+
+The position and extent of the SceneWindow is also important. When the extent of the SceneWindow changes, it will not adjust the camera area covering the scene. If the ratio of width to height for the scene does not match that of the camera then the image will appear stretched. To combat this, you should respond to the onExtentChange() callback and adjust the area of the camera to match the new extent.
+
+    MySceneWindow::onExtentChange(%this, %bounds)
+
+The new bounds for the SceneWindow are passed into this callback. This is a space-separated string that contains positionX, positionY, width, and height.
+
 ## GuiButtonCtrl
 ## GuiButtonBaseCtrl
 ## GuiBitmapButtonCtrl
