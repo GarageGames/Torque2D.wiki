@@ -32,15 +32,15 @@ Here %myDialog also contains a GuiControl. This dialog could actually cover the 
 These are properties that exist on every control because they inherit them from GuiControl. It's super important to understand these so we'll cover them here before we get to the master list.
 
 ### Position
-This is the position of the top left corner of the control with (0,0) being the top left corner of its parent control. Larger y positions are further down the screen. This matches the way most screen/window positioning works in most operating systems, but it is backwards from the way a Scene works.
+This is the position of the top left corner of the control with (0,0) being the top left corner of its parent control's content area (i.e. the parent's area after applying margin, border, and padding). Larger y positions are further down the screen. This matches the way most screen/window positioning works in most operating systems, but it is backwards from the way a Scene works.
 
 ### Extent and MinExtent
-This is the width and height of the control. The extent will change automatically when its parent's extent changes based on the values of HorizSizing and VertSizing which are covered next. There's also a callback when the extent changes called onExtentChange(). It is important for SceneWindows to catch this to adjust their camera ratio. More on that in the SceneWindow section below. As you would expect, MinExtent is the smallest that the control can become.
+This is the width and height of the control. The extent will change automatically when its parent's extent changes based on the values of HorizSizing and VertSizing which are covered next. There's also a callback when the extent changes called onExtentChange(). It is important for SceneWindows to catch this to adjust their camera ratio. More on that in the SceneWindow section below. As you would expect, MinExtent is the smallest possible extent.
 
 ### HorizSizing and VertSizing
 Here's where things get confusing. These settings determine how a control is repositioned and resized when its parent is resized. This is based on its related size/position when it is added to its parent. The possible options are center, relative, left/top, right/bottom, and width/height.
 
-1. Center: The control will stay centered in its containing parent. The extent of the object will not change - only the position.
+1. Center: The control will stay centered in its containing parent. The extent of the object will not change - only the position. You should note that the control will not start centered but will center if the parent is resized.
 2. Relative: The control will maintain the same position and extent to its parent. So if the parent doubles in size so will the control. Also the distance between the edges will double. Basically this matches zooming in and out on the GUI.
 3. Left/Top and Right/Bottom: Any change to the parent's size will be applied to the distance between the control and the specified edge which effectively anchors the control to the opposite edge.
 4. Width/Height: These settings allow the only extent of the control to change. So the control will remain the same number of pixels from the edges of its parent. This is kind of like anchoring the control to both edges.
@@ -74,7 +74,7 @@ This class is not actually a GuiControl. Instead it holds a handful of common va
 * **mouseOverSelected** - True if a control becomes "selected" when the mouse is over it.
 * **modal** - This generally only applies top level controls that are pushed onto the Canvas with pushDialog(). True means that it will allow events that it doesn't consume to pass to the dialog or screen below it in the stack. False means that it will consume all events. Sounds scary...
 
-* **opaque** - This is true if the object is not completely translucent. The fillColor will only be used if opaque is true. This does not affect border rendering.
+* **opaque** - This is true if the object is not completely translucent. The fillColor will only be used if opaque is true. This does not affect border rendering. Defaults to true.
 * **fillColor** - Normally this is used for the background of the control.
 * **fillColorHL** - The HL stands for HighLight. This color is typically used when a control is hovered over. There are variations for font colors and borders that match this as well.
 * **fillColorSL** - The SL stands for Selected. Use of this color is control specific.
@@ -89,11 +89,11 @@ This class is not actually a GuiControl. Instead it holds a handful of common va
 * **fontColorHL, fontColorSL, and fontColorNA** - The variant font colors for HighLight, Selected, and Not Active.
 * **fontColorLink and fontColorLinkHL** - As the name suggests, some controls use this to render links and HighLighted links.
 * **fontCharset** - Possible values are: ANSI, SYMBOL, SHIFTJIS, HANGEUL, GB2312, CHINESEBIG5, OEM, JOHAB, HEBREW, ARABIC, GREEK, TURKISH, VIETNAMESE, THAI, EASTEUROPE, RUSSIAN, MAC, and BALTIC.
-* **justify** - Handles how the font is aligned. Possible values are left, right, or center.
-* **textOffset** - The offset of the text from the position that it would normally be rendered.
+* **align** - Handles how the font is aligned. Possible values are left, right, or center.
+* **vAlign** - The vertical alignment of the font. Possible values are top, middle, or bottom.
+* **textOffset** - The offset of the text from the position that it would normally be rendered. This is typically applied after the text's position has been calculated. You should be careful not to move the text outside of the control or it will be clipped.
 
-* **autoSizeWidth and autoSizeHeight** - True if the control should expand to fit its contents.
-* **returnTab** - True for certain controls will cause the return key to simulate a tab press instead.
+* **returnTab** - True for certain controls will cause the return key to simulate a tab press.
 * **numbersOnly** - The control should only allow numbers. Mostly useful with text edit controls.
 * **cursorColor** - The color of the blinking text cursor in text edit controls.
 
@@ -102,26 +102,29 @@ This class is not actually a GuiControl. Instead it holds a handful of common va
 * **soundButtonDown** - A sound asset that should be played when a button is pressed down. Obviously, not all controls will use this.
 * **soundButtonOver** - A sound asset that should be played when the cursor enters a control.
 
-* **profileForChildren** - The profile to use with children controls (such as the scroll bar on a popup menu) when defined.
+* **profileForChildren** - The profile to use with children elements of the control (such as the scroll bar on a popup menu). This is only used in very specific cases.
 
 ## GuiBorderProfile
-These profiles can be assigned to a GuiControlProfile either as a default border profile that covers all sides, or as a profile that covers a specific side. This allows you to control the look of each side separately from the others. This also has variations for the different control states, allowing you to customize the way each control looks.
-* **border** - An integer stating the size of the border. Use zero for no border.
-* **borderHL, borderSL, and borderNA** - The variations of the size of the border based on the control's state.
-* **borderColor** - The color of the border.
-* **borderColorHL, borderColorSL, borderColorNA** - The variations of the borderColor based on the control's state.
+These profiles can be assigned to a GuiControlProfile either as a default border profile that covers all sides, or as a profile that covers a specific side. This allows you to control the look of each side separately from the others. This also has variations for the different control states, allowing you to customize the way each control looks. The spacing used for borders mimics that of the CSS Box Model with margin on the outside, then borders, then padding and finally content.
+* **margin, marginHL, marginSL, and marginNA** - An integer state the size of the margin with state variations. The area of the visible control will be decreased by the size of the margin. Although nothing is rendered to the margin, it is still part of the control. So a button rendered with a margin of 10 will have an area 10 pixels deep around it that can still be clicked as part of the button. Because of this, you should use small margins for effect and use position and extent if you want to shrink and relocate the control.
+* **border, borderHL, borderSL, and borderNA** - An integer stating the size of the border with state variations. Use zero for no border.
+* **borderColor, borderColorHL, borderColorSL, and borderColorNA** - The color of the border with state variations.
+* **padding, paddingHL, paddingSL, and paddingNA** - An integer stating the size of the padding with state variations. The padding is the distance between the border and the content of the control such as text and child controls.
 * **underfill** - True if the control's fillColor should appear under the border. This really only matters if you decide to use partially transparent colors for your boarder.
+
+### Content or the Inner Rect
+Occasionally in this guide, the content or inner rect of a control will be referred to. This means the area of the control after applying the margin, border, and padding for all sides. Both text and child controls are positioned with in the inner rect. So placing a child control at (0,0) will place the top left corner in the top left corner of the content. In most cases, you will want the inner rect to remain unchanged by the state variations. So for example, if you have a margin of 1 in the normal state and a margin of 0 when the control is hovered, then you should offset the change with a 1 pixel increase in border or padding when the control is hovered. This will keep text from moving around when the control changes states and keep child controls resizing in a consistent way.
 
 # List of Controls
 Up to this point, we've covered in a general way how the Gui system works. This section will take an in depth look at each control. These are grouped with similar controls together. The most important controls come first.
 
 ## GuiControl
-All controls inherit from the GuiControl. In most cases, the only reason to use the GuiControl directly is as a container to hold other controls. The GuiControl renders using the standard fillColor and border settings. Here is an example of a plain GuiControl rendered over the Truck Toy.
+All controls inherit from the GuiControl. In most cases, the only reason to use the GuiControl directly is as a container to hold other controls or to display single lines of text. The GuiControl renders using the standard fillColor and border settings. If you add text to the GuiControl then it will be rendered in the content section of the control. Here is an example of a plain GuiControl rendered over the Truck Toy.
 
 ![GuiControl Example](https://raw.github.com/wiki/GarageGames/Torque2D/GUI_Images/GuiControl.png)
 
 ## GuiCanvas
-The GuiCanvas is a very special control that sits at the root of the GuiControl tree. Normally, there is only one canvas - named variable aptly called "Canvas". This is initiated through createCanvas(). The canvas can then set a GuiControl as its content and show additional GuiControls as dialogs. Details of all the functions available to the canvas can be found in the Doxygen documentation. A simple review of the code shows that the canvas does not use a GuiControlProfile at all. Like other controls, it uses position and extent.
+The GuiCanvas is a very special control that sits at the root of the GuiControl tree. There is only one canvas: a named variable aptly called "Canvas". This is initiated through createCanvas(). The canvas can then set a GuiControl as its content and show additional GuiControls as dialogs. Details of all the functions available to the canvas can be found in the Doxygen documentation. A simple review of the code shows that the canvas does not use a GuiControlProfile at all. Like other controls, it uses position and extent.
 
 ## SceneWindow
 This is the only GuiControl that doesn't start with "Gui" so you know it's special! As it turns out, the concept of the SceneWindow is extremely important to developing with T2D which is why is already covered in the [Getting Started Guide](https://github.com/GarageGames/Torque2D/wiki/Getting-started-guide#chapter-7-creating-and-using-a-scenewindow). To summarize, the SceneWindow is a GuiControl that renders a Scene to the screen. The various functions of the SceneWindow are covered by the Doxygen documentation.
@@ -138,7 +141,6 @@ The new bounds for the SceneWindow are passed into this callback. This is a spac
 This is a common push button. There are several ways to handle clicks on the button, all detailed below.
 
 **Settings**
-* **text** - The button will render the text over the surface of the button within the borders.
 * **command** - The button evaluates the contents of the command string if the button is clicked or otherwise activated. If no command is given, the button instead will call the onAction() callback.
 
 **Callbacks**
@@ -150,11 +152,11 @@ This is a common push button. There are several ways to handle clicks on the but
 * **onAction()** - Called if no command is set after calling onClick().
 
 **Profile Fields Used**
-* **FillColor and Border** - If no bitmap is given, the button is rendered in the same way as the GuiControl and uses fillColor and border settings to do that.
+* **FillColor and Border** - If no bitmap is given, the button is rendered in the same way as the GuiControl and uses fillColor and border settings to do that. However, unlike the GuiControl, the button will use the different states.
 * **Tab** - True allows the button to be selected using the tab key.
 * **canKeyFocus** - Will receive keyboard inputs first if this is true and the button is interacted with.
 * **soundButtonDown and soundButtonOver** - These sounds will be played if useMouseEvents is set to true.
-* **justify** - This will determine how the text is aligned within the button.
+* **align and vAlign** - This will determine how the text is aligned within the button.
 * **bitmap** - A bitmap can be used to render the display of the control. Note that the control will still use the border size to determine text placement. If the bitmap has text on it, then be sure to leave the text field blank. For the bitmap to work, **there must be a full 36 sections** to the bitmap (9 sections for each of the 4 button states). The button states in order are normal, highlight, selected, and disabled. Here is an example magnified x4.
 
 ![GuiButton Bitmap Example](https://raw.github.com/wiki/GarageGames/Torque2D/GUI_Images/buttonBitmapExample.png)
@@ -166,10 +168,10 @@ The checkbox inherits from GuiButtonCtrl. The information for that control still
 
 **Settings**
 * **stateOn** - Set this to true to start the checkbox as checked.
-* **boxOffset** - The offset from the top left corner of the control that the actual checkbox should be rendered. Note that the entire control is still clickable.
-* **boxExtent** - The size in width and height of the actual rendered checkbox. Note that the extent of the box cannot go outside the bounds of the control.
-* **textOffset** - The offset from the top left corner of the control that the text area will begin.
-* **textExtent** - The width and height of the area that the text will be rendered in. Note that the textExtent will not expand outside of the control's extent.
+* **boxOffset** - The offset from the top left corner of the content that the actual checkbox should be rendered. Note that the entire control is still clickable.
+* **boxExtent** - The size in width and height of the actual rendered checkbox. Note that the extent of the box cannot go outside the bounds of the content.
+* **textOffset** - The offset from the top left corner of the content that the text area will begin. This has the same name as a field in the GuiControlProfile but is functionally different.
+* **textExtent** - The width and height of the area that the text will be rendered in. Note that the textExtent will not expand outside of the control's content.
 
 **Callbacks** - Has the same callbacks as GuiButtonCtrl.
 
@@ -192,57 +194,19 @@ The radio button inherits from GuiCheckBoxCtrl so the information about that con
 
 ![GuiButton Bitmap Example](https://raw.github.com/wiki/GarageGames/Torque2D/GUI_Images/radioButtonExample.png)
 
-### GuiImageButtonCtrl: Depreciated
-Inherits from GuiButtonCtrl. This button control actually uses modern assets instead of bitmaps. However, we hope to roll that functionality into the other buttons and remove this one. For now, it is best not to use it in new code.
-
-## GuiSceneObjectCtrl
-## GuiSpriteCtrl
-## GuiScrollCtrl
-## GuiAutoScrollCtrl
-## GuiCtrlArrayCtrl
-## GuiDragAndDropCtrl
-## GuiDynamicCtrlArrayCtrl
-## GuiFormCtrl
-## GuiFrameCtrl
-## GuiGridCtrl
-## GuiPaneCtrl
-## GuiRolloutCtrl
-## GuiStackCtrl
 ## GuiTabBookCtrl
+Everybody knows how tabs work! This control adds tabs to the GUI system. The GuiTabBookCtrl is the main control that is responsible for keeping a list of "pages" and rendering tabs for them. Clicking on the tab switches to the page. Easy right? Tabs can be position on the top, bottom, left or right and have a wealth of rendering options.
+
+Only a GuiTabPageCtrl can be added to the book as a child. To work as intended, the page should have the same extent as the book and be positioned at (0,0). The page and its contents will then be resized to fit the page area when the page is added to the book. For this reason, it is important that the contents of the page are added before the page is added to the book.
+
+**Settings**
+* **tabPosition** - The location of the tabs. Possible values are top, bottom, left or right.
+* **tabProfile** - This is a GuiContentProfile. In addition to the normal profile, which applies to the area behind the tabs, this profile is used to render the tabs themselves.
+* **minTabWidth** - This is the smallest a tab can shrink.
+
+**Profile Fields Used** - In case you missed it, this control has two profiles: profile and tabProfile! The normal profile's border and fill color is applied to the area behind the tabs. This allows you customize the background. The tabs are rendered in the inner rect of the profile. So adding padding to the top border of the profile will add some space between the tabs and the top of the tab section. The tabProfile is applied to the tabs. This includes the fill color, font settings, and border settings. Bitmaps cannot be used yet.
+
 ## GuiTabPageCtrl
-## GuiWindowCtrl
-## GuiControlListPopup
-## GuiDebugger
-## GuiEditCtrl
-## GuiFilterCtrl
-## GuiGraphCtrl
-## GuiImageList
-## GuiMenuBar
-## GuiSeparatorCtrl
-## GuiArrayCtrl
-## GuiBackgroundCtrl
-## GuiBitmapBorderCtrl
-## GuiBitmapCtrl
-## GuiFadeinBitmapCtrl
-## GuiBubbleTextCtrl
-## GuiColorPicker
-## GuiConsole
-## GuiConsoleEditCtrl
-## GuiConsoleTextCtrl
-## GuiInputCtrl
-## GuiListBoxCtrl
-## GuiMessageVectorCtrl
-## GuiMLTextCtrl
-## GuiMLTextEditCtrl
-## GuiMouseEventCtrl
-## GuiPopUpCtrl
-## GuiPopUpCtrlEx
-## GuiProgressCtrl
-## GuiScriptNotifyCtrl
-## GuiSliderCtrl
-## GuiTextCtrl
-## GuiTextEditCtrl
-## GuiTextEditSliderCtrl
-## GuiTextListCtrl
-## GuiTickCtrl
-## GuiTreeViewCtrl
+The only possible child control of the tab book above. The GuiTabPageCtrl is basically a special container. It's profile is used to render the page section of the tab book when the page is active. The page should be set to use the entire area of the book and will be resized as needed. The text set on this control will be used in its matching tab. Here's an image to recap how the book and page work together.
+
+![GuiButton Bitmap Example](https://raw.github.com/wiki/GarageGames/Torque2D/GUI_Images/GuiTabBookCtrl.png)
