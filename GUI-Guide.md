@@ -204,9 +204,39 @@ Only a GuiTabPageCtrl can be added to the book as a child. To work as intended, 
 * **tabProfile** - This is a GuiContentProfile. In addition to the normal profile, which applies to the area behind the tabs, this profile is used to render the tabs themselves.
 * **minTabWidth** - This is the smallest a tab can shrink.
 
-**Profile Fields Used** - In case you missed it, this control has two profiles: profile and tabProfile! The normal profile's border and fill color is applied to the area behind the tabs. This allows you customize the background. The tabs are rendered in the inner rect of the profile. So adding padding to the top border of the profile will add some space between the tabs and the top of the tab section. The tabProfile is applied to the tabs. This includes the fill color, font settings, and border settings. Bitmaps cannot be used yet.
+**Profile Fields Used** - In case you missed it, this control has two profiles: profile and tabProfile! The normal profile's border and fill color is applied to the area behind the tabs. This allows you customize the background. Only the normal state is used so don't both setting the other states (i.e. set border but don't bother with borderHL). The tabs are rendered in the inner rect of the profile. So adding padding to the top border of the profile will add some space between the tabs and the top of the tab section. The tabProfile is applied to the tabs. This includes the fill color, font settings, and border settings with all states. Bitmaps cannot be used yet.
+
+**Methods**
+* **selectPage(%pageIndex)** - Selects the active tab by a zero-based index.
+* **selectPageName(%pageName)** - Selects the active tab by the name that appears on the tab. This is the text or textID field inherited from GuiControl.
 
 ## GuiTabPageCtrl
 The only possible child control of the tab book above. The GuiTabPageCtrl is basically a special container. It's profile is used to render the page section of the tab book when the page is active. The page should be set to use the entire area of the book and will be resized as needed. The text set on this control will be used in its matching tab. Here's an image to recap how the book and page work together.
 
 ![GuiButton Bitmap Example](https://raw.github.com/wiki/GarageGames/Torque2D/GUI_Images/GuiTabBookCtrl.png)
+
+**Settings**
+* **text or textID** - These are inherited from GuiControl, but it's worth noting that the page control uses these values to display the text on the actual tab.
+
+## GuiScrollCtrl
+This control is a simple container with scrollbars if the contents happen to overflow the container. The control's profile will be applied like other controls with margin on the outside, then the border, and last the padding. The actual scrollbars will appear between the border and the padding and the padding will appear within the scrolled area between the child controls and the border. Child controls should always be placed at positive coordinates. The scrollable area will not extend to the left or top past zero.
+
+_Some quick terminology: The scrollbar has arrow buttons on either end of it. The moving part between the arrow buttons is called the thumb. The thumb moves along the track._
+
+**Settings**
+* **scrollBarThickness** - Determines the width or height of a scroll bar. Since the bar is controlled by profiles (more on that later) this represents the thickness of the entire scroll bar including any margin, border, and padding. The scrollbar may not render correctly if these three are greater than the thickness. The arrow buttons are always a perfect square based on the thickness and the thumb will be two times the thickness if constant thumb height is used. If a bitmap is used, then this value is overwritten by the width of the vertical track frame. Defaults to 16 pixels.
+* **showArrowButtons** - If false the arrow buttons will be hidden entirely. Hiding arrow buttons is a common trend in modern applications, but some users prefer to have them available. Defaults to true.
+* **constantThumbHeight** - True if the thumb should be a constant size regardless of scroll area. Thumb will be twice the thickness in this case. If false then the scrollbar will reflect the size of the scroll area.
+* **hScrollBar and vScrollBar** - Determines if these bars are visible. Possible values are alwaysOn, alwaysOff, and dynamic. Dynamic scrollbars will only appear if the contents of the container overflow the content area. If always on and the children fit in the contents, then the bar will appear but will be disabled using the profiles' disabled states. Defaults to alwaysOn.
+* **thumbProfile** - This is the GuiContentProfile that will be applied to the thumb and arrow buttons. This profile is required unless there is a bitmap given.
+* **trackProfile** - This is the GuiContentProfile that will be applied to the track. This profile can be ignored if you prefer an invisible track. It will be ignored if a bitmap is given.
+* **arrowProfile** - This is the GuiContentProfile that will be applied to the arrow buttons. This profile is ignored if the arrow buttons are hidden using showArrowButtons. It is required otherwise, unless a bitmap is used.
+* **bitmap** - If a bitmap is supplied in the main profile, it will be used to render the scrollbar. The provided bitmap must have 39 frames which represent 13 parts of the scrollbar in 3 different states; normal, selected, and disabled. Notice that the highlight state normally used to show that a control has the mouse hovering over it is missing. This might be added at a later point. For now you'll have to use profiles if you want this behavior. The 3 states directly follow each other in the bitmap so for example, the first three frames should be the up arrow in the three states. The 13 parts of the scrollbar are the up arrow, down arrow, vbar top cap, vbar center, vbar bottom cap, vertical track, left arrow, right arrow, hbar left cap, hbar center, hbar right cap, horizontal track, and the corner.
+
+**Profile Fields Used**
+The scrollbar has four different profiles! The main profile applies to the body of the control and includes the margin, border, and padding in the normal state. Fonts and other states are ignored. The trackProfile uses the margin, border and padding of the normal and disabled states. The arrowProfile and thumbProfile both use the margin, border, and padding of all four states. Additionally, the arrowProfile uses the font colors of the four states to color the arrows which are drawn within the content of the arrow buttons.
+
+**Methods**
+* **scrollToTop, scrollToBottom, scrollToLeft, scrollToRight, and scrollToPosition** - Allows you to change the position that the content area is scrolled to.
+* **getScrollPositionX and getScrollPositionY** - Returns the indicated scroll position.
+* **computeSizes** - This is a function used internally by the control to position everything correctly. It is exposed here incase you need to refresh the contents of the control. It is unlikely you'll need this.
