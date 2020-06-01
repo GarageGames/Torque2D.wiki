@@ -1,5 +1,8 @@
 ![Torque Logo](http://static.garagegames.com/static/pg/logokits/Torque-Logo_H.png)
 
+# We've moved!
+**_All torque engines have moved to a new organization, Torque Game Engines. It can be found at [https://github.com/TorqueGameEngines/Torque2D](https://github.com/TorqueGameEngines/Torque2D). This repository will not be updated. We encourage you to use the new repository instead of this one. Thank you!_**
+
 **Torque 2D** is an extremely powerful, flexible, and fast open-source engine dedicated to 2D game development.  Used in hundreds of professional games, Torque 2D was developed as a cross platform solution supporting a wide variety of devices on Windows, OS X, Linux, iOS, Android, and web platforms. It includes an OpenGL batched rendering system, Box2D physics, the TorqueScript scripting language, audio, animation, asset management, a team-oriented modular project structure, and much more...  [read more...](http://www.garagegames.com/products/torque-2d)
 
 <table><tr>
